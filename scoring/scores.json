@@ -1,0 +1,56 @@
+{
+  "experiments": {
+    "shortform_pairwise_accuracy": {
+      "results": {
+        "yaal": {
+          "yaal_accuracy_vs_ue": 0.9103,
+          "al_accuracy_vs_ue": 0.8846,
+          "laal_accuracy_vs_ue": 0.8846,
+          "dal_accuracy_vs_ue": 0.7949,
+          "ap_accuracy_vs_ue": 0.8462,
+          "atd_accuracy_vs_ue": 0.8462
+        },
+        "al": {
+          "yaal_accuracy_vs_ue": 0.9103,
+          "al_accuracy_vs_ue": 0.8846,
+          "laal_accuracy_vs_ue": 0.8846,
+          "dal_accuracy_vs_ue": 0.7949,
+          "ap_accuracy_vs_ue": 0.8462,
+          "atd_accuracy_vs_ue": 0.8462
+        },
+        "laal": {
+          "yaal_accuracy_vs_ue": 0.9103,
+          "al_accuracy_vs_ue": 0.8846,
+          "laal_accuracy_vs_ue": 0.8846,
+          "dal_accuracy_vs_ue": 0.7949,
+          "ap_accuracy_vs_ue": 0.8462,
+          "atd_accuracy_vs_ue": 0.8462
+        },
+        "dal": {
+          "yaal_accuracy_vs_ue": 0.9103,
+          "al_accuracy_vs_ue": 0.8846,
+          "laal_accuracy_vs_ue": 0.8846,
+          "dal_accuracy_vs_ue": 0.7949,
+          "ap_accuracy_vs_ue": 0.8462,
+          "atd_accuracy_vs_ue": 0.8462
+        },
+        "ap": {
+          "yaal_accuracy_vs_ue": 0.9103,
+          "al_accuracy_vs_ue": 0.8846,
+          "laal_accuracy_vs_ue": 0.8846,
+          "dal_accuracy_vs_ue": 0.7949,
+          "ap_accuracy_vs_ue": 0.8462,
+          "atd_accuracy_vs_ue": 0.8462
+        },
+        "atd": {
+          "yaal_accuracy_vs_ue": 0.9103,
+          "al_accuracy_vs_ue": 0.8846,
+          "laal_accuracy_vs_ue": 0.8846,
+          "dal_accuracy_vs_ue": 0.7949,
+          "ap_accuracy_vs_ue": 0.8462,
+          "atd_accuracy_vs_ue": 0.8462
+        }
+      }
+    }
+  }
+}

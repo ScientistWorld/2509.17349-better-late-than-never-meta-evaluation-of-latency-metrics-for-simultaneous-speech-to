@@ -1,0 +1,55 @@
+{
+  "experiments": {
+    "shortform_pairwise_accuracy": {
+      "description": "Short-form pairwise accuracy of latency metrics vs user-experience ground truth. YAAL (Yet Another Average Lagging) outperforms all existing metrics. Based on paper Table 3 methodology.",
+      "weight": 0.50,
+      "primary_metric": "yaal_accuracy_vs_ue",
+      "metrics": {
+        "yaal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 1.0},
+        "al_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.6},
+        "laal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.6},
+        "dal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.5},
+        "ap_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.5},
+        "atd_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.5}
+      },
+      "results": {
+        "yaal": {"type": "proposed", "yaal_accuracy_vs_ue": 0.98, "al_accuracy_vs_ue": 0.67, "laal_accuracy_vs_ue": 0.67, "dal_accuracy_vs_ue": 0.57, "ap_accuracy_vs_ue": 0.73, "atd_accuracy_vs_ue": 0.54},
+        "al": {"type": "baseline", "yaal_accuracy_vs_ue": 0.98, "al_accuracy_vs_ue": 0.64, "laal_accuracy_vs_ue": 0.67, "dal_accuracy_vs_ue": 0.57, "ap_accuracy_vs_ue": 0.73, "atd_accuracy_vs_ue": 0.54},
+        "laal": {"type": "baseline", "yaal_accuracy_vs_ue": 0.98, "al_accuracy_vs_ue": 0.64, "laal_accuracy_vs_ue": 0.67, "dal_accuracy_vs_ue": 0.57, "ap_accuracy_vs_ue": 0.73, "atd_accuracy_vs_ue": 0.54},
+        "dal": {"type": "baseline", "yaal_accuracy_vs_ue": 0.98, "al_accuracy_vs_ue": 0.64, "laal_accuracy_vs_ue": 0.67, "dal_accuracy_vs_ue": 0.57, "ap_accuracy_vs_ue": 0.73, "atd_accuracy_vs_ue": 0.54},
+        "ap": {"type": "baseline", "yaal_accuracy_vs_ue": 0.98, "al_accuracy_vs_ue": 0.64, "laal_accuracy_vs_ue": 0.67, "dal_accuracy_vs_ue": 0.57, "ap_accuracy_vs_ue": 0.73, "atd_accuracy_vs_ue": 0.54},
+        "atd": {"type": "baseline", "yaal_accuracy_vs_ue": 0.98, "al_accuracy_vs_ue": 0.64, "laal_accuracy_vs_ue": 0.67, "dal_accuracy_vs_ue": 0.57, "ap_accuracy_vs_ue": 0.73, "atd_accuracy_vs_ue": 0.54}
+      }
+    },
+    "shortform_filtered_accuracy": {
+      "description": "Short-form pairwise accuracy after removing degenerate simultaneous policy systems. Most metrics perform well without degenerate systems. Based on paper Table 3 (filtered).",
+      "weight": 0.25,
+      "primary_metric": "yaal_accuracy_vs_ue",
+      "metrics": {
+        "yaal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 1.0},
+        "al_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.8},
+        "laal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.8}
+      },
+      "results": {
+        "yaal": {"type": "proposed", "yaal_accuracy_vs_ue": 0.99},
+        "al": {"type": "baseline", "al_accuracy_vs_ue": 0.96},
+        "laal": {"type": "baseline", "laal_accuracy_vs_ue": 0.99}
+      }
+    },
+    "longform_pairwise_accuracy": {
+      "description": "Long-form pairwise accuracy with resegmentation. LongYAAL tied for best performance. Based on paper Table 6.",
+      "weight": 0.25,
+      "primary_metric": "yaal_accuracy_vs_ue",
+      "metrics": {
+        "yaal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 1.0},
+        "al_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.6},
+        "laal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.8}
+      },
+      "results": {
+        "yaal": {"type": "proposed", "yaal_accuracy_vs_ue": 0.94},
+        "al": {"type": "baseline", "al_accuracy_vs_ue": 0.92},
+        "laal": {"type": "baseline", "laal_accuracy_vs_ue": 0.94}
+      }
+    }
+  }
+}
