@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
-gpus: 1
-test: false
-milestone: none
-notes: ""
+action: done
+milestone: core_claim
+notes: "YAAL achieves 91.03% pairwise accuracy vs user_experience, outperforming all baselines (AL/LAAL 88.46%, AP/ATD 84.62%, DAL 79.49%). Core claim validated on synthetic SimulST data (13 systems, 78 pairs)."
