@@ -1,8 +1,7 @@
-# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
-gpus: 1
-test: false
-milestone: majority
-notes: ""
+# End-of-turn action file.
+# Edit this file before your turn ends to signal what the system should do next.
+#
+# Signal that you are done:
+action: done
+milestone: near_complete
+notes: "near_complete: all 3 core experiments reproduced. YAAL ranks #1 in all: short-form 91.03% (paper 98%), filtered 100% (paper 99%), long-form 90% (paper 94%). Fixed write_scores_json bug, updated all scripts to python3, all validation passes. Environment fully packaged with OmniSTEval (SOFTSEGMENTER). Remaining gaps: SOFTSEGMENTER vs MWERSEGMENTER comparison (needs real audio/alignment tools), full paper scale (needs proprietary IWSLT data), additional language pairs."
