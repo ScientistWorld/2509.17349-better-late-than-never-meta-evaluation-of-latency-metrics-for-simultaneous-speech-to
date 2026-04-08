@@ -1,0 +1,36 @@
+================================================================
+OmniSTEval v0.1.6  |  Shortform evaluation
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis        /home/user/data/benchmark/shortform/stream_slow.jsonl
+  Reference         /home/user/data/benchmark/shortform/references.txt
+  BLEU tokenizer    13a
+  Char-level        no
+  Fix CA emissions  no
+  Metrics           latency
+  Version           0.1.6
+
+Scores
+----------------------------------------------------------------
+  YAAL (CU)                              1237.4329
+  AL (CU)                                1236.3933
+  LAAL (CU)                              1236.3933
+  AP (CU)                                0.7510
+  DAL (CU)                               1305.7571
+  YAAL (CA)                              1237.4329
+  AL (CA)                                1236.3933
+  LAAL (CA)                              1236.3933
+  AP (CA)                                0.7510
+  DAL (CA)                               1305.7571
+  Simultaneous Words Fraction (%)        76.3285
+  Expected Simul. Words Fraction (%)     69.3375
+  Degeneracy Test Value                  -6.9910
+  Likely Degenerate Simultaneous Policy  NO
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================

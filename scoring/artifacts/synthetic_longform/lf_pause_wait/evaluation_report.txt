@@ -1,0 +1,37 @@
+================================================================
+OmniSTEval v0.1.6  |  Longform evaluation (with resegmentation)
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis         /home/user/data/benchmark/longform/lf_pause_wait.jsonl
+  Hypothesis format  jsonl
+  Reference          /home/user/data/benchmark/longform/references.txt
+  Segmentation       /home/user/data/benchmark/longform/segmentation.yaml
+  Seg. type          speech
+  Language           none
+  BLEU tokenizer     13a
+  Char-level         no
+  Offset delays      no
+  Fix CA emissions   no
+  Metrics            latency
+  Version            0.1.6
+
+Scores
+----------------------------------------------------------------
+  LongYAAL (CU)  679.0512
+  LongAL (CU)    679.0512
+  LongLAAL (CU)  679.0512
+  LongAP (CU)    0.5973
+  LongDAL (CU)   2546.2867
+  LongYAAL (CA)  679.0512
+  LongAL (CA)    679.0512
+  LongLAAL (CA)  679.0512
+  LongAP (CA)    0.5973
+  LongDAL (CA)   2546.2867
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   48
+================================================================
