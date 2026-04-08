@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "Retry CPU reproduction job using a committed local Quay OCI archive so the builder does not depend on any remote registry metadata path."
+notes: "Retry CPU reproduction job using the committed Quay OCI archive via a repo-relative path in container.def so the builder resolves the file inside the checkout instead of /home/user."
