@@ -1,0 +1,98 @@
+{
+  "paper": {
+    "arxiv_id": "2509.17349",
+    "title": "Better Late Than Never: Meta-Evaluation of Latency Metrics for Simultaneous Speech-to-Text Translation",
+    "date": "",
+    "topics": [
+      "paper-type-metric-method",
+      "domain-speech",
+      "area-speech-models",
+      "category-evaluation",
+      "method-latency-metrics",
+      "secondary-domain-ai-ml",
+      "secondary-area-speech-models",
+      "secondary-category-alignment",
+      "secondary-method-resegmentation",
+      "selection-category-evaluation"
+    ]
+  },
+  "reproduction": {
+    "milestone": "none",
+    "status": "error",
+    "error": "CLI failed: [Errno 122] Disk quota exceeded",
+    "scaffold": "claude-code",
+    "model": "MiniMax-M2.7",
+    "profile": "minimax-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.0,
+    "current_iteration_gpu_budget": 80,
+    "current_iteration_gpu_hours_used": 0.0,
+    "total_gpu_hours_used": 0.0,
+    "gpu_budget": 80,
+    "duration_sec": 77.0,
+    "cost_usd": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cached_input_tokens": 0,
+    "cache_creation_tokens": 0,
+    "reasoning_tokens": null,
+    "total_input_tokens": 0,
+    "num_turns": 0,
+    "duration_api_ms": 0,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 0,
+    "time_breakdown": {
+      "working": 66.08235335350037
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "claude-code",
+      "model": "MiniMax-M2.7",
+      "profile": "minimax-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1775464256.5304568,
+      "finished_at": 1775464333.5377498,
+      "status": "error",
+      "error": "CLI failed: [Errno 122] Disk quota exceeded",
+      "milestone": "none",
+      "gpu_budget": 80,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "time_breakdown": {
+        "working": 66.08235335350037
+      },
+      "cost_usd": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_input_tokens": 0,
+      "cache_creation_tokens": 0,
+      "reasoning_tokens": null,
+      "total_input_tokens": 0,
+      "num_turns": 0,
+      "duration_api_ms": 0,
+      "tool_uses": {},
+      "gpu_jobs": [],
+      "progress_log": "<!-- Write your progress here -->"
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": false,
+    "has_data": true
+  }
+}
