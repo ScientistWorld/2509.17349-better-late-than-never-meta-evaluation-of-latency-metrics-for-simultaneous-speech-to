@@ -5,15 +5,12 @@
 # The container packages everything needed to run the OmniSTEval toolkit
 # and evaluate latency metrics for simultaneous speech-to-text translation.
 
-Bootstrap: docker
-From: ghcr.io/astral-sh/uv:python3.11-bookworm-slim
+Bootstrap: debootstrap
+OSVersion: noble
+MirrorURL: http://archive.ubuntu.com/ubuntu/
+Include: ca-certificates,python3,python3-pip,git,wget,curl,less,vim-tiny,nano,tmux,build-essential
 
 %post
-    apt-get update && apt-get install -y --no-install-recommends \
-        tmux nano vim-tiny less curl wget git \
-        build-essential \
-        && rm -rf /var/lib/apt/lists/*
-
     # Create working directories
     mkdir -p /home/user/data
     mkdir -p /home/user/method
