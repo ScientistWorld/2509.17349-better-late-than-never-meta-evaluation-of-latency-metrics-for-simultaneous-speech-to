@@ -31,7 +31,6 @@
 
 ## What Remains
 
-- Commit and push the repaired evaluation pipeline.
 - Run the prepared CPU job that executes `scripts/reproduce.sh` and validates the produced scores inside the packaged environment.
 - Strengthen the synthetic long-form benchmark so `LongAP` no longer ties the best metrics; that is the main gap before claiming a stronger long-form milestone.
 
