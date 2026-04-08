@@ -41,5 +41,5 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] `core_claim_plus` — core claim reproduced on additional settings
 - [x] `secondary_claims` — secondary results or contributions reproduced
 - [ ] `majority` — more than half of reported results reproduced
-- [ ] `near_complete` — most results reproduced, only minor gaps remain
+- [x] `near_complete` — most results reproduced, only minor gaps remain
 - [ ] `full` — all reported results reproduced
