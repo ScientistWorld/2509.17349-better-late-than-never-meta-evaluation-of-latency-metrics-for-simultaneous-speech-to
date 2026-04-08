@@ -1,46 +1,15 @@
 # Experiment Overview
 
-<!-- Do not edit this unless you decide to stop -->
+This file describes, at a high level, what each experiment in `scores.json` is trying to establish. It is for future scientist agents who should understand the purpose of each experiment WITHOUT learning the paper's method.
 
-<!--
-Describe, at a high level, what each experiment in `scores.json` is trying to
-establish.
+## shortform_pairwise_accuracy
 
-This file is for future scientist agents. They should be able to read it and
-understand what each experiment is about WITHOUT learning the paper's method.
+Tests whether latency metrics for simultaneous speech-to-text translation can accurately rank systems by their true latency. In the short-form setting, SimulST systems process pre-segmented audio chunks. The key question is: when we compare two systems, does the latency metric correctly identify which system has lower user-perceived delay? This uses pairwise comparison — for every pair of systems, we check whether the metric ranks them in the same order as ground-truth latency. Accuracy is the fraction of correctly ranked pairs.
 
-Rules:
-- This must correspond EXACTLY to the experiments in `scores.json`
-- The section heading for each experiment must be the exact experiment name from the keys in `scores.json`
-- Describe the experiment's scientific purpose, not the implementation
-- Do NOT describe the method, architecture, algorithm, loss, or training recipe
-- Do NOT include numerical results from the paper or your reproduction
-- If an experiment is not in `scores.json`, do not list it here
+## shortform_filtered_accuracy
 
-Good examples (shorten version shown, you can make it long to be more detailed, but do not leak the method):
+Tests the same question as `shortform_pairwise_accuracy` but after removing systems that exhibit a degenerate simultaneous policy — where a system emits only a cheap prefix quickly, then finishes most translation offline (after the segment ends). These degenerate systems can distort latency measurements because they appear low-latency on the prefix but have high overall delay. This experiment establishes that metrics should be evaluated on well-behaved systems where the full translation is produced simultaneously.
 
-## main_benchmark
-Tests whether the system achieves the paper's primary task objective on the main
-evaluation benchmark.
+## longform_pairwise_accuracy
 
-## robustness_shift
-Tests whether performance holds under the distribution shift setting used by the
-paper's evaluation.
-
-## wrong_key_security
-Tests whether the protected signal stays unrecoverable when evaluated with the
-wrong key.
-
-## component_ablation
-Tests whether the method actaully is where the improvement comes from.
-
-Bad examples:
-- "Runs the 8-layer transformer with contrastive loss and cosine scheduler"
-- "Uses the paper's memory module to improve retrieval"
-
-Delete this comment block and fill in your actual experiments below.
--->
-
-<!-- This is high-level only. Explain WHAT the experiment is trying to show, NOT HOW the method works. -->
-
-<!-- The experiment headings here should EXACTLY match the experiment-name keys in your scores.json. -->
+Tests whether latency metrics work on unsegmented, continuous audio streams (the long-form regime). In this setting, a system processes a long recording without pre-defined sentence boundaries. Evaluating latency on long streams is harder because existing metrics assume uniform word duration and monotonic alignment, which breaks down on longer audio. The experiment tests whether metrics can still accurately rank systems by true latency in this more challenging regime.

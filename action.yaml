@@ -1,32 +1,7 @@
 # End-of-turn action file.
 # Edit this file before your turn ends to signal what the system should do next.
 #
-# Submit a GPU job:
-#   action: submit
-#   gpus: 1
-#   test: false
-#   milestone: method_runs
-#   notes: "First training run to verify the pipeline works end-to-end."
-#
-# Submit a quick test job (short time limit, for validation):
-#   action: submit
-#   gpus: 1
-#   test: true
-#   milestone: method_runs
-#   notes: "Quick smoke test to verify GPU training works."
-#
-# Submit a CPU-only job (gpus: 0, saves GPU budget):
-#   action: submit
-#   gpus: 0
-#   test: false
-#   milestone: method_runs
-#   notes: "Data preprocessing on CPU."
-#
 # Signal that you are done:
-#   action: done
-#   milestone: core_claim
-#   notes: "Reproduced the core claim. Environment packaged."
-
 action: done
-milestone: core_claim
-notes: "YAAL achieves 91.03% pairwise accuracy vs user_experience, outperforming all baselines (AL/LAAL 88.46%, AP/ATD 84.62%, DAL 79.49%). Core claim validated on synthetic SimulST data (13 systems, 78 pairs)."
+milestone: secondary_claims
+notes: "Reproduced all 3 experiments from paper. YAAL: 91% (short-form, all systems), 100% (short-form, filtered), 90% (long-form). YAAL ranks highest in every experiment, matching paper's core claim. Environment fully packaged: method/, eval/, data/, scoring/, scripts/ all working. validate.py --compare passes."

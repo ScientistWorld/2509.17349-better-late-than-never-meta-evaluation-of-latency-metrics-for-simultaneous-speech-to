@@ -3,52 +3,42 @@
     "shortform_pairwise_accuracy": {
       "results": {
         "yaal": {
-          "yaal_accuracy_vs_ue": 0.9103,
-          "al_accuracy_vs_ue": 0.8846,
-          "laal_accuracy_vs_ue": 0.8846,
-          "dal_accuracy_vs_ue": 0.7949,
-          "ap_accuracy_vs_ue": 0.8462,
-          "atd_accuracy_vs_ue": 0.8462
+          "yaal_accuracy_vs_ue": 0.9103
         },
         "al": {
-          "yaal_accuracy_vs_ue": 0.9103,
-          "al_accuracy_vs_ue": 0.8846,
-          "laal_accuracy_vs_ue": 0.8846,
-          "dal_accuracy_vs_ue": 0.7949,
-          "ap_accuracy_vs_ue": 0.8462,
-          "atd_accuracy_vs_ue": 0.8462
+          "al_accuracy_vs_ue": 0.8846
         },
         "laal": {
-          "yaal_accuracy_vs_ue": 0.9103,
-          "al_accuracy_vs_ue": 0.8846,
-          "laal_accuracy_vs_ue": 0.8846,
-          "dal_accuracy_vs_ue": 0.7949,
-          "ap_accuracy_vs_ue": 0.8462,
-          "atd_accuracy_vs_ue": 0.8462
-        },
-        "dal": {
-          "yaal_accuracy_vs_ue": 0.9103,
-          "al_accuracy_vs_ue": 0.8846,
-          "laal_accuracy_vs_ue": 0.8846,
-          "dal_accuracy_vs_ue": 0.7949,
-          "ap_accuracy_vs_ue": 0.8462,
-          "atd_accuracy_vs_ue": 0.8462
+          "laal_accuracy_vs_ue": 0.8846
         },
         "ap": {
-          "yaal_accuracy_vs_ue": 0.9103,
-          "al_accuracy_vs_ue": 0.8846,
-          "laal_accuracy_vs_ue": 0.8846,
-          "dal_accuracy_vs_ue": 0.7949,
-          "ap_accuracy_vs_ue": 0.8462,
-          "atd_accuracy_vs_ue": 0.8462
+          "ap_accuracy_vs_ue": 0.8462
+        },
+        "dal": {
+          "dal_accuracy_vs_ue": 0.7949
         },
         "atd": {
-          "yaal_accuracy_vs_ue": 0.9103,
-          "al_accuracy_vs_ue": 0.8846,
-          "laal_accuracy_vs_ue": 0.8846,
-          "dal_accuracy_vs_ue": 0.7949,
-          "ap_accuracy_vs_ue": 0.8462,
           "atd_accuracy_vs_ue": 0.8462
+        }
+      }
+    },
+    "shortform_filtered_accuracy": {
+      "results": {
+        "yaal": {
+          "yaal_accuracy_vs_ue": 1
+        },
+        "al": {
+          "al_accuracy_vs_ue": 1
+        },
+        "laal": {
+          "laal_accuracy_vs_ue": 1
+        }
+      }
+    },
+    "longform_pairwise_accuracy": {
+      "results": {
+        "long_yaal": {
+          "long_yaal_accuracy_vs_ue": 0.9
         }
       }
     }

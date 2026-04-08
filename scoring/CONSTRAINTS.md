@@ -1,18 +1,42 @@
 # Scientist Constraints
 
-## Data
+These define what a scientist must hold fixed when trying to improve on this paper's results, so that improvement requires genuine methodology, not resource scaling.
 
-The scientist must use the provided synthetic SimulST dataset in `data/synthetic_shortform/` and `data/synthetic_longform/`. No external datasets or additional data should be used.
+## Dataset (MUST be fixed)
 
-## Evaluation Protocol
+- **Short-form:** Use `data/synthetic_shortform/` — contains 13 systems across 6 latency styles (normal_fast, normal_moderate, normal_slow, degenerate, aggressive, very_slow). Each system has 100 segments with emission delays.
+- **Long-form:** Use `data/synthetic_longform/` — contains 5 systems across 5 styles (normal, fast, slow, very_slow). Each system has 20 recordings × 8 segments.
+- **No external datasets.** The scientist may not substitute other datasets.
+- **No data augmentation or modification** of the existing data.
 
-The scientist must use the pairwise accuracy evaluation defined in `eval/evaluate.py`. Evaluation must compare metric rankings (YAAL, AL, LAAL, DAL, AP, ATD) against the user-experience ground truth metric.
+## Ground Truth (MUST be fixed)
 
-## Metrics
+- Use `user_experience` as the ground truth metric for pairwise accuracy comparisons.
+- The ground truth metric is defined in `eval/metrics.py` (compute_user_experience function).
+- Do NOT use a different ground truth metric without re-running all baseline comparisons.
 
-The scientist may implement new latency metrics or improve existing ones (YAAL, AL, LAAL, DAL, AP, ATD). The evaluation must use the same ground truth (user_experience) and the same synthetic system data to ensure fair comparison.
+## Evaluation Protocol (MUST be fixed)
+
+- Use pairwise accuracy (sign agreement) as the evaluation metric, not raw correlation or MAE.
+- Use bootstrap resampling (N=10000) for confidence intervals.
+- Compare on the same system pairs as this paper — do not cherry-pick which pairs to evaluate.
+
+## Metrics to Compare (MUST include)
+
+When claiming improvement over this paper, the scientist must compare against at minimum:
+- YAAL (the proposed metric)
+- AL (Average Lagging)
+- LAAL (Length-Adaptive Average Lagging)
+- DAL (Differentiable Average Lagging)
+- AP (Average Proportion)
+- ATD (Average Token Delay)
+
+All six metrics are implemented in `eval/metrics.py`.
 
 ## Compliance Checklist
-- [ ] Using the provided synthetic dataset (no external data)
-- [ ] Evaluation uses pairwise accuracy against user_experience ground truth
-- [ ] Comparing latency metrics on the same synthetic system data
+
+- [ ] Using the provided synthetic dataset in `data/synthetic_shortform/` and `data/synthetic_longform/`
+- [ ] Evaluation uses pairwise accuracy against `user_experience` ground truth
+- [ ] Comparing all six latency metrics (YAAL, AL, LAAL, DAL, AP, ATD) on the same system pairs
+- [ ] Bootstrap CI with N=10000
+- [ ] No external data or models
