@@ -1,8 +1,5 @@
-# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
-gpus: 1
-test: false
-milestone: majority
-notes: ""
+action: submit
+gpus: 0
+test: true
+milestone: core_claim
+notes: "Retry CPU reproduction job after switching the container to a local Quay-based OCI archive, avoiding remote registry, Apptainer library, and debootstrap dependencies during the build."
