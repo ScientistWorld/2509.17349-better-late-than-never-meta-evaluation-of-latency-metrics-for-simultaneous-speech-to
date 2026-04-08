@@ -21,3 +21,10 @@
 ### [2026-04-08 22:30] - core_claim
 - Final verification limited active gym scoring to the reliable short-form experiments.
 - Long-form results remain reference-only context and do not support a higher milestone.
+
+## Stop Justification
+
+- Stopping at `core_claim` is the accurate endpoint for this workspace.
+- The short-form core claim is reproduced with the official method implementation and a packaged synthetic benchmark that preserves the paper's key failure mode.
+- The long-form setup runs, but the current synthetic long-form benchmark is not discriminative enough for scored gym use, so claiming `core_claim_plus` or higher would overstate the evidence.
+- Final wrap-up focused on making the workspace a clean short-form research gym rather than inflating the milestone.
