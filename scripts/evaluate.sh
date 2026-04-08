@@ -1,21 +1,11 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
-#
-# This script evaluates synthetic SimulST systems using pairwise accuracy metrics.
-#
-# OUTPUT CONTRACT: writes scoring/scores.json with pairwise accuracy results.
+# Standard evaluation entrypoint. Runs the official OmniSTEval implementation
+# on the generated benchmark and writes scoring/scores.json.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-mkdir -p scoring
+export PYTHONPATH="/home/user/method/OmniSTEval${PYTHONPATH:+:${PYTHONPATH}}"
 
-# Run the evaluation
-python3 -m eval.evaluate \
-    "data/synthetic_shortform" \
-    "scoring/scores.json"
-
-echo "=== Evaluation complete ==="
-echo "Results written to scoring/scores.json"
-cat scoring/scores.json
+python3 -m eval.evaluate data/benchmark scoring/scores.json

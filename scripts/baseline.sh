@@ -1,16 +1,10 @@
 #!/bin/bash
-# Run baseline metrics on synthetic data.
-#
-# Baselines are existing latency metrics (AL, LAAL, DAL, ATD, AP) that YAAL
-# improves upon. The evaluation already computes all metrics.
+# Baseline metrics are computed inside the standard evaluation. This script
+# exists so future agents can rerun the same benchmark and inspect baseline
+# accuracies against exact true latency.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-echo "=== Running baseline evaluation ==="
-python3 -m eval.evaluate \
-    data/synthetic_shortform \
-    scoring/scores_baseline.json
-
-echo "=== Baseline evaluation complete ==="
+bash scripts/evaluate.sh

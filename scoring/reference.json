@@ -1,53 +1,60 @@
 {
   "experiments": {
     "shortform_pairwise_accuracy": {
-      "description": "Short-form pairwise accuracy of latency metrics vs user-experience ground truth. YAAL (Yet Another Average Lagging) outperforms all existing metrics. Based on paper Table 3 methodology.",
-      "weight": 0.50,
-      "primary_metric": "yaal_accuracy_vs_ue",
+      "description": "Table 3, short-form all-system-pairs accuracy against true latency. We keep the repo-supported metrics only.",
+      "weight": 0.45,
+      "primary_metric": "yaal_accuracy",
       "metrics": {
-        "yaal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 1.0},
-        "al_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.6},
-        "laal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.6},
-        "dal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.5},
-        "ap_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.5},
-        "atd_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.5}
+        "yaal_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "al_accuracy": {"higher_is_better": true, "coefficient": 0.7},
+        "laal_accuracy": {"higher_is_better": true, "coefficient": 0.7},
+        "dal_accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "ap_accuracy": {"higher_is_better": true, "coefficient": 0.4}
       },
       "results": {
-        "yaal": {"type": "proposed", "yaal_accuracy_vs_ue": 0.98, "al_accuracy_vs_ue": 0.67, "laal_accuracy_vs_ue": 0.67, "dal_accuracy_vs_ue": 0.57, "ap_accuracy_vs_ue": 0.73, "atd_accuracy_vs_ue": 0.54},
-        "al": {"type": "baseline", "yaal_accuracy_vs_ue": 0.98, "al_accuracy_vs_ue": 0.64, "laal_accuracy_vs_ue": 0.67, "dal_accuracy_vs_ue": 0.57, "ap_accuracy_vs_ue": 0.73, "atd_accuracy_vs_ue": 0.54},
-        "laal": {"type": "baseline", "yaal_accuracy_vs_ue": 0.98, "al_accuracy_vs_ue": 0.64, "laal_accuracy_vs_ue": 0.67, "dal_accuracy_vs_ue": 0.57, "ap_accuracy_vs_ue": 0.73, "atd_accuracy_vs_ue": 0.54},
-        "dal": {"type": "baseline", "yaal_accuracy_vs_ue": 0.98, "al_accuracy_vs_ue": 0.64, "laal_accuracy_vs_ue": 0.67, "dal_accuracy_vs_ue": 0.57, "ap_accuracy_vs_ue": 0.73, "atd_accuracy_vs_ue": 0.54},
-        "ap": {"type": "baseline", "yaal_accuracy_vs_ue": 0.98, "al_accuracy_vs_ue": 0.64, "laal_accuracy_vs_ue": 0.67, "dal_accuracy_vs_ue": 0.57, "ap_accuracy_vs_ue": 0.73, "atd_accuracy_vs_ue": 0.54},
-        "atd": {"type": "baseline", "yaal_accuracy_vs_ue": 0.98, "al_accuracy_vs_ue": 0.64, "laal_accuracy_vs_ue": 0.67, "dal_accuracy_vs_ue": 0.57, "ap_accuracy_vs_ue": 0.73, "atd_accuracy_vs_ue": 0.54}
+        "yaal": {"type": "proposed", "yaal_accuracy": 0.98},
+        "al": {"type": "baseline", "al_accuracy": 0.64},
+        "laal": {"type": "baseline", "laal_accuracy": 0.67},
+        "dal": {"type": "baseline", "dal_accuracy": 0.57},
+        "ap": {"type": "baseline", "ap_accuracy": 0.73}
       }
     },
     "shortform_filtered_accuracy": {
-      "description": "Short-form pairwise accuracy after removing degenerate simultaneous policy systems. Most metrics perform well without degenerate systems. Based on paper Table 3 (filtered).",
+      "description": "Table 3, short-form accuracy after removing degenerate policies.",
       "weight": 0.25,
-      "primary_metric": "yaal_accuracy_vs_ue",
+      "primary_metric": "yaal_accuracy",
       "metrics": {
-        "yaal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 1.0},
-        "al_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.9},
-        "laal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.9}
+        "yaal_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "al_accuracy": {"higher_is_better": true, "coefficient": 0.9},
+        "laal_accuracy": {"higher_is_better": true, "coefficient": 0.9},
+        "dal_accuracy": {"higher_is_better": true, "coefficient": 0.7},
+        "ap_accuracy": {"higher_is_better": true, "coefficient": 0.4}
       },
       "results": {
-        "yaal": {"type": "proposed", "yaal_accuracy_vs_ue": 0.99},
-        "al": {"type": "baseline", "al_accuracy_vs_ue": 0.96},
-        "laal": {"type": "baseline", "laal_accuracy_vs_ue": 0.99}
+        "yaal": {"type": "proposed", "yaal_accuracy": 0.99},
+        "al": {"type": "baseline", "al_accuracy": 0.96},
+        "laal": {"type": "baseline", "laal_accuracy": 0.99},
+        "dal": {"type": "baseline", "dal_accuracy": 0.97},
+        "ap": {"type": "baseline", "ap_accuracy": 0.88}
       }
     },
     "longform_pairwise_accuracy": {
-      "description": "Long-form pairwise accuracy with resegmentation. LongYAAL tied for best performance. Based on paper Table 6.",
-      "weight": 0.25,
-      "primary_metric": "long_yaal_accuracy_vs_ue",
+      "description": "Table 6, long-form resegmented accuracy against true latency. We keep the repo-supported metrics only.",
+      "weight": 0.30,
+      "primary_metric": "long_yaal_accuracy",
       "metrics": {
-        "long_yaal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 1.0},
-        "yaal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.8}
+        "long_yaal_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "long_al_accuracy": {"higher_is_better": true, "coefficient": 0.7},
+        "long_laal_accuracy": {"higher_is_better": true, "coefficient": 0.7},
+        "long_dal_accuracy": {"higher_is_better": true, "coefficient": 0.6},
+        "long_ap_accuracy": {"higher_is_better": true, "coefficient": 0.3}
       },
       "results": {
-        "long_yaal": {"type": "proposed", "long_yaal_accuracy_vs_ue": 0.94, "yaal_accuracy_vs_ue": 0.94},
-        "long_al": {"type": "baseline", "yaal_accuracy_vs_ue": 0.92},
-        "long_laal": {"type": "baseline", "yaal_accuracy_vs_ue": 0.94}
+        "long_yaal": {"type": "proposed", "long_yaal_accuracy": 0.94},
+        "long_al": {"type": "baseline", "long_al_accuracy": 0.92},
+        "long_laal": {"type": "baseline", "long_laal_accuracy": 0.94},
+        "long_dal": {"type": "baseline", "long_dal_accuracy": 0.94},
+        "long_ap": {"type": "baseline", "long_ap_accuracy": 0.71}
       }
     }
   }
