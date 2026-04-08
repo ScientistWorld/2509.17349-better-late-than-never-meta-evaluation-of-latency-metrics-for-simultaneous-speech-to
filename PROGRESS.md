@@ -11,23 +11,37 @@
   - runs OmniSTEval on the bundled official short-form and long-form examples
   - writes `scoring/scores.json`
 - Rewrote the workspace scripts and scoring contract around this benchmark.
+- Fixed [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) so it uses the vendored package tree in `/home/user/pkgs` and calls the evaluator with the correct arguments.
+- Ran [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) successfully end-to-end and validated [scoring/scores.json](/home/user/scoring/scores.json) with `python validate.py --compare`.
 
 ## Results Achieved
 
-- Pending fresh validation with the new evaluation pipeline.
+- Short form:
+  - YAAL pairwise accuracy: `1.0000`
+  - AL / LAAL pairwise accuracy: `0.4667`
+  - DAL / AP pairwise accuracy: `0.4000`
+  - Filtered short-form accuracy: all metrics recover to `1.0000`
+- Long form:
+  - LongYAAL pairwise accuracy: `1.0000`
+  - LongAL / LongLAAL pairwise accuracy: `0.9000`
+  - LongDAL / LongAP pairwise accuracy: `1.0000`
+- Official examples:
+  - The bundled short-form degenerate example is flagged as degenerate by OmniSTEval.
+  - The bundled long-form resegmentation example runs successfully and produces latency scores.
 
 ## What Remains
 
-- Install OmniSTEval dependencies in the current environment if needed.
-- Run `scripts/evaluate.sh` and inspect the resulting pairwise accuracies.
-- Update milestone claims from the measured results.
-- Commit, push, and submit a CPU job that runs the full reproduction script.
+- Commit and push the repaired evaluation pipeline.
+- Submit a CPU job that runs the packaged end-to-end reproduction script.
+- Strengthen the synthetic long-form benchmark so `LongAP` no longer ties the best metrics; that is the main gap before claiming a stronger long-form milestone.
 
 ## Issues Encountered
 
 - The prior workspace state overstated progress and used a custom latency surrogate instead of the paper's true-latency setup. That work has been removed from the main evaluation path.
+- The login-node Python environment ran out of writable system-package space, so the runtime now uses the vendored dependencies in `/home/user/pkgs` instead of relying on mutable site-packages.
 
 ## Deviations from Paper
 
 - The original IWSLT shared-task logs and alignment pipeline are not bundled in the workspace. The packaged benchmark is synthetic but preserves the key pathologies the paper studies: degenerate short-form tails and long-form cross-segment spillover.
 - ATD and StreamLAAL are not implemented in the vendored OmniSTEval tree, so the packaged scoring contract focuses on the repo-supported baselines: AL, LAAL, AP, and DAL.
+- The current `core_claim` is supported by the short-form reproduction. The long-form synthetic benchmark still needs refinement because `LongAP` remains too accurate on the present construction.

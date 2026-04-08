@@ -8,7 +8,7 @@
 
 ## Scoring
 - [x] `scoring/reference.json`
-- [ ] `scoring/scores.json` produced by the new evaluator
+- [x] `scoring/scores.json` produced by the new evaluator
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
 - [x] `scoring/DIRECTION.md`
@@ -27,8 +27,8 @@
 - [x] `scripts/run.sh`
 
 ## Remaining
-- [ ] Install dependencies and run the new evaluation locally
-- [ ] Validate `scoring/reference.json`
-- [ ] Update `PROGRESS.md` and `MILESTONES.md` from measured results
+- [x] Install dependencies and run the new evaluation locally
+- [x] Validate `scoring/reference.json`
+- [x] Update `PROGRESS.md` and `MILESTONES.md` from measured results
 - [ ] Commit and push
 - [ ] Submit the reproduction job

@@ -6,6 +6,6 @@ set -euo pipefail
 
 cd /home/user
 
-export PYTHONPATH="/home/user/method/OmniSTEval${PYTHONPATH:+:${PYTHONPATH}}"
+export PYTHONPATH="/home/user/pkgs:/home/user/method/OmniSTEval${PYTHONPATH:+:${PYTHONPATH}}"
 
-python3 -m eval.evaluate data/benchmark scoring/scores.json
+python3 -m eval.evaluate scoring/scores.json

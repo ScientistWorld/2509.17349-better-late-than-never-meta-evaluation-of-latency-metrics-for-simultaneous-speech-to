@@ -25,7 +25,8 @@ OMNISTEVAL_ROOT = ROOT / "method" / "OmniSTEval"
 def _run(command: list[str], cwd: Path | None = None) -> None:
     env = os.environ.copy()
     existing = env.get("PYTHONPATH", "")
-    env["PYTHONPATH"] = str(OMNISTEVAL_ROOT) if not existing else f"{OMNISTEVAL_ROOT}:{existing}"
+    extra_paths = [str(ROOT / "pkgs"), str(OMNISTEVAL_ROOT)]
+    env["PYTHONPATH"] = ":".join(extra_paths + ([existing] if existing else []))
     subprocess.run(command, cwd=str(cwd) if cwd else None, check=True, env=env)
 
 
@@ -266,21 +267,15 @@ def main() -> None:
     experiments = {}
     experiments.update(evaluate_shortform(benchmark["shortform"]))
     experiments.update(evaluate_longform(benchmark["longform"]))
-    experiments["_official_examples"] = {
-        "results": {
-            name: {
-                key: value
-                for key, value in metrics.items()
-                if isinstance(value, float)
-            }
-            for name, metrics in official.items()
-        }
-    }
 
     payload = {"experiments": experiments}
     output_path = Path(args.output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    (ARTIFACTS_DIR / "official_examples.json").write_text(
+        json.dumps(official, indent=2) + "\n",
+        encoding="utf-8",
+    )
     print(json.dumps(payload, indent=2))
 
 

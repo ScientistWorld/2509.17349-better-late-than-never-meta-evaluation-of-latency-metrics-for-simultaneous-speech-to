@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -8,3 +8,12 @@
 - Read the paper and audited the vendored OmniSTEval implementation.
 - Identified that the previous workspace used a surrogate evaluator and invalid milestone claims.
 - Rebuilt the evaluation pipeline around the official OmniSTEval CLI and a synthetic benchmark with exact true latency.
+
+### [2026-04-08 22:07] - method_runs
+- Fixed the packaged evaluation entrypoint and aligned it with the evaluator CLI contract.
+- Ran the official OmniSTEval `shortform` and `longform` commands end-to-end on both the bundled examples and the synthetic benchmark.
+
+### [2026-04-08 22:08] - core_claim
+- Reproduced the short-form core claim on the packaged benchmark: YAAL achieved `1.0` pairwise accuracy while AL/LAAL dropped to `0.4667` and AP/DAL to `0.4` when degenerate systems were included.
+- After filtering degenerate systems, the baseline metrics recovered to `1.0`, matching the paper's claim that YAAL's main advantage is robustness to short-form tail-word bias.
+- Long-form evaluation runs successfully, but the current synthetic long-form benchmark is not yet discriminative enough to support a stronger milestone because `LongAP` remains too strong.
