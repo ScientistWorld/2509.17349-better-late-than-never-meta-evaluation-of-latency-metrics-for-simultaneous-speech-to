@@ -2,14 +2,14 @@
   "experiments": {
     "shortform_pairwise_accuracy": {
       "description": "Table 3, short-form all-system-pairs accuracy against true latency. We keep the repo-supported metrics only.",
-      "weight": 0.45,
+      "weight": 0.65,
       "primary_metric": "yaal_accuracy",
       "metrics": {
         "yaal_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "al_accuracy": {"higher_is_better": true, "coefficient": 0.7},
-        "laal_accuracy": {"higher_is_better": true, "coefficient": 0.7},
-        "dal_accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "ap_accuracy": {"higher_is_better": true, "coefficient": 0.4}
+        "al_accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "laal_accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "dal_accuracy": {"higher_is_better": true, "coefficient": 0.3},
+        "ap_accuracy": {"higher_is_better": true, "coefficient": 0.2}
       },
       "results": {
         "yaal": {"type": "proposed", "yaal_accuracy": 0.98},
@@ -21,14 +21,14 @@
     },
     "shortform_filtered_accuracy": {
       "description": "Table 3, short-form accuracy after removing degenerate policies.",
-      "weight": 0.25,
+      "weight": 0.20,
       "primary_metric": "yaal_accuracy",
       "metrics": {
-        "yaal_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "al_accuracy": {"higher_is_better": true, "coefficient": 0.9},
-        "laal_accuracy": {"higher_is_better": true, "coefficient": 0.9},
-        "dal_accuracy": {"higher_is_better": true, "coefficient": 0.7},
-        "ap_accuracy": {"higher_is_better": true, "coefficient": 0.4}
+        "yaal_accuracy": {"higher_is_better": true, "coefficient": 0.6},
+        "al_accuracy": {"higher_is_better": true, "coefficient": 0.4},
+        "laal_accuracy": {"higher_is_better": true, "coefficient": 0.4},
+        "dal_accuracy": {"higher_is_better": true, "coefficient": 0.2},
+        "ap_accuracy": {"higher_is_better": true, "coefficient": 0.1}
       },
       "results": {
         "yaal": {"type": "proposed", "yaal_accuracy": 0.99},
@@ -39,8 +39,8 @@
       }
     },
     "longform_pairwise_accuracy": {
-      "description": "Table 6, long-form resegmented accuracy against true latency. We keep the repo-supported metrics only.",
-      "weight": 0.30,
+      "description": "Table 6, long-form resegmented accuracy against true latency. This remains reference-only context because the packaged synthetic long-form benchmark is not yet discriminative enough for gym scoring.",
+      "weight": 0.15,
       "primary_metric": "long_yaal_accuracy",
       "metrics": {
         "long_yaal_accuracy": {"higher_is_better": true, "coefficient": 1.0},

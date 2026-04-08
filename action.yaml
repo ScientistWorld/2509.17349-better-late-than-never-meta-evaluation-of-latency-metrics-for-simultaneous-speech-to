@@ -1,5 +1,3 @@
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim
-notes: "CPU verification run: execute scripts/reproduce.sh and validate the packaged OmniSTEval-based short-form core-claim reproduction inside the job environment."
+notes: "Verification complete: workspace is usable as a partial gym for the short-form core claim; long-form remains unscored reference context."

@@ -11,5 +11,5 @@ Valid directions:
 Invalid directions:
 
 - Swap the problem to pure machine translation quality.
-- Replace YAAL or SOFTSEGMENTER with an unrelated ranking model.
+- Replace the latency-evaluation task with an unrelated ranking model.
 - Change the benchmark generator so the problem becomes trivial.

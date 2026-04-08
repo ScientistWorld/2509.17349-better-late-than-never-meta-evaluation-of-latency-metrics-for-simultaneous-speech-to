@@ -17,3 +17,7 @@
 - Reproduced the short-form core claim on the packaged benchmark: YAAL achieved `1.0` pairwise accuracy while AL/LAAL dropped to `0.4667` and AP/DAL to `0.4` when degenerate systems were included.
 - After filtering degenerate systems, the baseline metrics recovered to `1.0`, matching the paper's claim that YAAL's main advantage is robustness to short-form tail-word bias.
 - Long-form evaluation runs successfully, but the current synthetic long-form benchmark is not yet discriminative enough to support a stronger milestone because `LongAP` remains too strong.
+
+### [2026-04-08 22:30] - core_claim
+- Final verification limited active gym scoring to the reliable short-form experiments.
+- Long-form results remain reference-only context and do not support a higher milestone.
