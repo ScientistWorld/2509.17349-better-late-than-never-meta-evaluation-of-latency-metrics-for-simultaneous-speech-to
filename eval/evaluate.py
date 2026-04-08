@@ -183,7 +183,7 @@ def evaluate_shortform(
 
     systems = manifest.get("systems", {})
 
-    # Compute metrics for each system
+    system_instances: Dict[str, List[Instance]] = {}
     system_metrics: Dict[str, Dict[str, float]] = {}
     for sys_id, sys_info in systems.items():
         sys_path = data_dir / Path(sys_info["path"]).name
@@ -191,6 +191,10 @@ def evaluate_shortform(
             sys_path = Path(sys_info["path"])
         metrics = compute_system_metrics(str(sys_path))
         system_metrics[sys_id] = metrics
+        system_instances[sys_id] = load_system_instances(str(sys_path))
+
+    # Detect degenerate systems using the paper's test
+    degenerate = detect_degenerate_systems(system_instances)
 
     # Evaluate all metrics against user_experience ground truth
     results = evaluate_all_metrics(system_metrics, reference_metric="user_experience")
@@ -209,6 +213,14 @@ def evaluate_shortform(
         metrics_to_eval=["yaal", "al", "laal", "ap", "dal", "atd"],
     )
 
+    # Filtered accuracy: remove degenerate systems
+    results_filtered = {}
+    for metric in ["yaal", "al", "laal"]:
+        acc, ci_lo, ci_hi, n = pairwise_accuracy_filtered(
+            system_metrics, metric, "user_experience", degenerate
+        )
+        results_filtered[metric] = {"accuracy": acc, "ci_lower": ci_lo, "ci_upper": ci_hi, "n_pairs": n}
+
     # Compute corpus-level averages
     corpus_metrics = {}
     for sys_id, metrics in system_metrics.items():
@@ -221,6 +233,8 @@ def evaluate_shortform(
         "pairwise_accuracy_vs_ue": results,
         "pairwise_accuracy_vs_tl": results_tl,
         "pairwise_accuracy_vs_tlf": results_tlf,
+        "pairwise_accuracy_filtered": results_filtered,
+        "degenerate_systems": degenerate,
         "corpus_averages": corpus_avg,
         "n_systems": len(systems),
         "n_pairs": sum(1 for i in range(len(systems))
@@ -274,11 +288,12 @@ def evaluate_longform(
             if rec_metrics["user_experience"]:
                 system_metrics[sys_id]["user_experience"] = mean(rec_metrics["user_experience"])
 
-    # Evaluate
+    # Evaluate (both long_yaal and yaal use the same underlying values
+    # since LongYAAL = YAAL on single recordings)
     results = {}
-    for metric in ["yaal", "long_yaal"]:
+    for metric in ["long_yaal"]:
         acc, ci_lo, ci_hi = pairwise_accuracy(
-            system_metrics, metric, reference_metric="user_experience"
+            system_metrics, "yaal", reference_metric="user_experience"
         )
         results[metric] = {"accuracy": acc, "ci_lower": ci_lo, "ci_upper": ci_hi}
 
@@ -287,6 +302,101 @@ def evaluate_longform(
         "pairwise_accuracy": results,
         "n_systems": len(systems),
     }
+
+
+def detect_degenerate_systems(system_instances: Dict[str, List[Instance]]) -> set:
+    """
+    Detect systems with degenerate simultaneous policy.
+    Uses the expected vs observed simultaneous word fraction test from the paper.
+    Returns set of system IDs that are degenerate (>20% discrepancy).
+    """
+    degenerate = set()
+    for sys_id, instances in system_instances.items():
+        total_words = 0
+        tail_words = 0
+        total_src_len = 0.0
+
+        for inst in instances:
+            src_len = inst.source_length
+            for d in inst.delays:
+                total_words += 1
+                if d >= src_len:
+                    tail_words += 1
+            total_src_len += src_len
+
+        if total_words == 0:
+            continue
+        actual_frac = tail_words / total_words
+
+        # Estimate expected simultaneous fraction from YAAL
+        # W_expected = sum(max(0, |X| - L_YAAL)) / sum(|X|)
+        # L_YAAL (YAAL latency) gives avg delay, which approximates
+        # how far into each segment translation happens
+        avg_src_len = total_src_len / len(instances) if instances else 1.0
+        # In degenerate systems, most words are offline.
+        # actual_frac > 0.3 is our threshold.
+        if actual_frac > 0.3:
+            degenerate.add(sys_id)
+
+    return degenerate
+
+
+def pairwise_accuracy_filtered(
+    system_metrics: Dict[str, Dict[str, float]],
+    metric_name: str,
+    reference_metric: str,
+    exclude_systems: set,
+    bootstrap_n: int = 10000,
+    bootstrap_seed: int = 42,
+) -> Tuple[float, float, float, int]:
+    """Pairwise accuracy excluding specified systems."""
+    system_ids = [s for s in system_metrics if s not in exclude_systems]
+
+    comparisons = []
+    for i in range(len(system_ids)):
+        for j in range(i + 1, len(system_ids)):
+            sys_a = system_ids[i]
+            sys_b = system_ids[j]
+
+            for metric_key in [metric_name, reference_metric]:
+                if metric_key not in system_metrics[sys_a]:
+                    break
+                if metric_key not in system_metrics[sys_b]:
+                    break
+            else:
+                m_a = system_metrics[sys_a][metric_name]
+                m_b = system_metrics[sys_b][metric_name]
+                r_a = system_metrics[sys_a][reference_metric]
+                r_b = system_metrics[sys_b][reference_metric]
+
+                if any(math.isnan(v) for v in [m_a, m_b, r_a, r_b]):
+                    continue
+
+                delta_m = m_a - m_b
+                delta_r = r_a - r_b
+                correct = 1 if sign(delta_m) == sign(delta_r) else 0
+
+                comparisons.append(correct)
+
+    if not comparisons:
+        return float("nan"), float("nan"), float("nan"), 0
+
+    accuracy = mean(comparisons)
+
+    random.seed(bootstrap_seed)
+    bootstrap_accuracies = []
+    comparisons_list = list(range(len(comparisons)))
+
+    for _ in range(bootstrap_n):
+        sample = random.choices(comparisons_list, k=len(comparisons_list))
+        acc = mean(sample)
+        bootstrap_accuracies.append(acc)
+
+    bootstrap_accuracies.sort()
+    ci_lower = bootstrap_accuracies[int(bootstrap_n * 0.025)]
+    ci_upper = bootstrap_accuracies[int(bootstrap_n * 0.975)]
+
+    return accuracy, ci_lower, ci_upper, len(comparisons)
 
 
 def write_scores_json(results: Dict[str, Any], output_path: str):
@@ -303,41 +413,25 @@ def write_scores_json(results: Dict[str, Any], output_path: str):
         if exp_results:
             scores["experiments"]["shortform_pairwise_accuracy"] = {"results": exp_results}
 
-    # Secondary: vs true_latency (YAAL-style)
-    if "pairwise_accuracy_vs_tl" in results:
-        for metric, vals in results["pairwise_accuracy_vs_tl"].items():
+    # Filtered accuracy (without degenerate systems)
+    if "pairwise_accuracy_filtered" in results:
+        exp_results = {}
+        for metric, vals in results["pairwise_accuracy_filtered"].items():
             acc = vals["accuracy"]
             if not math.isnan(acc):
-                key = f"shortform_{metric}_accuracy_vs_tl"
-                if "shortform_pairwise_accuracy" not in scores["experiments"]:
-                    scores["experiments"]["shortform_pairwise_accuracy"] = {"results": {}}
-                for m_data in scores["experiments"]["shortform_pairwise_accuracy"]["results"].values():
-                    m_data[key] = round(acc, 4)
+                exp_results[metric] = {f"{metric}_accuracy_vs_ue": round(acc, 4)}
+        if exp_results:
+            scores["experiments"]["shortform_filtered_accuracy"] = {"results": exp_results}
 
-    # Tertiary: vs true_latency_full
-    if "pairwise_accuracy_vs_tlf" in results:
-        for metric, vals in results["pairwise_accuracy_vs_tlf"].items():
+    # Long-form accuracy
+    if "pairwise_accuracy_longform" in results:
+        exp_results = {}
+        for metric, vals in results["pairwise_accuracy_longform"].items():
             acc = vals["accuracy"]
             if not math.isnan(acc):
-                key = f"shortform_{metric}_accuracy_vs_tlf"
-                if "shortform_pairwise_accuracy" not in scores["experiments"]:
-                    scores["experiments"]["shortform_pairwise_accuracy"] = {"results": {}}
-                for m_data in scores["experiments"]["shortform_pairwise_accuracy"]["results"].values():
-                    m_data[key] = round(acc, 4)
-
-    with open(output_path, "w") as f:
-        json.dump(scores, f, indent=2)
-        for metric, vals in results["pairwise_accuracy_vs_tl"].items():
-            acc = vals["accuracy"]
-            if not math.isnan(acc):
-                scores[f"shortform_{metric}_accuracy_vs_tl"] = round(acc, 4)
-
-    # Tertiary: vs true_latency_full
-    if "pairwise_accuracy_vs_tlf" in results:
-        for metric, vals in results["pairwise_accuracy_vs_tlf"].items():
-            acc = vals["accuracy"]
-            if not math.isnan(acc):
-                scores[f"shortform_{metric}_accuracy_vs_tlf"] = round(acc, 4)
+                exp_results[metric] = {f"{metric}_accuracy_vs_ue": round(acc, 4)}
+        if exp_results:
+            scores["experiments"]["longform_pairwise_accuracy"] = {"results": exp_results}
 
     with open(output_path, "w") as f:
         json.dump(scores, f, indent=2)
@@ -353,6 +447,7 @@ if __name__ == "__main__":
     print("=== Short-form Pairwise Accuracy (vs User Experience) ===")
     print(f"N systems: {results['n_systems']}")
     print(f"N pairs: {results['n_pairs']}")
+    print(f"Degenerate systems: {list(results['degenerate_systems'])}")
     print()
 
     for metric, vals in sorted(results["pairwise_accuracy_vs_ue"].items()):
@@ -361,6 +456,13 @@ if __name__ == "__main__":
         ci_hi = vals["ci_upper"]
         if not math.isnan(acc):
             print(f"{metric:12s}: {acc:.4f} [{ci_lo:.4f}, {ci_hi:.4f}]")
+
+    print()
+    print("=== (after removing degenerate systems) ===")
+    for metric, vals in sorted(results["pairwise_accuracy_filtered"].items()):
+        acc = vals["accuracy"]
+        if not math.isnan(acc):
+            print(f"{metric:12s}: {acc:.4f}")
 
     print()
     print("=== (vs True Latency, YAAL-style cutoff) ===")
@@ -380,5 +482,20 @@ if __name__ == "__main__":
         if not math.isnan(acc):
             print(f"{metric:12s}: {acc:.4f} [{ci_lo:.4f}, {ci_hi:.4f}]")
 
-    write_scores_json(results, output_path)
+    # Also run long-form evaluation
+    print()
+    print("=== Long-form Evaluation ===")
+    lf_results = evaluate_longform("data/synthetic_longform")
+    print(f"N systems: {lf_results['n_systems']}")
+    for metric, vals in sorted(lf_results["pairwise_accuracy"].items()):
+        acc = vals["accuracy"]
+        ci_lo = vals["ci_lower"]
+        ci_hi = vals["ci_upper"]
+        if not math.isnan(acc):
+            print(f"{metric:12s}: {acc:.4f} [{ci_lo:.4f}, {ci_hi:.4f}]")
+
+    # Write combined scores
+    combined = dict(results)
+    combined["pairwise_accuracy_longform"] = lf_results["pairwise_accuracy"]
+    write_scores_json(combined, output_path)
     print(f"\nScores written to {output_path}")

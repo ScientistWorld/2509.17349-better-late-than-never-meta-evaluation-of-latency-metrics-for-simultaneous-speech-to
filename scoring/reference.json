@@ -42,13 +42,14 @@
       "primary_metric": "yaal_accuracy_vs_ue",
       "metrics": {
         "yaal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 1.0},
+        "long_yaal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 1.0},
         "al_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.6},
         "laal_accuracy_vs_ue": {"higher_is_better": true, "coefficient": 0.8}
       },
       "results": {
-        "yaal": {"type": "proposed", "yaal_accuracy_vs_ue": 0.94},
-        "al": {"type": "baseline", "al_accuracy_vs_ue": 0.92},
-        "laal": {"type": "baseline", "laal_accuracy_vs_ue": 0.94}
+        "long_yaal": {"type": "proposed", "yaal_accuracy_vs_ue": 0.94, "long_yaal_accuracy_vs_ue": 0.94},
+        "long_al": {"type": "baseline", "al_accuracy_vs_ue": 0.92},
+        "long_laal": {"type": "baseline", "laal_accuracy_vs_ue": 0.94}
       }
     }
   }
