@@ -32,7 +32,7 @@
 ## What Remains
 
 - Commit and push the repaired evaluation pipeline.
-- Submit a CPU job that runs the packaged end-to-end reproduction script.
+- Run the prepared CPU job that executes `scripts/reproduce.sh` and validates the produced scores inside the packaged environment.
 - Strengthen the synthetic long-form benchmark so `LongAP` no longer ties the best metrics; that is the main gap before claiming a stronger long-form milestone.
 
 ## Issues Encountered
@@ -45,3 +45,4 @@
 - The original IWSLT shared-task logs and alignment pipeline are not bundled in the workspace. The packaged benchmark is synthetic but preserves the key pathologies the paper studies: degenerate short-form tails and long-form cross-segment spillover.
 - ATD and StreamLAAL are not implemented in the vendored OmniSTEval tree, so the packaged scoring contract focuses on the repo-supported baselines: AL, LAAL, AP, and DAL.
 - The current `core_claim` is supported by the short-form reproduction. The long-form synthetic benchmark still needs refinement because `LongAP` remains too accurate on the present construction.
+- This turn packages a CPU-only verification run rather than a new training experiment, because the method is an evaluation toolkit and the remaining risk is environment reproducibility rather than model optimization.

@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 0
+test: true
 milestone: core_claim
-notes: "Stopping after 10 consecutive environment build failures. Core claim was validated locally, but the scheduler could not build any runnable environment."
+notes: "CPU verification run: execute scripts/reproduce.sh and validate the packaged OmniSTEval-based short-form core-claim reproduction inside the job environment."
