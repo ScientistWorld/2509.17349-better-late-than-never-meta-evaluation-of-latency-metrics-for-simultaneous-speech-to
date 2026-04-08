@@ -1,7 +1,8 @@
-# End-of-turn action file.
-# Edit this file before your turn ends to signal what the system should do next.
-#
-# Signal that you are done:
-action: done
-milestone: near_complete
-notes: "near_complete: all 3 core experiments reproduced. YAAL: 91.03% (short-form, #1), 100% (filtered), 90% (long-form). Fixed write_scores_json bug, updated scripts to python3, all validation passes. Remaining gaps: SOFTSEGMENTER eval (requires real audio/alignment tools), full paper scale (requires proprietary IWSLT data), additional language pairs."
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
+test: false
+milestone: majority
+notes: ""
