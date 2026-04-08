@@ -8,13 +8,13 @@ set -e
 cd /home/user
 
 echo "=== Generating synthetic short-form data ==="
-python method/synthetic_data.py data/synthetic_shortform
+python3 method/synthetic_data.py data/synthetic_shortform
 
 echo "=== Generating synthetic long-form data ==="
-python method/synthetic_longform.py data/synthetic_longform
+python3 method/synthetic_longform.py data/synthetic_longform
 
 echo "=== Running short-form evaluation ==="
-python -m eval.evaluate \
+python3 -m eval.evaluate \
     data/synthetic_shortform \
     scoring/scores.json
 

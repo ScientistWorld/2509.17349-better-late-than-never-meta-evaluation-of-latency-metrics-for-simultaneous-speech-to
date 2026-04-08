@@ -9,7 +9,7 @@ set -e
 cd /home/user
 
 echo "=== Running baseline evaluation ==="
-python -m eval.evaluate \
+python3 -m eval.evaluate \
     data/synthetic_shortform \
     scoring/scores_baseline.json
 

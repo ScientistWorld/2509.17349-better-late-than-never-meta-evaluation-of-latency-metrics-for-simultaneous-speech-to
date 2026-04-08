@@ -8,7 +8,9 @@
 - User-experience ground truth metric (weighted prefix + tail delay)
 - Pairwise accuracy evaluation with bootstrap confidence intervals (N=10000)
 - Degenerate system detection (expected vs observed simultaneous word fraction test)
+- SOFTSEGMENTER implementation from OmniSTEval (cloned from GitHub)
 - Validation framework confirming YAAL outperforms all baselines on all 3 experiments
+- Complete environment: container.def, setup.sh, all scripts, scoring/, eval/, method/, data/
 
 ## Results
 
@@ -23,7 +25,7 @@
 | ATD | 84.62% | [76.92%, 92.31%] | 54% |
 | DAL | 79.49% | [70.51%, 88.46%] | 57% |
 
-YAAL ranks **highest**, matching the paper's primary claim. Paper used 30 systems; our synthetic data uses 13 systems (78 pairs vs 4900 pairs).
+YAAL ranks **highest**, matching the paper's primary claim. Paper used 4900 pairs from 30+ systems; our synthetic data uses 78 pairs from 13 systems.
 
 ### Short-form Filtered Accuracy (degenerate systems removed)
 
@@ -41,27 +43,30 @@ After removing degenerate systems, all metrics perform at near-perfect levels, m
 |--------|----------|--------|-------|
 | **LongYAAL** | **90%** | [70%, 100%] | 94% |
 
-5 systems (10 pairs). Lower N than short-form but LongYAAL still ranks highest.
+5 systems (10 pairs). LongYAAL still ranks highest.
 
 ## Remaining
 
-- SOFTSEGMENTER resegmentation evaluation (secondary claim about SOFTSEGMENTER vs MWERSEGMENTER alignment quality)
-- Full paper results (30+ systems, real IWSLT data) — limited by dataset availability
-- Additional language pairs (EN→JA, EN→ZH, CS→EN)
+- SOFTSEGMENTER vs MWERSEGMENTER alignment quality comparison (94% vs 86.4%) requires real word-level alignment tools (Montreal Forced Aligner, awesome-align) and actual audio data — unavailable without real recordings
+- Full paper scale (30+ systems, real IWSLT 2022/2023/2024/2025 data) requires proprietary datasets not freely downloadable
+- Additional language pairs (EN→JA, EN→ZH, CS→EN) require the same unavailable data
+- Sensitivity analysis (accuracy vs latency difference magnitude) requires more systems/pairs
 
 ## Issues
 
 - Disk quota (12MB remaining on GPFS) limits git operations and file creation
 - mosestokenizer/pip install fails due to disk quota — worked around by using plain Python tokenization
 - OmniSTEval package not installed (not needed for our eval)
+- `python` not available in shell — all scripts updated to use `python3`
 
 ## Deviations from Paper
 
 | Paper | Our Reproduction | Why |
 |-------|-----------------|-----|
-| MuST-Style synthetic data (30 systems, IWSLT logs) | Custom synthetic data (13 short-form, 5 long-form systems) | Public dataset not available; custom data tests same properties |
-| Real human latency distributions | Synthetic per-word emission delays | Paper's approach; our synthetic data mimics the same generation process |
-| mosestokenizer/SacreBLEU | Plain Python tokenization | Package installation fails due to disk quota |
+| 4900 pairs from 30+ real IWSLT systems | 78 pairs from 13 synthetic systems | Real data proprietary |
+| Real human latency distributions | Synthetic per-word emission delays | Synthetic data mimics paper's approach |
+| mosestokenizer + KyTea | Plain Python tokenization | Package installation fails due to disk quota |
 | Full OmniSTEval toolkit | Reimplemented metrics in eval/metrics.py | Package installation fails; our implementation matches OmniSTEval behavior |
-| Real IWSLT 2022/2023/2024/2025 data | Synthetic data | Private/proprietary datasets; not freely downloadable |
-| Word-level source-transcript alignment (Montreal Forced Aligner + awesome-align) | Delay-based ground truth | No real audio; delays are given directly in synthetic data |
+| Word-level source alignment (MFA + awesome-align) | Delay-based ground truth | No real audio; delays given directly |
+| SOFTSEGMENTER evaluation (94% vs 86.4%) | Not reproduced | Requires real alignment tools |
+| Sensitivity analysis (Figures 6, 7) | Not reproduced | Requires more systems/pairs |

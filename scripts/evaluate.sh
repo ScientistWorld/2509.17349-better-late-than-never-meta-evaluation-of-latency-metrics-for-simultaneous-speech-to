@@ -12,7 +12,7 @@ cd /home/user
 mkdir -p scoring
 
 # Run the evaluation
-python -m eval.evaluate \
+python3 -m eval.evaluate \
     "data/synthetic_shortform" \
     "scoring/scores.json"
 

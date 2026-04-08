@@ -399,34 +399,38 @@ def pairwise_accuracy_filtered(
     return accuracy, ci_lower, ci_upper, len(comparisons)
 
 
-def write_scores_json(results: Dict[str, Any], output_path: str):
+def write_scores_json(
+    shortform_results: Dict[str, Any],
+    longform_results: Dict[str, Any],
+    output_path: str,
+):
     """Write evaluation results to scores.json in experiment format."""
     scores: Dict[str, Any] = {"experiments": {}}
 
-    # Primary results: vs user_experience ground truth
-    if "pairwise_accuracy_vs_ue" in results:
+    # Short-form pairwise accuracy (all systems, vs user_experience)
+    if "pairwise_accuracy_vs_ue" in shortform_results:
         exp_results = {}
-        for metric, vals in results["pairwise_accuracy_vs_ue"].items():
+        for metric, vals in shortform_results["pairwise_accuracy_vs_ue"].items():
             acc = vals["accuracy"]
             if not math.isnan(acc):
                 exp_results[metric] = {f"{metric}_accuracy_vs_ue": round(acc, 4)}
         if exp_results:
             scores["experiments"]["shortform_pairwise_accuracy"] = {"results": exp_results}
 
-    # Filtered accuracy (without degenerate systems)
-    if "pairwise_accuracy_filtered" in results:
+    # Short-form filtered accuracy (without degenerate systems)
+    if "pairwise_accuracy_filtered" in shortform_results:
         exp_results = {}
-        for metric, vals in results["pairwise_accuracy_filtered"].items():
+        for metric, vals in shortform_results["pairwise_accuracy_filtered"].items():
             acc = vals["accuracy"]
             if not math.isnan(acc):
                 exp_results[metric] = {f"{metric}_accuracy_vs_ue": round(acc, 4)}
         if exp_results:
             scores["experiments"]["shortform_filtered_accuracy"] = {"results": exp_results}
 
-    # Long-form accuracy
-    if "pairwise_accuracy_longform" in results:
+    # Long-form pairwise accuracy
+    if "pairwise_accuracy" in longform_results:
         exp_results = {}
-        for metric, vals in results["pairwise_accuracy_longform"].items():
+        for metric, vals in longform_results["pairwise_accuracy"].items():
             acc = vals["accuracy"]
             if not math.isnan(acc):
                 exp_results[metric] = {f"{metric}_accuracy_vs_ue": round(acc, 4)}
@@ -494,8 +498,6 @@ if __name__ == "__main__":
         if not math.isnan(acc):
             print(f"{metric:12s}: {acc:.4f} [{ci_lo:.4f}, {ci_hi:.4f}]")
 
-    # Write combined scores
-    combined = dict(results)
-    combined["pairwise_accuracy_longform"] = lf_results["pairwise_accuracy"]
-    write_scores_json(combined, output_path)
+    # Write scores
+    write_scores_json(results, lf_results, output_path)
     print(f"\nScores written to {output_path}")

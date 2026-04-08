@@ -22,7 +22,7 @@ echo "=== Downloading dependencies ==="
 if [ -d "/home/user/method/OmniSTEval" ]; then
     echo "OmniSTEval found at /home/user/method/OmniSTEval"
     # Install OmniSTEval in editable mode
-    pip install -e /home/user/method/OmniSTEval
+    uv pip install --system -e /home/user/method/OmniSTEval
     echo "OmniSTEval installed successfully"
 fi
 
