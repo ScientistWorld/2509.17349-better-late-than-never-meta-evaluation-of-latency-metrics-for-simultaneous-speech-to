@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "Retry CPU reproduction job after switching the container to a local Quay-based OCI archive, avoiding remote registry, Apptainer library, and debootstrap dependencies during the build."
+notes: "Retry CPU reproduction job after switching the container to pull directly from quay.io/fedora/fedora:41, removing the missing local OCI archive dependency from the build."

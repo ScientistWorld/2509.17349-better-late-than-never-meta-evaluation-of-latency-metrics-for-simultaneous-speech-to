@@ -5,8 +5,8 @@
 # The container packages everything needed to run the OmniSTEval toolkit
 # and evaluate latency metrics for simultaneous speech-to-text translation.
 
-Bootstrap: oci-archive
-From: /home/user/environment/fedora-41.oci.tar
+Bootstrap: docker
+From: quay.io/fedora/fedora:41
 
 %post
     dnf install -y \
