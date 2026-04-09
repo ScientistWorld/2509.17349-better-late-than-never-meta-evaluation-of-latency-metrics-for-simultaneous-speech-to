@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 0
+test: true
 milestone: core_claim
-notes: "Verification complete: workspace is usable as a partial gym for the short-form core claim; long-form remains unscored reference context."
+notes: "CPU smoke test on a compute node: regenerate the benchmark, run OmniSTEval end-to-end, and validate scoring/packaging for the short-form core-claim environment."

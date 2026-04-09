@@ -22,6 +22,10 @@
 - Final verification limited active gym scoring to the reliable short-form experiments.
 - Long-form results remain reference-only context and do not support a higher milestone.
 
+### [2026-04-09 11:56] - core_claim
+- Prepared a compute-node CPU verification run for the packaged reproduction.
+- Submission will regenerate the benchmark, run OmniSTEval end-to-end, and validate the scoring contract inside the job environment.
+
 ## Stop Justification
 
 - Stopping at `core_claim` is the accurate endpoint for this workspace.
