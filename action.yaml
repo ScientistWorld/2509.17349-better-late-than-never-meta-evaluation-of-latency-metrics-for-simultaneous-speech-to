@@ -1,5 +1,3 @@
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim
-notes: "CPU smoke test on a compute node: regenerate the benchmark, run OmniSTEval end-to-end, and validate scoring/packaging for the short-form core-claim environment."
+notes: "Final verification complete: partial short-form gym is clean and usable, but the evidence supports core_claim rather than majority."

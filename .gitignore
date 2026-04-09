@@ -23,6 +23,7 @@ jobs/
 outputs/
 logs/
 tmp/
+tmp_pkgs/
 .venv/
 .local/
 shared/
@@ -58,3 +59,8 @@ dist/
 *.whl
 wandb/
 .wandb/
+docopt-0.6.2/
+docopt.tar.gz
+=1.2.1
+=2.5.1
+=6.0.3

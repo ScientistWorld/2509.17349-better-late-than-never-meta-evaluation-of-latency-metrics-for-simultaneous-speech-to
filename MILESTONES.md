@@ -26,6 +26,10 @@
 - Prepared a compute-node CPU verification run for the packaged reproduction.
 - Submission will regenerate the benchmark, run OmniSTEval end-to-end, and validate the scoring contract inside the job environment.
 
+### [2026-04-09 12:10] - core_claim
+- Final verification found that `majority` was not supported by the evidence in the workspace.
+- Confirmed the accurate endpoint is `core_claim`: the official method code runs and the packaged short-form benchmark supports the paper's short-form core claim, while long-form remains reference-only context.
+
 ## Stop Justification
 
 - Stopping at `core_claim` is the accurate endpoint for this workspace.

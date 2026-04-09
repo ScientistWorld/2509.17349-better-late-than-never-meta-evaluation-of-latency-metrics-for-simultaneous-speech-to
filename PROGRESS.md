@@ -13,7 +13,7 @@
 - Rewrote the workspace scripts and scoring contract around this benchmark.
 - Fixed [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) so it uses the vendored package tree in `/home/user/pkgs` and calls the evaluator with the correct arguments.
 - Ran [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) successfully end-to-end and validated [scoring/scores.json](/home/user/scoring/scores.json) with `python validate.py --compare`.
-- Prepared a compute-node CPU smoke test via [scripts/run.sh](/home/user/scripts/run.sh) so the packaged environment can be verified outside the login node.
+- Final verification confirmed that the workspace is usable as a partial short-form gym and not as a majority-coverage reproduction of the full paper.
 
 ## Results Achieved
 
@@ -34,6 +34,7 @@
 
 - Strengthen the synthetic long-form benchmark so weak long-form baselines no longer tie the best metric; that is the main gap before claiming a stronger milestone.
 - If future work extends the gym, add a reliable long-form scored experiment and then reintroduce it into `scoring/scores.json`.
+- If full-paper reproduction is desired, replace the synthetic benchmark with the paper's real log-and-alignment pipeline or a better-supported public substitute of comparable difficulty.
 
 ## Issues Encountered
 
@@ -49,6 +50,6 @@
 ## Final Status
 
 - Final milestone: `core_claim`
-- Gym status: partial but usable; compute-node verification submitted
+- Gym status: partial but usable
 - Active scored experiments: `shortform_pairwise_accuracy`, `shortform_filtered_accuracy`
 - Unscored context: long-form synthetic evaluation remains packaged for future extension but is intentionally excluded from gym scoring until it becomes discriminative.

@@ -2,25 +2,27 @@
 
 ## Initial Assessment
 
-The workspace was in a usable but overstated state. The packaged evaluation code ran, import separation was clean, and the short-form synthetic benchmark supported the paper's core short-form claim. However, the active scoring contract still included a long-form experiment that the workspace itself described as non-discriminative, and several method-safe documents leaked the proposed method by name. The claimed `majority` milestone was not justified by the actual reproduced evidence.
+The workspace was functional and reasonably organized, but the claimed milestone was overstated. The official OmniSTEval implementation was present and runnable, import separation was clean, and the short-form synthetic benchmark supported the paper's short-form core claim. However, the reproduced evidence did not cover a majority of the paper's real experiments, and the gym remained synthetic and short-form-centric.
 
 ## Issues Found
 
-- Critical: `scoring/scores.json` included `longform_pairwise_accuracy` even though the current synthetic long-form benchmark does not separate the proposed metric from weak baselines. Keeping it in active gym scoring would reward a non-discriminative setup.
-- Minor: `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md` leaked method names and method-specific framing that are unsafe for from-scratch mode.
-- Minor: `scoring/reference.json` weights and coefficients gave too much active scoring mass to supporting experiments relative to the main short-form result.
+- Critical: the claimed `majority` milestone was not justified. The active workspace supports a packaged synthetic short-form `core_claim`, not majority coverage of the paper's empirical results.
+- Minor: the workspace root and method folder still contained stale tracked artifacts and unused generators that cluttered the gym surface and weakened the data/method separation.
+- Minor: the gym-facing scoring docs were mostly safe, but some wording was more implementation-specific than necessary for from-scratch use.
+- Minor: the experiment weights in [reference.json](/home/user/scoring/reference.json) could better reflect the intended dominance of the primary short-form experiment under renormalized gym scoring.
 
 ## Fixes Applied
 
-- Removed `longform_pairwise_accuracy` from `scoring/scores.json` so the gym only scores the reliable short-form reproduction.
-- Reweighted `scoring/reference.json` so the main short-form experiment dominates the renormalized gym score, the filtered short-form experiment remains supporting evidence, and long-form stays reference-only context.
-- Rewrote the scoring documentation to keep `scoring/EXPERIMENTS.md` method-agnostic and the other gym-guidance files high-level and safer for from-scratch use.
+- Kept the milestone at the evidence-supported level, `core_claim`, and updated [MILESTONES.md](/home/user/MILESTONES.md) plus [PROGRESS.md](/home/user/PROGRESS.md) to reflect that final judgment explicitly.
+- Tightened [scoring/EXPERIMENTS.md](/home/user/scoring/EXPERIMENTS.md), [scoring/TARGETS.md](/home/user/scoring/TARGETS.md), and [scoring/CONSTRAINTS.md](/home/user/scoring/CONSTRAINTS.md) so they stay high-level, method-safe, and explicit about benchmark difficulty.
+- Reweighted [scoring/reference.json](/home/user/scoring/reference.json) so the primary short-form experiment carries more of the active gym score after renormalization.
+- Added ignore rules for stale packaging artifacts and removed unused tracked files that did not belong in the final gym surface.
 
 ## Final Judgment
 
-This workspace is usable as a short-form latency-metric gym, not as a full paper gym. A scientist agent can work meaningfully in both improve and from-scratch modes on the packaged short-form benchmark, but the long-form portion should be treated as unfinished reference context rather than an active scored target.
+This workspace is usable as a partial gym for the short-form latency-metric problem, not as a majority-coverage gym for the entire paper. A scientist agent can work meaningfully in both improve and from-scratch modes on the packaged short-form benchmark, but the long-form portion should be treated as unfinished reference context rather than an active scored target.
 
 - Milestone: core_claim
 - Ready for gym use: partial
-- Confidence: medium
-- Key limitation: the scored gym covers only the synthetic short-form core claim; long-form remains unscored context.
+- Confidence: high
+- Key limitation: the scored gym covers only a synthetic short-form core claim; it does not reproduce the paper's real multi-dataset majority of results.

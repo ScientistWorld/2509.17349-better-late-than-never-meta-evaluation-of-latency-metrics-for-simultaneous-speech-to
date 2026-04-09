@@ -2,7 +2,7 @@
   "experiments": {
     "shortform_pairwise_accuracy": {
       "description": "Table 3, short-form all-system-pairs accuracy against true latency. We keep the repo-supported metrics only.",
-      "weight": 0.65,
+      "weight": 0.75,
       "primary_metric": "yaal_accuracy",
       "metrics": {
         "yaal_accuracy": {"higher_is_better": true, "coefficient": 1.0},
@@ -21,7 +21,7 @@
     },
     "shortform_filtered_accuracy": {
       "description": "Table 3, short-form accuracy after removing degenerate policies.",
-      "weight": 0.20,
+      "weight": 0.10,
       "primary_metric": "yaal_accuracy",
       "metrics": {
         "yaal_accuracy": {"higher_is_better": true, "coefficient": 0.6},
