@@ -53,3 +53,4 @@
 - Gym status: partial but usable
 - Active scored experiments: `shortform_pairwise_accuracy`, `shortform_filtered_accuracy`
 - Unscored context: long-form synthetic evaluation remains packaged for future extension but is intentionally excluded from gym scoring until it becomes discriminative.
+- Final wrap-up status: scoring guidance, constraints, direction, milestone log, and verification report are complete; `python validate.py` passes.

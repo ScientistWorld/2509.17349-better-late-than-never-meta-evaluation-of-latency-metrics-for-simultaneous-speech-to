@@ -30,5 +30,7 @@
 - [x] Install dependencies and run the new evaluation locally
 - [x] Validate `scoring/reference.json`
 - [x] Update `PROGRESS.md` and `MILESTONES.md` from measured results
+- [x] Write `VERIFICATION.md` and confirm the evidence-supported milestone
 - [x] Commit and push
 - [x] Prepare the reproduction job submission
+- [x] Final wrap-up of scoring docs, constraints, and research direction

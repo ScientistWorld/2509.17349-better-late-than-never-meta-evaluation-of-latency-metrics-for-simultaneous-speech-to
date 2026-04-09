@@ -30,9 +30,14 @@
 - Final verification found that `majority` was not supported by the evidence in the workspace.
 - Confirmed the accurate endpoint is `core_claim`: the official method code runs and the packaged short-form benchmark supports the paper's short-form core claim, while long-form remains reference-only context.
 
+### [2026-04-09 12:22] - core_claim
+- Completed final wrap-up: scoring targets, experiment descriptions, constraints, and research direction were checked and tightened for gym use.
+- Re-ran `python validate.py` successfully and prepared the repository for final handoff at the evidence-supported `core_claim` milestone.
+
 ## Stop Justification
 
 - Stopping at `core_claim` is the accurate endpoint for this workspace.
 - The short-form core claim is reproduced with the official method implementation and a packaged synthetic benchmark that preserves the paper's key failure mode.
 - The long-form setup runs, but the current synthetic long-form benchmark is not discriminative enough for scored gym use, so claiming `core_claim_plus` or higher would overstate the evidence.
 - Final wrap-up focused on making the workspace a clean short-form research gym rather than inflating the milestone.
+- The repository now contains the required scoring guidance and verification record, but the correct final judgment remains `core_claim`, not `majority`.
