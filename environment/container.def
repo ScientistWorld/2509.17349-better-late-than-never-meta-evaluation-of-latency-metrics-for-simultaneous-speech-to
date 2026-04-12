@@ -29,17 +29,9 @@ Include: dnf
     mkdir -p /home/user/baseline
 
     chmod 755 /home/user
-
-
-    # --- Merged from setup.sh ---
-    pip install --break-system-packages uv 2>/dev/null || pip install uv 2>/dev/null || true
-    export UV_SYSTEM_PYTHON=1 UV_BREAK_SYSTEM_PACKAGES=1
-    # Runtime Python dependencies are vendored in /home/user/pkgs so the
-    # reproduction does not rely on mutable system site-packages.
-    
-    set -euo pipefail
-    
-    echo "Using vendored Python packages from /home/user/pkgs; no pip installs required."
+    # Python packages are handled by environment/setup.sh. The runtime for this
+    # workspace currently uses vendored packages under /home/user/pkgs, so no
+    # additional container-time Python installation is required here.
 
 %environment
     export HOME=/home/user

@@ -7,6 +7,7 @@ The workspace was functional and reasonably organized, but the claimed milestone
 ## Issues Found
 
 - Critical: the claimed `majority` milestone was not justified. The active workspace supports a packaged synthetic short-form `core_claim`, not majority coverage of the paper's empirical results.
+- Minor: [environment/container.def](/home/user/environment/container.def) still had Python setup logic embedded in `%post`, which weakened the required split between OS-level container setup and `environment/setup.sh`.
 - Minor: the workspace root and method folder still contained stale tracked artifacts and unused generators that cluttered the gym surface and weakened the data/method separation.
 - Minor: the gym-facing scoring docs were mostly safe, but some wording was more implementation-specific than necessary for from-scratch use.
 - Minor: the experiment weights in [reference.json](/home/user/scoring/reference.json) could better reflect the intended dominance of the primary short-form experiment under renormalized gym scoring.
@@ -19,6 +20,7 @@ The workspace was functional and reasonably organized, but the claimed milestone
 - Added ignore rules for stale packaging artifacts and removed unused tracked files that did not belong in the final gym surface.
 - Reworked [eval/evaluate.py](/home/user/eval/evaluate.py) so long-form temporary outputs are deleted immediately after parsing, preventing quota failures during verification runs.
 - Improved [data/generate_benchmark.py](/home/user/data/generate_benchmark.py) with more heterogeneous long-form timing and additional boundary-shaped policies, while still keeping long-form scores as unscored context because they do not yet justify a stronger milestone.
+- Cleaned [environment/container.def](/home/user/environment/container.def) so it stays OS-level only; Python setup remains delegated to [environment/setup.sh](/home/user/environment/setup.sh), which is currently a no-op because dependencies are vendored.
 
 ## Final Judgment
 
