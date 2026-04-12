@@ -17,6 +17,8 @@ The workspace was functional and reasonably organized, but the claimed milestone
 - Tightened [scoring/EXPERIMENTS.md](/home/user/scoring/EXPERIMENTS.md), [scoring/TARGETS.md](/home/user/scoring/TARGETS.md), and [scoring/CONSTRAINTS.md](/home/user/scoring/CONSTRAINTS.md) so they stay high-level, method-safe, and explicit about benchmark difficulty.
 - Reweighted [scoring/reference.json](/home/user/scoring/reference.json) so the primary short-form experiment carries more of the active gym score after renormalization.
 - Added ignore rules for stale packaging artifacts and removed unused tracked files that did not belong in the final gym surface.
+- Reworked [eval/evaluate.py](/home/user/eval/evaluate.py) so long-form temporary outputs are deleted immediately after parsing, preventing quota failures during verification runs.
+- Improved [data/generate_benchmark.py](/home/user/data/generate_benchmark.py) with more heterogeneous long-form timing and additional boundary-shaped policies, while still keeping long-form scores as unscored context because they do not yet justify a stronger milestone.
 
 ## Final Judgment
 

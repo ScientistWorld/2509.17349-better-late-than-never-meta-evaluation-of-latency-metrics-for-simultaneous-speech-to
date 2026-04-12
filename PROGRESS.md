@@ -10,6 +10,8 @@
   - runs OmniSTEval on the benchmark
   - runs OmniSTEval on the bundled official short-form and long-form examples
   - writes `scoring/scores.json`
+- Updated the evaluator so long-form intermediate outputs are written to temporary directories and discarded after parsing, which prevents workspace-quota failures during resegmentation-heavy runs.
+- Strengthened the synthetic long-form generator with more heterogeneous segment timing and additional boundary-shaped policies, and now save its results as unscored context in `scoring/artifacts/longform_context.json`.
 - Rewrote the workspace scripts and scoring contract around this benchmark.
 - Fixed [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) so it uses the vendored package tree in `/home/user/pkgs` and calls the evaluator with the correct arguments.
 - Ran [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) successfully end-to-end and validated [scoring/scores.json](/home/user/scoring/scores.json) with `python validate.py --compare`.
@@ -23,16 +25,18 @@
   - DAL / AP pairwise accuracy: `0.4000`
   - Filtered short-form accuracy: all metrics recover to `1.0000`
 - Long form:
-  - LongYAAL pairwise accuracy: `1.0000`
-  - LongAL / LongLAAL pairwise accuracy: `0.9000`
-  - LongDAL / LongAP pairwise accuracy: `1.0000`
+  - Context-only long-form benchmark after the latest stress-test update:
+    - LongYAAL pairwise accuracy: `1.0000`
+    - LongAL / LongLAAL pairwise accuracy: `0.9444`
+    - LongDAL pairwise accuracy: `0.7778`
+    - LongAP pairwise accuracy: `1.0000`
 - Official examples:
   - The bundled short-form degenerate example is flagged as degenerate by OmniSTEval.
   - The bundled long-form resegmentation example runs successfully and produces latency scores.
 
 ## What Remains
 
-- Strengthen the synthetic long-form benchmark so weak long-form baselines no longer tie the best metric; that is the main gap before claiming a stronger milestone.
+- Strengthen the synthetic long-form benchmark so `LongAP` no longer ties `LongYAAL`; that remains the main gap before claiming a stronger milestone.
 - If future work extends the gym, add a reliable long-form scored experiment and then reintroduce it into `scoring/scores.json`.
 - If full-paper reproduction is desired, replace the synthetic benchmark with the paper's real log-and-alignment pipeline or a better-supported public substitute of comparable difficulty.
 
@@ -40,6 +44,7 @@
 
 - The prior workspace state overstated progress and used a custom latency surrogate instead of the paper's true-latency setup. That work has been removed from the main evaluation path.
 - The login-node Python environment ran out of writable system-package space, so the runtime now uses the vendored dependencies in `/home/user/pkgs` instead of relying on mutable site-packages.
+- Long-form runs can create large resegmentation artifacts; the evaluator now deletes those intermediates immediately after parsing to stay within workspace quota.
 
 ## Deviations from Paper
 
@@ -52,5 +57,5 @@
 - Final milestone: `core_claim`
 - Gym status: partial but usable
 - Active scored experiments: `shortform_pairwise_accuracy`, `shortform_filtered_accuracy`
-- Unscored context: long-form synthetic evaluation remains packaged for future extension but is intentionally excluded from gym scoring until it becomes discriminative.
+- Unscored context: long-form synthetic evaluation remains packaged in `scoring/artifacts/longform_context.json` for future extension but is intentionally excluded from gym scoring until it becomes discriminative.
 - Final wrap-up status: scoring guidance, constraints, direction, milestone log, and verification report are complete; `python validate.py` passes.

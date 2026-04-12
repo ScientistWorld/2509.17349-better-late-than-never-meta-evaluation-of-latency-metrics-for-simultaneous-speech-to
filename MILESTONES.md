@@ -34,6 +34,12 @@
 - Completed final wrap-up: scoring targets, experiment descriptions, constraints, and research direction were checked and tightened for gym use.
 - Re-ran `python validate.py` successfully and prepared the repository for final handoff at the evidence-supported `core_claim` milestone.
 
+### [2026-04-12 03:51] - core_claim
+- Strengthened the synthetic long-form benchmark with more heterogeneous segment timing and additional boundary-shaped policies, then re-ran the official OmniSTEval evaluation end-to-end.
+- Fixed a packaging bug where long-form resegmentation artifacts could exhaust the workspace quota by routing intermediate outputs through temporary directories and keeping only parsed summaries.
+- Kept long-form results as reference-only context because the improved synthetic benchmark still leaves `LongAP` too strong to support a scored long-form claim; the active scored gym remains the two short-form experiments.
+- Prepared a fresh CPU verification submission for the cleaned evaluator and scoring contract.
+
 ## Stop Justification
 
 - Stopping at `core_claim` is the accurate endpoint for this workspace.

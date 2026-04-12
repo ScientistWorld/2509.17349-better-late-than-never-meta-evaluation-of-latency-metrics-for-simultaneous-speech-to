@@ -9,6 +9,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Dict
 
@@ -90,17 +91,18 @@ def run_official_examples() -> Dict[str, Dict[str, float | str]]:
             ARTIFACTS_DIR / "official_longform_resegmentation" / "scores.tsv",
         ),
     }
-    for name, (command, scores_path) in targets.items():
-        _run(command)
-        outputs[name] = parse_scores_tsv(str(scores_path))
+    for name, (command, _scores_path) in targets.items():
+        out_dir = Path(tempfile.mkdtemp(prefix=f"{name}_", dir=ROOT / "tmp"))
+        try:
+            patched_command = command[:-1] + [str(out_dir)]
+            _run(patched_command)
+            outputs[name] = parse_scores_tsv(str(out_dir / "scores.tsv"))
+        finally:
+            shutil.rmtree(out_dir, ignore_errors=True)
     return outputs
 
 
 def evaluate_shortform(manifest: dict) -> dict:
-    results_dir = ARTIFACTS_DIR / "synthetic_shortform"
-    shutil.rmtree(results_dir, ignore_errors=True)
-    results_dir.mkdir(parents=True, exist_ok=True)
-
     reference = {
         system_id: float(info["true_latency_ms"])
         for system_id, info in manifest["systems"].items()
@@ -109,26 +111,29 @@ def evaluate_shortform(manifest: dict) -> dict:
     degeneracy: Dict[str, str] = {}
 
     for system_id, info in manifest["systems"].items():
-        out_dir = results_dir / system_id
-        _run(
-            [
-                sys.executable,
-                "-m",
-                "omnisteval.cli",
-                "shortform",
-                "--ref_sentences_file",
-                str(BENCHMARK_DIR / "shortform" / "references.txt"),
-                "--hypothesis_file",
-                str(info["path"]),
-                "--bleu_tokenizer",
-                "13a",
-                "--word_level",
-                "--no_quality",
-                "--output_folder",
-                str(out_dir),
-            ]
-        )
-        scores = parse_scores_tsv(str(out_dir / "scores.tsv"))
+        out_dir = Path(tempfile.mkdtemp(prefix=f"shortform_{system_id}_", dir=ROOT / "tmp"))
+        try:
+            _run(
+                [
+                    sys.executable,
+                    "-m",
+                    "omnisteval.cli",
+                    "shortform",
+                    "--ref_sentences_file",
+                    str(BENCHMARK_DIR / "shortform" / "references.txt"),
+                    "--hypothesis_file",
+                    str(info["path"]),
+                    "--bleu_tokenizer",
+                    "13a",
+                    "--word_level",
+                    "--no_quality",
+                    "--output_folder",
+                    str(out_dir),
+                ]
+            )
+            scores = parse_scores_tsv(str(out_dir / "scores.tsv"))
+        finally:
+            shutil.rmtree(out_dir, ignore_errors=True)
         for metric_name in metric_values:
             metric_values[metric_name][system_id] = float(scores[metric_name])
         degeneracy[system_id] = str(scores["degenerate_policy"])
@@ -198,10 +203,6 @@ def evaluate_shortform(manifest: dict) -> dict:
 
 
 def evaluate_longform(manifest: dict) -> dict:
-    results_dir = ARTIFACTS_DIR / "synthetic_longform"
-    shutil.rmtree(results_dir, ignore_errors=True)
-    results_dir.mkdir(parents=True, exist_ok=True)
-
     reference = {
         system_id: float(info["true_latency_ms"])
         for system_id, info in manifest["systems"].items()
@@ -209,30 +210,33 @@ def evaluate_longform(manifest: dict) -> dict:
     metric_values: Dict[str, Dict[str, float]] = {name: {} for name in ("long_yaal", "long_al", "long_laal", "long_ap", "long_dal")}
 
     for system_id, info in manifest["systems"].items():
-        out_dir = results_dir / system_id
-        _run(
-            [
-                sys.executable,
-                "-m",
-                "omnisteval.cli",
-                "longform",
-                "--speech_segmentation",
-                str(BENCHMARK_DIR / "longform" / "segmentation.yaml"),
-                "--ref_sentences_file",
-                str(BENCHMARK_DIR / "longform" / "references.txt"),
-                "--hypothesis_file",
-                str(info["path"]),
-                "--hypothesis_format",
-                "jsonl",
-                "--bleu_tokenizer",
-                "13a",
-                "--word_level",
-                "--no_quality",
-                "--output_folder",
-                str(out_dir),
-            ]
-        )
-        scores = parse_scores_tsv(str(out_dir / "scores.tsv"))
+        out_dir = Path(tempfile.mkdtemp(prefix=f"longform_{system_id}_", dir=ROOT / "tmp"))
+        try:
+            _run(
+                [
+                    sys.executable,
+                    "-m",
+                    "omnisteval.cli",
+                    "longform",
+                    "--speech_segmentation",
+                    str(BENCHMARK_DIR / "longform" / "segmentation.yaml"),
+                    "--ref_sentences_file",
+                    str(BENCHMARK_DIR / "longform" / "references.txt"),
+                    "--hypothesis_file",
+                    str(info["path"]),
+                    "--hypothesis_format",
+                    "jsonl",
+                    "--bleu_tokenizer",
+                    "13a",
+                    "--word_level",
+                    "--no_quality",
+                    "--output_folder",
+                    str(out_dir),
+                ]
+            )
+            scores = parse_scores_tsv(str(out_dir / "scores.tsv"))
+        finally:
+            shutil.rmtree(out_dir, ignore_errors=True)
         for metric_name in metric_values:
             metric_values[metric_name][system_id] = float(scores[metric_name])
 
@@ -266,12 +270,16 @@ def main() -> None:
 
     experiments = {}
     experiments.update(evaluate_shortform(benchmark["shortform"]))
-    experiments.update(evaluate_longform(benchmark["longform"]))
+    longform_context = evaluate_longform(benchmark["longform"])
 
     payload = {"experiments": experiments}
     output_path = Path(args.output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    (ARTIFACTS_DIR / "longform_context.json").write_text(
+        json.dumps({"experiments": longform_context}, indent=2) + "\n",
+        encoding="utf-8",
+    )
     (ARTIFACTS_DIR / "official_examples.json").write_text(
         json.dumps(official, indent=2) + "\n",
         encoding="utf-8",
