@@ -10,5 +10,5 @@ set -euo pipefail
 
 cd /home/user
 
-mkdir -p data/benchmark scoring/artifacts
-python3 data/generate_benchmark.py data/benchmark
+mkdir -p shared/benchmark scoring/artifacts
+python3 data/generate_benchmark.py shared/benchmark
