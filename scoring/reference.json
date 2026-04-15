@@ -9,7 +9,17 @@
         "al_accuracy": {"higher_is_better": true, "coefficient": 0.5},
         "laal_accuracy": {"higher_is_better": true, "coefficient": 0.5},
         "dal_accuracy": {"higher_is_better": true, "coefficient": 0.3},
-        "ap_accuracy": {"higher_is_better": true, "coefficient": 0.2}
+        "ap_accuracy": {"higher_is_better": true, "coefficient": 0.2},
+        "latency_mae_ms": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean absolute error in milliseconds between raw latency estimates and exact true latency, which discourages ranking-only shortcuts."
+        },
+        "degenerate_policy_f1": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "F1 for detecting boundary-exploiting simultaneous policies, preserving the paper's diagnostic constraint."
+        }
       },
       "results": {
         "yaal": {"type": "proposed", "yaal_accuracy": 0.98},
@@ -28,7 +38,17 @@
         "al_accuracy": {"higher_is_better": true, "coefficient": 0.4},
         "laal_accuracy": {"higher_is_better": true, "coefficient": 0.4},
         "dal_accuracy": {"higher_is_better": true, "coefficient": 0.2},
-        "ap_accuracy": {"higher_is_better": true, "coefficient": 0.1}
+        "ap_accuracy": {"higher_is_better": true, "coefficient": 0.1},
+        "filtered_latency_mae_ms": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean absolute latency error after removing diagnosed degenerate systems, checking calibration on ordinary streaming policies."
+        },
+        "normal_policy_retention": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Fraction of known normal systems retained by the degeneracy filter, catching overzealous filtering that makes the ablation easier."
+        }
       },
       "results": {
         "yaal": {"type": "proposed", "yaal_accuracy": 0.99},
