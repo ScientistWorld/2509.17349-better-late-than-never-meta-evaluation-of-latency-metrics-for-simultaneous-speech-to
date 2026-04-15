@@ -17,7 +17,9 @@ from .metrics import pairwise_accuracy, parse_scores_tsv
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BENCHMARK_DIR = ROOT / "data" / "benchmark"
+# data/ is read-only in the sciworld workspace; stage the generated
+# benchmark in a writable location under the workspace root.
+BENCHMARK_DIR = ROOT / "shared" / "benchmark"
 ARTIFACTS_DIR = ROOT / "scoring" / "artifacts"
 OFFICIAL_EXAMPLES_DIR = ROOT / "method" / "OmniSTEval" / "examples"
 OMNISTEVAL_ROOT = ROOT / "method" / "OmniSTEval"
