@@ -1,0 +1,29 @@
+================================================================
+OmniSTEval v0.1.6  |  Longform evaluation (with resegmentation)
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis         hypotheses.txt
+  Hypothesis format  text
+  Reference          references.txt
+  Segmentation       text_segmentation.txt
+  Seg. type          text
+  Language           en
+  BLEU tokenizer     13a
+  Char-level         no
+  Offset delays      no
+  Fix CA emissions   no
+  Metrics            quality
+  Version            0.1.6
+
+Scores
+----------------------------------------------------------------
+  BLEU  22.6566
+  chrF  52.5447
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   468
+================================================================

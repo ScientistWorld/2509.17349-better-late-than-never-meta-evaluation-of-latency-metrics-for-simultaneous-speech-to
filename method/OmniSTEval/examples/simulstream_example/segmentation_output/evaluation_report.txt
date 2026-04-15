@@ -1,0 +1,63 @@
+================================================================
+OmniSTEval v0.1.6  |  Longform evaluation (with resegmentation)
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis         simulstream_log.jsonl
+  Hypothesis format  simulstream
+  Reference          references.txt
+  Segmentation       ref_segments.yaml
+  Seg. type          speech
+  Language           de
+  BLEU tokenizer     13a
+  Char-level         no
+  Offset delays      no
+  Fix CA emissions   no
+  Metrics            quality, latency
+  Version            0.1.6
+
+Scores
+----------------------------------------------------------------
+  BLEU           26.7151
+  chrF           55.4428
+  LongYAAL (CU)  2171.7749
+  LongAL (CU)    2444.8360
+  LongLAAL (CU)  2546.9688
+  LongAP (CU)    3.8977
+  LongDAL (CU)   3196.8263
+  LongYAAL (CA)  2443.5344
+  LongAL (CA)    2747.8521
+  LongLAAL (CA)  2840.6906
+  LongAP (CA)    4.1307
+  LongDAL (CA)   3498.3696
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 15
+Total Instances:   2641
+
+For long-form evaluation, empty predictions may naturally occur for segments with short references
+due to resegmentation or segments containing non-speech content such as music or silence.
+However, if many segments or segments with substantial references have empty predictions,
+this may indicate an issue with SimulST system or resegmentation.
+
+
+Instances with empty predictions:
+----------------------------------------------------------------
+Instance 115 with reference 'Vielen Dank.' has an empty prediction.
+Instance 118 with reference 'AB: Vielen Dank.' has an empty prediction.
+Instance 150 with reference 'MS: 1,5 Millionen. (DC: Okay.)' has an empty prediction.
+Instance 159 with reference 'MK: Ich kann helfen.' has an empty prediction.
+Instance 224 with reference 'Mann 3: Ich bin der Schmusetyp.' has an empty prediction.
+Instance 315 with reference 'June Cohen: Nun, Morgan, im Namen der Transparenz dies: Was ist nun genau mit den $7100 passiert?' has an empty prediction.
+Instance 319 with reference '(Applaus)' has an empty prediction.
+Instance 612 with reference '(Musik)' has an empty prediction.
+Instance 631 with reference 'Sie können das die ganze Zeit machen.' has an empty prediction.
+Instance 1131 with reference '(Musik)' has an empty prediction.
+Instance 1133 with reference 'Ich danke Ihnen.' has an empty prediction.
+Instance 2005 with reference '♫ ♫ Everybody 's looking forward to the weekend, weekend.' has an empty prediction.
+Instance 2006 with reference '♫ ♫ Friday, Friday.' has an empty prediction.
+Instance 2040 with reference '(Video) Bear Vasquez: Was bedeutet das?' has an empty prediction.
+Instance 2628 with reference '(klirren)' has an empty prediction.
+================================================================
