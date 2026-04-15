@@ -1,0 +1,23 @@
+{
+  "experiments": {
+    "longform_pairwise_accuracy": {
+      "results": {
+        "long_yaal": {
+          "long_yaal_accuracy": 1.0
+        },
+        "long_al": {
+          "long_al_accuracy": 0.9444
+        },
+        "long_laal": {
+          "long_laal_accuracy": 0.9444
+        },
+        "long_dal": {
+          "long_dal_accuracy": 0.7778
+        },
+        "long_ap": {
+          "long_ap_accuracy": 1.0
+        }
+      }
+    }
+  }
+}

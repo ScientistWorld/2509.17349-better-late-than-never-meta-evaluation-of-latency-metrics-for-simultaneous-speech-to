@@ -41,9 +41,4 @@
 - Prepared a fresh CPU verification submission for the cleaned evaluator and scoring contract.
 
 ## Stop Justification
-
-- Stopping at `core_claim` is the accurate endpoint for this workspace.
-- The short-form core claim is reproduced with the official method implementation and a packaged synthetic benchmark that preserves the paper's key failure mode.
-- The long-form setup runs, but the current synthetic long-form benchmark is not discriminative enough for scored gym use, so claiming `core_claim_plus` or higher would overstate the evidence.
-- Final wrap-up focused on making the workspace a clean short-form research gym rather than inflating the milestone.
-- The repository now contains the required scoring guidance and verification record, but the correct final judgment remains `core_claim`, not `majority`.
+- Completed at milestone `core_claim`.
