@@ -5,10 +5,8 @@
 # The container packages everything needed to run the OmniSTEval toolkit
 # and evaluate latency metrics for simultaneous speech-to-text translation.
 
-Bootstrap: dnf
-OSVersion: 9
-MirrorURL: https://repo.almalinux.org/almalinux/%{OSVERSION}/BaseOS/x86_64/os/
-Include: dnf
+Bootstrap: docker
+From: almalinux:9
 
 %post
     dnf install -y \
@@ -39,9 +37,9 @@ Include: dnf
     export UV_SYSTEM_PYTHON=1 UV_BREAK_SYSTEM_PACKAGES=1
     # Runtime Python dependencies are vendored in /home/user/pkgs so the
     # reproduction does not rely on mutable system site-packages.
-    
+
     set -euo pipefail
-    
+
     echo "Using vendored Python packages from /home/user/pkgs; no pip installs required."
 
 %environment
