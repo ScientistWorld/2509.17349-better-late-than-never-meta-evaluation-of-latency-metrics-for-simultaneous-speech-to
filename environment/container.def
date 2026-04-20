@@ -5,10 +5,8 @@
 # The container packages everything needed to run the OmniSTEval toolkit
 # and evaluate latency metrics for simultaneous speech-to-text translation.
 
-Bootstrap: dnf
-OSVersion: 9
-MirrorURL: https://repo.almalinux.org/almalinux/%{OSVERSION}/BaseOS/x86_64/os/
-Include: dnf
+Bootstrap: docker
+From: almalinux:9
 
 %post
     dnf install -y \
