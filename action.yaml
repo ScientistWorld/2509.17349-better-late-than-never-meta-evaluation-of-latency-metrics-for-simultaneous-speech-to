@@ -1,4 +1,3 @@
-action: submit
+action: done
 gpus: 0
-test: false
-notes: "Run scripts/evaluate_{train,test}.sh on CPU to regenerate scores_train.json and scores_test.json after longform split/runtime fixes."
+notes: "Deterministic synthetic shortform+longform split; 29 train metrics, 29 test metrics; shortform YAAL 0.9333 train vs 1.0 test with degeneracy F1 1.0 on both, longform pairwise is mostly saturated but long_latency_mae_ms separates YAAL at 122.8835 train vs 209.43 test; filtered shortform accuracies saturate but filtered MAE remains informative."
