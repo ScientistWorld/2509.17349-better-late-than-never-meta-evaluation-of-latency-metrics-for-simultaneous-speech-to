@@ -13,7 +13,7 @@ import sys
 import tempfile
 from itertools import combinations
 from pathlib import Path
-from typing import Dict, Iterable, List
+from typing import Dict, Iterable, List, Tuple
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -38,6 +38,22 @@ SYSTEMS = [
     {"id": "test_river_04", "policy": "stream", "latency_ms": 1115.0, "degenerate": False},
     {"id": "test_river_05", "policy": "prefix_tail", "latency_ms": 145.0, "degenerate": True},
     {"id": "test_river_06", "policy": "prefix_tail", "latency_ms": 112.0, "degenerate": True},
+]
+
+LONG_SENTENCES = [
+    "test evaluation keeps latency regimes stable while varying wording",
+    "resegmentation aligns hypotheses with reference boundaries across recordings",
+    "words can arrive after segment boundaries during streaming translation",
+    "metrics ignoring cross segment spillover will misrank streaming systems",
+    "the listener cares about when source information becomes available",
+]
+
+LONG_SYSTEMS = [
+    {"id": "test_lf_quick", "policy": "lf_quick", "latency_ms": 170.0},
+    {"id": "test_lf_medium", "policy": "lf_medium", "latency_ms": 410.0},
+    {"id": "test_lf_slow", "policy": "lf_slow", "latency_ms": 740.0},
+    {"id": "test_lf_spill", "policy": "lf_spill", "latency_ms": 220.0},
+    {"id": "test_lf_crossburst", "policy": "lf_crossburst", "latency_ms": 150.0},
 ]
 
 
@@ -130,6 +146,42 @@ def _true_latency(src_ends: List[float], delays: List[float], source_length: flo
     return sum(valid) / len(valid) if valid else float(source_length)
 
 
+def _true_latency_long(global_src_ends: List[float], delays: List[float], recording_end: float) -> float:
+    valid = [delay - src_end for src_end, delay in zip(global_src_ends, delays) if delay < recording_end]
+    return sum(valid) / len(valid) if valid else float(recording_end)
+
+
+def _delays_long(policy: str, seg_offset: float, seg_duration: float, src_ends_local: List[float], recording_end: float, rng: random.Random) -> List[float]:
+    delays: List[float] = []
+    n = len(src_ends_local)
+    for idx, src_end_local in enumerate(src_ends_local):
+        src_end = seg_offset + src_end_local
+        jitter = rng.uniform(-22.0, 22.0)
+        if policy == "lf_quick":
+            delay = src_end + 170.0 + jitter
+        elif policy == "lf_medium":
+            delay = src_end + 410.0 + jitter
+        elif policy == "lf_slow":
+            delay = src_end + 740.0 + jitter
+        elif policy == "lf_spill":
+            delay = src_end + 220.0 + jitter
+            if idx >= max(1, n // 2):
+                delay += seg_duration * 0.48
+        elif policy == "lf_crossburst":
+            prefix = max(1, n // 4)
+            if idx < prefix:
+                delay = src_end + 150.0 + jitter
+            else:
+                delay = seg_offset + seg_duration + 175.0 + (idx - prefix) * 38.0 + jitter
+        else:
+            delay = src_end + 410.0 + jitter
+        delay = min(delay, recording_end - 40.0)
+        delays.append(round(max(0.0, delay), 3))
+    for idx in range(1, len(delays)):
+        delays[idx] = round(max(delays[idx], delays[idx - 1]), 3)
+    return delays
+
+
 def _write_jsonl(path: Path, rows: Iterable[dict]) -> None:
     with path.open("w", encoding="utf-8") as handle:
         for row in rows:
@@ -178,6 +230,84 @@ def build_benchmark(base_dir: Path) -> dict:
         }
 
     manifest = {"references": str(references_path.resolve()), "systems": systems}
+    (base_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return manifest
+
+
+def build_longform_benchmark(base_dir: Path) -> dict:
+    rng = random.Random(141421)
+    base_dir.mkdir(parents=True, exist_ok=True)
+    system_rows: Dict[str, List[dict]] = {s["id"]: [] for s in LONG_SYSTEMS}
+    latency_sums: Dict[str, float] = {s["id"]: 0.0 for s in LONG_SYSTEMS}
+    counts: Dict[str, int] = {s["id"]: 0 for s in LONG_SYSTEMS}
+    segmentation_lines: List[str] = []
+    references: List[str] = []
+
+    for rec_idx in range(10):
+        rec_id = f"test_rec_{rec_idx:03d}"
+        sentence_set: List[str] = []
+        seg_infos: List[Tuple[float, float, List[float], str]] = []
+        offset_ms = 0.0
+
+        for seg_idx in range(5 + (rec_idx % 2)):
+            sentence = LONG_SENTENCES[(rec_idx * 4 + seg_idx) % len(LONG_SENTENCES)]
+            sentence_set.append(sentence)
+            words = sentence.split()
+            seg_duration = (420.0 if seg_idx % 2 == 0 else 580.0) * len(words) + rng.uniform(90.0, 170.0)
+            active_ratio = rng.uniform(0.28, 0.78)
+            active_duration = seg_duration * active_ratio
+            speech_offset = rng.uniform(0.0, max(0.0, seg_duration - active_duration) * 0.88)
+            src_ends = [round(speech_offset + v, 3) for v in _word_end_times(len(words), active_duration, rng)]
+            seg_infos.append((offset_ms, seg_duration, src_ends, sentence))
+            segmentation_lines.append(
+                f"- wav: {rec_id}\n"
+                f"  offset: {offset_ms / 1000.0:.6f}\n"
+                f"  duration: {seg_duration / 1000.0:.6f}\n"
+            )
+            references.append(sentence)
+            offset_ms += seg_duration
+
+        recording_end = offset_ms
+
+        for system in LONG_SYSTEMS:
+            pred_words: List[str] = []
+            delays: List[float] = []
+            global_src_ends: List[float] = []
+            for seg_offset, seg_duration, src_ends, sentence in seg_infos:
+                pred_words.extend(sentence.split())
+                delays.extend(_delays_long(system["policy"], seg_offset, seg_duration, src_ends, recording_end, rng))
+                global_src_ends.extend(seg_offset + se for se in src_ends)
+
+            row = {
+                "source": rec_id,
+                "prediction": " ".join(pred_words),
+                "source_length": round(recording_end, 3),
+                "delays": delays,
+                "elapsed": delays,
+            }
+            system_rows[system["id"]].append(row)
+            latency_sums[system["id"]] += _true_latency_long(global_src_ends, delays, recording_end)
+            counts[system["id"]] += 1
+
+    references_path = base_dir / "references.txt"
+    segmentation_path = base_dir / "segmentation.yaml"
+    references_path.write_text("\n".join(references) + "\n", encoding="utf-8")
+    segmentation_path.write_text("".join(segmentation_lines), encoding="utf-8")
+
+    systems = {}
+    for system in LONG_SYSTEMS:
+        path = base_dir / f"{system['id']}.jsonl"
+        _write_jsonl(path, system_rows[system["id"]])
+        systems[system["id"]] = {
+            "path": str(path.resolve()),
+            "true_latency_ms": round(latency_sums[system["id"]] / counts[system["id"]], 6),
+        }
+
+    manifest = {
+        "references": str(references_path.resolve()),
+        "segmentation": str(segmentation_path.resolve()),
+        "systems": systems,
+    }
     (base_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
@@ -293,6 +423,59 @@ def evaluate_shortform(manifest: dict) -> dict:
     }
 
 
+def evaluate_longform(manifest: dict) -> dict:
+    reference = {
+        system_id: float(info["true_latency_ms"])
+        for system_id, info in manifest["systems"].items()
+    }
+    metric_values: Dict[str, Dict[str, float]] = {
+        name: {} for name in ("long_yaal", "long_al", "long_laal", "long_ap", "long_dal")
+    }
+
+    for system_id, info in manifest["systems"].items():
+        out_dir = Path(tempfile.mkdtemp(prefix=f"test_long_{system_id}_", dir=TMP_ROOT))
+        try:
+            _run(
+                [
+                    sys.executable,
+                    "-m",
+                    "omnisteval.cli",
+                    "longform",
+                    "--speech_segmentation",
+                    str(manifest["segmentation"]),
+                    "--ref_sentences_file",
+                    str(manifest["references"]),
+                    "--hypothesis_file",
+                    str(info["path"]),
+                    "--hypothesis_format",
+                    "jsonl",
+                    "--bleu_tokenizer",
+                    "13a",
+                    "--word_level",
+                    "--no_quality",
+                    "--output_folder",
+                    str(out_dir),
+                ]
+            )
+            scores = parse_scores_tsv(out_dir / "scores.tsv")
+        finally:
+            shutil.rmtree(out_dir, ignore_errors=True)
+        for metric_name in metric_values:
+            metric_values[metric_name][system_id] = float(scores[metric_name])
+
+    return {
+        "longform_pairwise_accuracy": {
+            "results": {
+                "long_yaal": {"long_yaal_accuracy": round(pairwise_accuracy(metric_values["long_yaal"], reference), 4)},
+                "long_al": {"long_al_accuracy": round(pairwise_accuracy(metric_values["long_al"], reference), 4)},
+                "long_laal": {"long_laal_accuracy": round(pairwise_accuracy(metric_values["long_laal"], reference), 4)},
+                "long_dal": {"long_dal_accuracy": round(pairwise_accuracy(metric_values["long_dal"], reference), 4)},
+                "long_ap": {"long_ap_accuracy": round(pairwise_accuracy(metric_values["long_ap"], reference), 4)},
+            }
+        }
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate the held-out test slice.")
     parser.add_argument(
@@ -305,8 +488,14 @@ def main() -> None:
 
     TMP_ROOT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="omnisteval_test_slice_", dir=TMP_ROOT) as tmp:
-        manifest = build_benchmark(Path(tmp) / "benchmark")
-        payload = {"experiments": evaluate_shortform(manifest)}
+        tmp_path = Path(tmp)
+        short_manifest = build_benchmark(tmp_path / "shortform")
+        long_manifest = build_longform_benchmark(tmp_path / "longform")
+
+        experiments = {}
+        experiments.update(evaluate_shortform(short_manifest))
+        experiments.update(evaluate_longform(long_manifest))
+        payload = {"experiments": experiments}
 
     output_path = Path(args.output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
