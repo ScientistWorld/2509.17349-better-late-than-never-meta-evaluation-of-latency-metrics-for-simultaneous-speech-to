@@ -97,6 +97,11 @@ def parse_scores_tsv(path: Path) -> Dict[str, float | str]:
         "LAAL (CU)": "laal",
         "AP (CU)": "ap",
         "DAL (CU)": "dal",
+        "LongYAAL (CU)": "long_yaal",
+        "LongAL (CU)": "long_al",
+        "LongLAAL (CU)": "long_laal",
+        "LongAP (CU)": "long_ap",
+        "LongDAL (CU)": "long_dal",
         "Degeneracy Test Value": "dsptv",
         "Likely Degenerate Simultaneous Policy": "degenerate_policy",
     }
@@ -290,9 +295,19 @@ def build_longform_benchmark(base_dir: Path) -> dict:
             counts[system["id"]] += 1
 
     references_path = base_dir / "references.txt"
-    segmentation_path = base_dir / "segmentation.yaml"
+    segmentation_path = base_dir / "segmentation.json"
     references_path.write_text("\n".join(references) + "\n", encoding="utf-8")
-    segmentation_path.write_text("".join(segmentation_lines), encoding="utf-8")
+    segmentation_entries: List[dict] = []
+    for block in segmentation_lines:
+        lines = [line.strip() for line in block.strip().splitlines()]
+        segmentation_entries.append(
+            {
+                "wav": lines[0].split(": ", 1)[1],
+                "offset": float(lines[1].split(": ", 1)[1]),
+                "duration": float(lines[2].split(": ", 1)[1]),
+            }
+        )
+    segmentation_path.write_text(json.dumps(segmentation_entries, indent=2) + "\n", encoding="utf-8")
 
     systems = {}
     for system in LONG_SYSTEMS:
@@ -466,10 +481,22 @@ def evaluate_longform(manifest: dict) -> dict:
     return {
         "longform_pairwise_accuracy": {
             "results": {
-                "long_yaal": {"long_yaal_accuracy": round(pairwise_accuracy(metric_values["long_yaal"], reference), 4)},
-                "long_al": {"long_al_accuracy": round(pairwise_accuracy(metric_values["long_al"], reference), 4)},
-                "long_laal": {"long_laal_accuracy": round(pairwise_accuracy(metric_values["long_laal"], reference), 4)},
-                "long_dal": {"long_dal_accuracy": round(pairwise_accuracy(metric_values["long_dal"], reference), 4)},
+                "long_yaal": {
+                    "long_yaal_accuracy": round(pairwise_accuracy(metric_values["long_yaal"], reference), 4),
+                    "long_latency_mae_ms": round(latency_mae(metric_values["long_yaal"], reference), 4),
+                },
+                "long_al": {
+                    "long_al_accuracy": round(pairwise_accuracy(metric_values["long_al"], reference), 4),
+                    "long_latency_mae_ms": round(latency_mae(metric_values["long_al"], reference), 4),
+                },
+                "long_laal": {
+                    "long_laal_accuracy": round(pairwise_accuracy(metric_values["long_laal"], reference), 4),
+                    "long_latency_mae_ms": round(latency_mae(metric_values["long_laal"], reference), 4),
+                },
+                "long_dal": {
+                    "long_dal_accuracy": round(pairwise_accuracy(metric_values["long_dal"], reference), 4),
+                    "long_latency_mae_ms": round(latency_mae(metric_values["long_dal"], reference), 4),
+                },
                 "long_ap": {"long_ap_accuracy": round(pairwise_accuracy(metric_values["long_ap"], reference), 4)},
             }
         }

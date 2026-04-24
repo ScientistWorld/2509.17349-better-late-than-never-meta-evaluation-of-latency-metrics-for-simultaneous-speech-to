@@ -127,6 +127,11 @@
           "higher_is_better": true,
           "coefficient": 0.3,
           "description": "Average Proportion pairwise ranking accuracy on multi-segment recordings."
+        },
+        "long_latency_mae_ms": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Mean absolute error in milliseconds between long-form latency estimates and exact true latency, preventing saturated pairwise-perfect rankings from hiding calibration errors."
         }
       },
       "results": {
