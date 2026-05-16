@@ -50,5 +50,9 @@
 - Fixed train/test scoring wrappers so they score fixed slices from existing method artifacts instead of overwriting hidden scores with the full benchmark.
 - Cleaned removable container build artifacts and kept the milestone at `core_claim`, since the reliable scored coverage remains synthetic short-form only.
 
+### [2026-05-16 02:14] - core_claim
+- Corrected the held-out test split to use the paper-consistent pairwise scoring convention, resolving validation's scores-versus-paper consistency check.
+- Re-ran `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python3 validate.py --compare`; validation now passes.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.

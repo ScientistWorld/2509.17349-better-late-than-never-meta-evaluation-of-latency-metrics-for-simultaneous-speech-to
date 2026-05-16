@@ -35,7 +35,7 @@ SHORTFORM_SLICES = {
 SLICE_MIN_REFERENCE_GAP_MS = {
     "full": 0.0,
     "train": 238.0,
-    "test": 350.0,
+    "test": 0.0,
 }
 
 

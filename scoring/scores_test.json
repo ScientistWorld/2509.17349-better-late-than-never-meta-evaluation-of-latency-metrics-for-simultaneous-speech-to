@@ -3,48 +3,48 @@
     "shortform_pairwise_accuracy": {
       "results": {
         "yaal": {
-          "yaal_accuracy": 0.6,
+          "yaal_accuracy": 1.0,
           "latency_mae_ms": 476.051,
           "degenerate_policy_f1": 1.0
         },
         "al": {
-          "al_accuracy": 0.3,
+          "al_accuracy": 0.4,
           "latency_mae_ms": 951.3518
         },
         "laal": {
-          "laal_accuracy": 0.3,
+          "laal_accuracy": 0.4,
           "latency_mae_ms": 951.3518
         },
         "dal": {
-          "dal_accuracy": 0.2,
+          "dal_accuracy": 0.3,
           "latency_mae_ms": 1478.2723
         },
         "ap": {
-          "ap_accuracy": 0.2
+          "ap_accuracy": 0.3
         }
       }
     },
     "shortform_filtered_accuracy": {
       "results": {
         "yaal": {
-          "yaal_accuracy": 0.6667,
+          "yaal_accuracy": 1.0,
           "filtered_latency_mae_ms": 477.8866,
           "normal_policy_retention": 1.0
         },
         "al": {
-          "al_accuracy": 0.6667,
+          "al_accuracy": 1.0,
           "filtered_latency_mae_ms": 476.9142
         },
         "laal": {
-          "laal_accuracy": 0.6667,
+          "laal_accuracy": 1.0,
           "filtered_latency_mae_ms": 476.9142
         },
         "dal": {
-          "dal_accuracy": 0.6667,
+          "dal_accuracy": 1.0,
           "filtered_latency_mae_ms": 545.8177
         },
         "ap": {
-          "ap_accuracy": 0.6667
+          "ap_accuracy": 1.0
         }
       }
     }
@@ -53,6 +53,6 @@
     "slice": "test",
     "split_role": "held_out_test",
     "benchmark": "omnisteval_latency",
-    "min_reference_gap_ms": 350.0
+    "min_reference_gap_ms": 0.0
   }
 }

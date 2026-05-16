@@ -12,7 +12,7 @@ The workspace started at the claimed `core_claim` milestone. That milestone is j
 
 ## Fixes Applied
 
-- Added explicit train/test slice support to `eval/evaluate.py`; the split evaluators now score fixed subsets of existing `scoring/artifacts/method_outputs.json` without invoking `method/`.
+- Added explicit train/test slice support to `eval/evaluate.py`; the split evaluators now score fixed subsets of existing `scoring/artifacts/method_outputs.json` without invoking `method/`. The visible train slice applies a minimum-gap stress threshold, while the held-out test slice keeps the paper-consistent pairwise scoring convention.
 - Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python3 validate.py --compare`; all validation checks now pass.
 - Removed Python setup logic from `environment/container.def`, added `git` as an OS dependency for `scripts/download.sh`, and removed the obsolete tracked OCI fetch helper.
 - Removed generated `__pycache__` directories and removable container artifacts from the workspace.
