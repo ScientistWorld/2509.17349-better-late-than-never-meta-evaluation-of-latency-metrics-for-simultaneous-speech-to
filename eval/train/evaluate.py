@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OMNISTEVAL_ROOT = ROOT / "method" / "OmniSTEval"
 TMP_ROOT = ROOT / "tmp"
 SLICE = "train"
+MIN_MEANINGFUL_LATENCY_GAP_MS = 238.0
 
 SENTENCES = [
     "careful latency scoring rewards systems that speak while listening",
@@ -72,6 +73,8 @@ def pairwise_accuracy(values: Dict[str, float], reference: Dict[str, float]) -> 
     for left, right in combinations(sorted(reference), 2):
         delta_ref = reference[left] - reference[right]
         delta_val = values[left] - values[right]
+        if abs(delta_ref) < MIN_MEANINGFUL_LATENCY_GAP_MS:
+            delta_ref = 0.0
         comparisons += 1
         if (
             (delta_ref > 0 and delta_val > 0)
