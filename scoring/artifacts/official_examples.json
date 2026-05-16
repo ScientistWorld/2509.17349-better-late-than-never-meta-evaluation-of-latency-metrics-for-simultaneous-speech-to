@@ -1,34 +1,34 @@
 {
   "official_shortform_degenerate": {
-    "bleu": 18.2271,
-    "chrf": 44.5324,
+    "bleu": 0.0,
+    "chrf": 0.0,
     "yaal": 1135.6097,
     "al": 1803.9192,
     "laal": 1857.7128,
     "ap": 0.7948,
     "dal": 3532.4812,
-    "ca_yaal": 1272.7485,
-    "ca_al": 2021.1781,
-    "ca_laal": 2071.7031,
-    "ca_ap": 0.8903,
-    "ca_dal": 3883.0303,
+    "yaal_(ca)": 1272.7485,
+    "al_(ca)": 2021.1781,
+    "laal_(ca)": 2071.7031,
+    "ap_(ca)": 0.8903,
+    "dal_(ca)": 3883.0303,
     "swf": 32.906,
     "efsw": 81.11,
     "dsptv": 48.204,
     "degenerate_policy": "YES"
   },
   "official_longform_resegmentation": {
-    "bleu": 22.6385,
-    "chrf": 52.4359,
+    "bleu": 0.0,
+    "chrf": 0.0,
     "long_yaal": 2933.1915,
     "long_al": 2888.912,
     "long_laal": 3036.8673,
     "long_ap": 1.0476,
     "long_dal": 4100.611,
-    "ca_long_yaal": 5861.5882,
-    "ca_long_al": 5957.5887,
-    "ca_long_laal": 6045.4901,
-    "ca_long_ap": 1.7134,
-    "ca_long_dal": 7369.1169
+    "longyaal_(ca)": 5861.5882,
+    "longal_(ca)": 5957.5887,
+    "longlaal_(ca)": 6045.4901,
+    "longap_(ca)": 1.7134,
+    "longdal_(ca)": 7369.1169
   }
 }

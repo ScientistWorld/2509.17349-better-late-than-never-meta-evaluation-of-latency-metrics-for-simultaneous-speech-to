@@ -3,19 +3,15 @@
 ## What Works
 
 - Read the paper and audited the vendored `OmniSTEval` implementation.
-- Replaced the previous surrogate evaluator with a wrapper that shells out to the official OmniSTEval CLI.
+- Replaced the previous surrogate evaluator with [method/run_omnisteval.py](/home/user/method/run_omnisteval.py), which shells out to the official OmniSTEval CLI and writes method artifacts.
 - Added [data/generate_benchmark.py](/home/user/data/generate_benchmark.py), which creates a deterministic short-form and long-form benchmark with exact source-word timings.
-- Added a new [eval/evaluate.py](/home/user/eval/evaluate.py) that:
-  - generates the synthetic benchmark
-  - runs OmniSTEval on the benchmark
-  - runs OmniSTEval on the bundled official short-form and long-form examples
-  - writes `scoring/scores.json`
+- Added a new [eval/evaluate.py](/home/user/eval/evaluate.py) that reads `scoring/artifacts/method_outputs.json`, scores the existing artifacts, and writes `scoring/scores.json` without importing from `method/`.
 - Updated the evaluator so long-form intermediate outputs are written to temporary directories and discarded after parsing, which prevents workspace-quota failures during resegmentation-heavy runs.
 - Strengthened the synthetic long-form generator with more heterogeneous segment timing and additional boundary-shaped policies, and now save its results as unscored context in `scoring/artifacts/longform_context.json`.
 - Rewrote the workspace scripts and scoring contract around this benchmark.
-- Fixed [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) so it uses the vendored package tree in `/home/user/pkgs` and calls the evaluator with the correct arguments.
+- Fixed [scripts/method.sh](/home/user/scripts/method.sh) and [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) so method execution and method-agnostic scoring are separate reusable steps.
 - Ran [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) successfully end-to-end and validated [scoring/scores.json](/home/user/scoring/scores.json) with `python validate.py --compare`.
-- Final verification confirmed that the workspace is usable as a partial short-form gym and not as a majority-coverage reproduction of the full paper.
+- Final verification confirmed that the workspace is usable as a partial short-form gym, that `eval/` does not depend on `method/`, and that this is not a majority-coverage reproduction of the full paper.
 
 ## Results Achieved
 
@@ -33,6 +29,9 @@
 - Official examples:
   - The bundled short-form degenerate example is flagged as degenerate by OmniSTEval.
   - The bundled long-form resegmentation example runs successfully and produces latency scores.
+- Validation:
+  - `python3 validate.py --compare` passes locally after the method/eval split.
+  - Active `reference.json` and `scores.json` contain the same two scored short-form experiments; long-form remains unscored context.
 
 ## What Remains
 

@@ -52,29 +52,6 @@
           "ap_accuracy": 1.0
         }
       }
-    },
-    "longform_pairwise_accuracy": {
-      "results": {
-        "long_yaal": {
-          "long_yaal_accuracy": 1.0,
-          "long_latency_mae_ms": 209.43
-        },
-        "long_al": {
-          "long_al_accuracy": 1.0,
-          "long_latency_mae_ms": 178.224
-        },
-        "long_laal": {
-          "long_laal_accuracy": 1.0,
-          "long_latency_mae_ms": 178.224
-        },
-        "long_dal": {
-          "long_dal_accuracy": 1.0,
-          "long_latency_mae_ms": 1114.216
-        },
-        "long_ap": {
-          "long_ap_accuracy": 1.0
-        }
-      }
     }
   }
 }

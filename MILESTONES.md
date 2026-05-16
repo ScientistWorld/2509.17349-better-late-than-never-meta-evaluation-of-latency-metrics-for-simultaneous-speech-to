@@ -40,5 +40,10 @@
 - Kept long-form results as reference-only context because the improved synthetic benchmark still leaves `LongAP` too strong to support a scored long-form claim; the active scored gym remains the two short-form experiments.
 - Prepared a fresh CPU verification submission for the cleaned evaluator and scoring contract.
 
+### [2026-05-16 00:00] - core_claim
+- Split method execution from scoring: `method/run_omnisteval.py` now runs the official OmniSTEval CLI and writes artifacts, while `eval/evaluate.py` only scores those artifacts.
+- Re-ran the packaged method and `python3 validate.py --compare` locally; validation passes with `eval/` independent from `method/`.
+- Kept the milestone at `core_claim` because the scored gym still covers the reliable short-form claim only; long-form remains unscored context.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.

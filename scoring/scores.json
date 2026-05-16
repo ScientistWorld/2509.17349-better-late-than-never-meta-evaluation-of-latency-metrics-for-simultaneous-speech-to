@@ -3,16 +3,21 @@
     "shortform_pairwise_accuracy": {
       "results": {
         "yaal": {
-          "yaal_accuracy": 1.0
+          "yaal_accuracy": 1.0,
+          "latency_mae_ms": 476.0377,
+          "degenerate_policy_f1": 1.0
         },
         "al": {
-          "al_accuracy": 0.4667
+          "al_accuracy": 0.4667,
+          "latency_mae_ms": 871.9443
         },
         "laal": {
-          "laal_accuracy": 0.4667
+          "laal_accuracy": 0.4667,
+          "latency_mae_ms": 871.9443
         },
         "dal": {
-          "dal_accuracy": 0.4
+          "dal_accuracy": 0.4,
+          "latency_mae_ms": 1322.7681
         },
         "ap": {
           "ap_accuracy": 0.4
@@ -22,16 +27,21 @@
     "shortform_filtered_accuracy": {
       "results": {
         "yaal": {
-          "yaal_accuracy": 1.0
+          "yaal_accuracy": 1.0,
+          "filtered_latency_mae_ms": 477.4078,
+          "normal_policy_retention": 1.0
         },
         "al": {
-          "al_accuracy": 1.0
+          "al_accuracy": 1.0,
+          "filtered_latency_mae_ms": 476.4123
         },
         "laal": {
-          "laal_accuracy": 1.0
+          "laal_accuracy": 1.0,
+          "filtered_latency_mae_ms": 476.4123
         },
         "dal": {
-          "dal_accuracy": 1.0
+          "dal_accuracy": 1.0,
+          "filtered_latency_mae_ms": 545.6749
         },
         "ap": {
           "ap_accuracy": 1.0

@@ -1,9 +1,9 @@
 #!/bin/bash
-# CPU evaluation job for the packaged train/test split.
+# CPU verification job for the packaged reproduction.
 
 set -euo pipefail
 
 cd /home/user
 
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+bash scripts/reproduce.sh
+python3 validate.py --compare
