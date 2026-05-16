@@ -1,6 +1,5 @@
-# Train/test split evaluation completed and score files are populated.
 action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Fixed fresh-clone packaging paths: tracked data generator/benchmark, removed blanket data ignore, eliminated shared benchmark paths, and made entry scripts executable."
+notes: "Fixed held-out scores-versus-paper consistency; python3 validate.py --compare passes at core_claim."
