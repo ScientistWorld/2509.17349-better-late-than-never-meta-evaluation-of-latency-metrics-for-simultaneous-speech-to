@@ -19,6 +19,7 @@ from typing import Dict, Iterable, List, Tuple
 ROOT = Path(__file__).resolve().parents[2]
 OMNISTEVAL_ROOT = ROOT / "method" / "OmniSTEval"
 TMP_ROOT = ROOT / "tmp"
+SLICE = "train"
 
 SENTENCES = [
     "careful latency scoring rewards systems that speak while listening",
@@ -234,7 +235,7 @@ def build_benchmark(base_dir: Path) -> dict:
             "is_degenerate": bool(system["degenerate"]),
         }
 
-    manifest = {"references": str(references_path.resolve()), "systems": systems}
+    manifest = {"slice": SLICE, "references": str(references_path.resolve()), "systems": systems}
     (base_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
@@ -319,6 +320,7 @@ def build_longform_benchmark(base_dir: Path) -> dict:
         }
 
     manifest = {
+        "slice": SLICE,
         "references": str(references_path.resolve()),
         "segmentation": str(segmentation_path.resolve()),
         "systems": systems,

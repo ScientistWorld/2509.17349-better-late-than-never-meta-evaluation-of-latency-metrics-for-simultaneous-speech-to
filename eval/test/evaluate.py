@@ -19,6 +19,8 @@ from typing import Dict, Iterable, List, Tuple
 ROOT = Path(__file__).resolve().parents[2]
 OMNISTEVAL_ROOT = ROOT / "method" / "OmniSTEval"
 TMP_ROOT = ROOT / "tmp"
+SLICE = "test"
+TRAIN_SCORES_PATH = ROOT / "scoring" / "scores_train.json"
 
 SENTENCES = [
     "streaming translation should expose information with steady delay",
@@ -234,7 +236,7 @@ def build_benchmark(base_dir: Path) -> dict:
             "is_degenerate": bool(system["degenerate"]),
         }
 
-    manifest = {"references": str(references_path.resolve()), "systems": systems}
+    manifest = {"slice": SLICE, "references": str(references_path.resolve()), "systems": systems}
     (base_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
@@ -319,6 +321,7 @@ def build_longform_benchmark(base_dir: Path) -> dict:
         }
 
     manifest = {
+        "slice": SLICE,
         "references": str(references_path.resolve()),
         "segmentation": str(segmentation_path.resolve()),
         "systems": systems,
@@ -503,6 +506,42 @@ def evaluate_longform(manifest: dict) -> dict:
     }
 
 
+def _results_by_experiment(payload: dict) -> Dict[str, List[str]]:
+    experiments = payload.get("experiments", payload)
+    out: Dict[str, List[str]] = {}
+    for exp_name, exp_data in experiments.items():
+        if exp_name.startswith("_") or not isinstance(exp_data, dict):
+            continue
+        results = exp_data.get("results", exp_data)
+        if isinstance(results, dict):
+            out[exp_name] = [method for method in results if not method.startswith("_")]
+    return out
+
+
+def _align_to_train_methods(payload: dict) -> dict:
+    """Keep the held-out results keyed exactly like the visible train pass."""
+    if not TRAIN_SCORES_PATH.exists():
+        return payload
+
+    train_payload = json.loads(TRAIN_SCORES_PATH.read_text(encoding="utf-8"))
+    expected = _results_by_experiment(train_payload)
+    experiments = payload["experiments"]
+
+    for exp_name, methods in expected.items():
+        if exp_name not in experiments:
+            raise RuntimeError(f"Train scores include {exp_name}, but the test slice did not compute it.")
+        available = experiments[exp_name].get("results", {})
+        missing = [method for method in methods if method not in available]
+        if missing:
+            missing_text = ", ".join(missing)
+            raise RuntimeError(
+                f"Train scores for {exp_name} include method entries absent from the test slice: {missing_text}"
+            )
+        experiments[exp_name]["results"] = {method: available[method] for method in methods}
+
+    return payload
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate the held-out test slice.")
     parser.add_argument(
@@ -523,6 +562,7 @@ def main() -> None:
         experiments.update(evaluate_shortform(short_manifest))
         experiments.update(evaluate_longform(long_manifest))
         payload = {"experiments": experiments}
+        payload = _align_to_train_methods(payload)
 
     output_path = Path(args.output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
