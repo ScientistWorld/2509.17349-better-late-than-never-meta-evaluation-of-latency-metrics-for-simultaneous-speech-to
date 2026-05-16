@@ -1,0 +1,362 @@
+[
+  {
+    "wav": "recording_000",
+    "offset": 0.0,
+    "duration": 2.776979
+  },
+  {
+    "wav": "recording_000",
+    "offset": 2.776979,
+    "duration": 4.900381
+  },
+  {
+    "wav": "recording_000",
+    "offset": 7.67736,
+    "duration": 8.054134
+  },
+  {
+    "wav": "recording_000",
+    "offset": 15.731494,
+    "duration": 3.133204
+  },
+  {
+    "wav": "recording_000",
+    "offset": 18.864698,
+    "duration": 4.949091
+  },
+  {
+    "wav": "recording_001",
+    "offset": 0.0,
+    "duration": 5.381248
+  },
+  {
+    "wav": "recording_001",
+    "offset": 5.381248,
+    "duration": 7.982728
+  },
+  {
+    "wav": "recording_001",
+    "offset": 13.363976,
+    "duration": 2.802374
+  },
+  {
+    "wav": "recording_001",
+    "offset": 16.16635,
+    "duration": 4.887996
+  },
+  {
+    "wav": "recording_001",
+    "offset": 21.054346,
+    "duration": 8.05951
+  },
+  {
+    "wav": "recording_001",
+    "offset": 29.113856,
+    "duration": 3.142262
+  },
+  {
+    "wav": "recording_002",
+    "offset": 0.0,
+    "duration": 7.228204
+  },
+  {
+    "wav": "recording_002",
+    "offset": 7.228204,
+    "duration": 2.765655
+  },
+  {
+    "wav": "recording_002",
+    "offset": 9.993859,
+    "duration": 5.523122
+  },
+  {
+    "wav": "recording_002",
+    "offset": 15.516981,
+    "duration": 8.116492
+  },
+  {
+    "wav": "recording_002",
+    "offset": 23.633473,
+    "duration": 2.794961
+  },
+  {
+    "wav": "recording_002",
+    "offset": 26.428434,
+    "duration": 4.918734
+  },
+  {
+    "wav": "recording_002",
+    "offset": 31.347168,
+    "duration": 7.926975
+  },
+  {
+    "wav": "recording_003",
+    "offset": 0.0,
+    "duration": 3.406363
+  },
+  {
+    "wav": "recording_003",
+    "offset": 3.406363,
+    "duration": 4.90463
+  },
+  {
+    "wav": "recording_003",
+    "offset": 8.310993,
+    "duration": 7.355662
+  },
+  {
+    "wav": "recording_003",
+    "offset": 15.666655,
+    "duration": 2.782512
+  },
+  {
+    "wav": "recording_003",
+    "offset": 18.449167,
+    "duration": 5.527879
+  },
+  {
+    "wav": "recording_004",
+    "offset": 0.0,
+    "duration": 4.389487
+  },
+  {
+    "wav": "recording_004",
+    "offset": 4.389487,
+    "duration": 7.205099
+  },
+  {
+    "wav": "recording_004",
+    "offset": 11.594586,
+    "duration": 3.44089
+  },
+  {
+    "wav": "recording_004",
+    "offset": 15.035476,
+    "duration": 5.014042
+  },
+  {
+    "wav": "recording_004",
+    "offset": 20.049518,
+    "duration": 7.384651
+  },
+  {
+    "wav": "recording_004",
+    "offset": 27.434169,
+    "duration": 2.780786
+  },
+  {
+    "wav": "recording_005",
+    "offset": 0.0,
+    "duration": 8.107493
+  },
+  {
+    "wav": "recording_005",
+    "offset": 8.107493,
+    "duration": 3.424324
+  },
+  {
+    "wav": "recording_005",
+    "offset": 11.531817,
+    "duration": 4.39049
+  },
+  {
+    "wav": "recording_005",
+    "offset": 15.922306,
+    "duration": 7.290832
+  },
+  {
+    "wav": "recording_005",
+    "offset": 23.213139,
+    "duration": 3.454771
+  },
+  {
+    "wav": "recording_005",
+    "offset": 26.667909,
+    "duration": 4.937697
+  },
+  {
+    "wav": "recording_005",
+    "offset": 31.605606,
+    "duration": 7.269345
+  },
+  {
+    "wav": "recording_006",
+    "offset": 0.0,
+    "duration": 3.142001
+  },
+  {
+    "wav": "recording_006",
+    "offset": 3.142001,
+    "duration": 4.353894
+  },
+  {
+    "wav": "recording_006",
+    "offset": 7.495895,
+    "duration": 8.122328
+  },
+  {
+    "wav": "recording_006",
+    "offset": 15.618224,
+    "duration": 3.402871
+  },
+  {
+    "wav": "recording_006",
+    "offset": 19.021094,
+    "duration": 4.421962
+  },
+  {
+    "wav": "recording_007",
+    "offset": 0.0,
+    "duration": 5.482293
+  },
+  {
+    "wav": "recording_007",
+    "offset": 5.482293,
+    "duration": 7.334032
+  },
+  {
+    "wav": "recording_007",
+    "offset": 12.816325,
+    "duration": 3.108946
+  },
+  {
+    "wav": "recording_007",
+    "offset": 15.925271,
+    "duration": 4.482005
+  },
+  {
+    "wav": "recording_007",
+    "offset": 20.407276,
+    "duration": 8.118334
+  },
+  {
+    "wav": "recording_007",
+    "offset": 28.52561,
+    "duration": 3.42503
+  },
+  {
+    "wav": "recording_008",
+    "offset": 0.0,
+    "duration": 6.594976
+  },
+  {
+    "wav": "recording_008",
+    "offset": 6.594976,
+    "duration": 3.085909
+  },
+  {
+    "wav": "recording_008",
+    "offset": 9.680885,
+    "duration": 5.395951
+  },
+  {
+    "wav": "recording_008",
+    "offset": 15.076836,
+    "duration": 7.367912
+  },
+  {
+    "wav": "recording_008",
+    "offset": 22.444748,
+    "duration": 3.139433
+  },
+  {
+    "wav": "recording_008",
+    "offset": 25.584181,
+    "duration": 4.455536
+  },
+  {
+    "wav": "recording_008",
+    "offset": 30.039717,
+    "duration": 7.999777
+  },
+  {
+    "wav": "recording_009",
+    "offset": 0.0,
+    "duration": 3.454005
+  },
+  {
+    "wav": "recording_009",
+    "offset": 3.454005,
+    "duration": 5.476405
+  },
+  {
+    "wav": "recording_009",
+    "offset": 8.93041,
+    "duration": 6.584356
+  },
+  {
+    "wav": "recording_009",
+    "offset": 15.514766,
+    "duration": 3.148106
+  },
+  {
+    "wav": "recording_009",
+    "offset": 18.662872,
+    "duration": 5.447449
+  },
+  {
+    "wav": "recording_010",
+    "offset": 0.0,
+    "duration": 4.931906
+  },
+  {
+    "wav": "recording_010",
+    "offset": 4.931906,
+    "duration": 6.415375
+  },
+  {
+    "wav": "recording_010",
+    "offset": 11.347281,
+    "duration": 3.461163
+  },
+  {
+    "wav": "recording_010",
+    "offset": 14.808444,
+    "duration": 5.440919
+  },
+  {
+    "wav": "recording_010",
+    "offset": 20.249363,
+    "duration": 6.520626
+  },
+  {
+    "wav": "recording_010",
+    "offset": 26.769989,
+    "duration": 3.128615
+  },
+  {
+    "wav": "recording_011",
+    "offset": 0.0,
+    "duration": 7.964172
+  },
+  {
+    "wav": "recording_011",
+    "offset": 7.964172,
+    "duration": 3.073983
+  },
+  {
+    "wav": "recording_011",
+    "offset": 11.038155,
+    "duration": 5.018466
+  },
+  {
+    "wav": "recording_011",
+    "offset": 16.056621,
+    "duration": 6.594212
+  },
+  {
+    "wav": "recording_011",
+    "offset": 22.650833,
+    "duration": 3.476973
+  },
+  {
+    "wav": "recording_011",
+    "offset": 26.127806,
+    "duration": 5.414679
+  },
+  {
+    "wav": "recording_011",
+    "offset": 31.542485,
+    "duration": 6.616094
+  }
+]

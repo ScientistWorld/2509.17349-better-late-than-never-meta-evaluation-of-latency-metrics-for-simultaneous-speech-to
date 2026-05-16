@@ -1,0 +1,72 @@
+careful evaluation helps researchers choose better simultaneous systems
+resegmentation aligns long hypotheses with the reference sentence boundaries
+words can legitimately arrive after a segment boundary during streaming
+metrics that ignore cross segment spillover can mis-rank systems
+the listener cares about when source information becomes available
+boundary words repeat when speakers restart and revise a thought
+some segments begin late because the speaker pauses before continuing
+careful evaluation helps researchers choose better simultaneous systems
+resegmentation aligns long hypotheses with the reference sentence boundaries
+words can legitimately arrive after a segment boundary during streaming
+metrics that ignore cross segment spillover can mis-rank systems
+the listener cares about when source information becomes available
+good benchmarks include both benefit and constraint measurements
+boundary words repeat when speakers restart and revise a thought
+some segments begin late because the speaker pauses before continuing
+careful evaluation helps researchers choose better simultaneous systems
+resegmentation aligns long hypotheses with the reference sentence boundaries
+words can legitimately arrive after a segment boundary during streaming
+words can legitimately arrive after a segment boundary during streaming
+metrics that ignore cross segment spillover can mis-rank systems
+the listener cares about when source information becomes available
+good benchmarks include both benefit and constraint measurements
+boundary words repeat when speakers restart and revise a thought
+careful evaluation helps researchers choose better simultaneous systems
+resegmentation aligns long hypotheses with the reference sentence boundaries
+words can legitimately arrive after a segment boundary during streaming
+metrics that ignore cross segment spillover can mis-rank systems
+the listener cares about when source information becomes available
+good benchmarks include both benefit and constraint measurements
+boundary words repeat when speakers restart and revise a thought
+some segments begin late because the speaker pauses before continuing
+careful evaluation helps researchers choose better simultaneous systems
+resegmentation aligns long hypotheses with the reference sentence boundaries
+words can legitimately arrive after a segment boundary during streaming
+metrics that ignore cross segment spillover can mis-rank systems
+the listener cares about when source information becomes available
+the listener cares about when source information becomes available
+good benchmarks include both benefit and constraint measurements
+boundary words repeat when speakers restart and revise a thought
+some segments begin late because the speaker pauses before continuing
+careful evaluation helps researchers choose better simultaneous systems
+words can legitimately arrive after a segment boundary during streaming
+metrics that ignore cross segment spillover can mis-rank systems
+the listener cares about when source information becomes available
+good benchmarks include both benefit and constraint measurements
+boundary words repeat when speakers restart and revise a thought
+some segments begin late because the speaker pauses before continuing
+careful evaluation helps researchers choose better simultaneous systems
+resegmentation aligns long hypotheses with the reference sentence boundaries
+words can legitimately arrive after a segment boundary during streaming
+metrics that ignore cross segment spillover can mis-rank systems
+the listener cares about when source information becomes available
+good benchmarks include both benefit and constraint measurements
+boundary words repeat when speakers restart and revise a thought
+boundary words repeat when speakers restart and revise a thought
+some segments begin late because the speaker pauses before continuing
+careful evaluation helps researchers choose better simultaneous systems
+resegmentation aligns long hypotheses with the reference sentence boundaries
+words can legitimately arrive after a segment boundary during streaming
+the listener cares about when source information becomes available
+good benchmarks include both benefit and constraint measurements
+boundary words repeat when speakers restart and revise a thought
+some segments begin late because the speaker pauses before continuing
+careful evaluation helps researchers choose better simultaneous systems
+resegmentation aligns long hypotheses with the reference sentence boundaries
+words can legitimately arrive after a segment boundary during streaming
+metrics that ignore cross segment spillover can mis-rank systems
+the listener cares about when source information becomes available
+good benchmarks include both benefit and constraint measurements
+boundary words repeat when speakers restart and revise a thought
+some segments begin late because the speaker pauses before continuing
+careful evaluation helps researchers choose better simultaneous systems

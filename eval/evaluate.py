@@ -17,9 +17,7 @@ from .metrics import degenerate_f1, latency_mae, normal_retention, pairwise_accu
 
 
 ROOT = Path(__file__).resolve().parents[1]
-# data/ is read-only in the sciworld workspace; stage the generated
-# benchmark in a writable location under the workspace root.
-BENCHMARK_DIR = ROOT / "shared" / "benchmark"
+BENCHMARK_DIR = ROOT / "data" / "benchmark"
 ARTIFACTS_DIR = ROOT / "scoring" / "artifacts"
 OFFICIAL_EXAMPLES_DIR = ROOT / "method" / "OmniSTEval" / "examples"
 OMNISTEVAL_ROOT = ROOT / "method" / "OmniSTEval"

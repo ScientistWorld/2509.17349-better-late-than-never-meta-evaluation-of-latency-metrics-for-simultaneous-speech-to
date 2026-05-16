@@ -1,0 +1,43 @@
+{
+  "references": "/home/user/data/benchmark/longform/references.txt",
+  "references_unsegmented": "/home/user/data/benchmark/longform/references_unsegmented.txt",
+  "segmentation": "/home/user/data/benchmark/longform/segmentation.json",
+  "systems": {
+    "lf_fast": {
+      "path": "/home/user/data/benchmark/longform/lf_fast.jsonl",
+      "true_latency_ms": 180.031839
+    },
+    "lf_medium": {
+      "path": "/home/user/data/benchmark/longform/lf_medium.jsonl",
+      "true_latency_ms": 418.982681
+    },
+    "lf_slow": {
+      "path": "/home/user/data/benchmark/longform/lf_slow.jsonl",
+      "true_latency_ms": 753.573556
+    },
+    "lf_spill": {
+      "path": "/home/user/data/benchmark/longform/lf_spill.jsonl",
+      "true_latency_ms": 1328.032961
+    },
+    "lf_spill_heavy": {
+      "path": "/home/user/data/benchmark/longform/lf_spill_heavy.jsonl",
+      "true_latency_ms": 2509.149098
+    },
+    "lf_pause_wait": {
+      "path": "/home/user/data/benchmark/longform/lf_pause_wait.jsonl",
+      "true_latency_ms": 384.721119
+    },
+    "lf_boundary_hold": {
+      "path": "/home/user/data/benchmark/longform/lf_boundary_hold.jsonl",
+      "true_latency_ms": 1844.40919
+    },
+    "lf_cross_burst": {
+      "path": "/home/user/data/benchmark/longform/lf_cross_burst.jsonl",
+      "true_latency_ms": 1891.677183
+    },
+    "lf_zigzag": {
+      "path": "/home/user/data/benchmark/longform/lf_zigzag.jsonl",
+      "true_latency_ms": 447.723277
+    }
+  }
+}
