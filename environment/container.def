@@ -14,6 +14,7 @@ From: almalinux:9
         python3-pip \
         ca-certificates \
         curl \
+        git \
         findutils \
         which \
         && dnf clean all
@@ -30,17 +31,6 @@ From: almalinux:9
     # Python packages are handled by environment/setup.sh. The runtime for this
     # workspace currently uses vendored packages under /home/user/pkgs, so no
     # additional container-time Python installation is required here.
-
-
-    # --- Merged from setup.sh ---
-    pip install --break-system-packages uv 2>/dev/null || pip install uv 2>/dev/null || true
-    export UV_SYSTEM_PYTHON=1 UV_BREAK_SYSTEM_PACKAGES=1
-    # Runtime Python dependencies are vendored in /home/user/pkgs so the
-    # reproduction does not rely on mutable system site-packages.
-    
-    set -euo pipefail
-    
-    echo "Using vendored Python packages from /home/user/pkgs; no pip installs required."
 
 %environment
     export HOME=/home/user

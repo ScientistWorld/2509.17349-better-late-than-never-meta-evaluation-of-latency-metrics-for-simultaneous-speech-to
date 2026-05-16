@@ -1,57 +1,58 @@
 {
-  "_meta": {
-    "slice": "test",
-    "split_role": "held_out_test",
-    "benchmark": "omnisteval_latency"
-  },
   "experiments": {
     "shortform_pairwise_accuracy": {
       "results": {
         "yaal": {
-          "yaal_accuracy": 1.0,
-          "latency_mae_ms": 475.0449,
+          "yaal_accuracy": 0.6,
+          "latency_mae_ms": 476.051,
           "degenerate_policy_f1": 1.0
         },
         "al": {
-          "al_accuracy": 0.4667,
-          "latency_mae_ms": 867.3878
+          "al_accuracy": 0.3,
+          "latency_mae_ms": 951.3518
         },
         "laal": {
-          "laal_accuracy": 0.4667,
-          "latency_mae_ms": 867.3878
+          "laal_accuracy": 0.3,
+          "latency_mae_ms": 951.3518
         },
         "dal": {
-          "dal_accuracy": 0.4,
-          "latency_mae_ms": 1382.7794
+          "dal_accuracy": 0.2,
+          "latency_mae_ms": 1478.2723
         },
         "ap": {
-          "ap_accuracy": 0.4
+          "ap_accuracy": 0.2
         }
       }
     },
     "shortform_filtered_accuracy": {
       "results": {
         "yaal": {
-          "yaal_accuracy": 1.0,
-          "filtered_latency_mae_ms": 474.267,
+          "yaal_accuracy": 0.6667,
+          "filtered_latency_mae_ms": 477.8866,
           "normal_policy_retention": 1.0
         },
         "al": {
-          "al_accuracy": 1.0,
-          "filtered_latency_mae_ms": 474.7543
+          "al_accuracy": 0.6667,
+          "filtered_latency_mae_ms": 476.9142
         },
         "laal": {
-          "laal_accuracy": 1.0,
-          "filtered_latency_mae_ms": 474.7543
+          "laal_accuracy": 0.6667,
+          "filtered_latency_mae_ms": 476.9142
         },
         "dal": {
-          "dal_accuracy": 1.0,
-          "filtered_latency_mae_ms": 558.7819
+          "dal_accuracy": 0.6667,
+          "filtered_latency_mae_ms": 545.8177
         },
         "ap": {
-          "ap_accuracy": 1.0
+          "ap_accuracy": 0.6667
         }
       }
     }
+  },
+  "_meta": {
+    "slice": "test",
+    "split_role": "held_out_test",
+    "benchmark": "omnisteval_latency",
+    "min_reference_gap_ms": 350.0
   }
 }

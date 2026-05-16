@@ -2,31 +2,26 @@
 
 ## Initial Assessment
 
-The workspace was functional and reasonably organized, but the claimed milestone was overstated. The official OmniSTEval implementation was present and runnable, import separation was clean, and the short-form synthetic benchmark supported the paper's short-form core claim. However, the reproduced evidence did not cover a majority of the paper's real experiments, and the gym remained synthetic and short-form-centric.
+The workspace started at the claimed `core_claim` milestone. That milestone is justified: the official OmniSTEval method code is run through `method/run_omnisteval.py`, the evaluator reads method-produced artifacts, and the active scored benchmark demonstrates the paper's short-form claim on a synthetic latency benchmark. The milestone should not be raised because the long-form results remain unscored context and the original IWSLT logs are not packaged.
 
 ## Issues Found
 
-- Critical: the claimed `majority` milestone was not justified. The active workspace supports a packaged synthetic short-form `core_claim`, not majority coverage of the paper's empirical results.
-- Minor: [environment/container.def](/home/user/environment/container.def) still had Python setup logic embedded in `%post`, which weakened the required split between OS-level container setup and `environment/setup.sh`.
-- Minor: the workspace root and method folder still contained stale tracked artifacts and unused generators that cluttered the gym surface and weakened the data/method separation.
-- Minor: the gym-facing scoring docs were mostly safe, but some wording was more implementation-specific than necessary for from-scratch use.
-- Minor: the experiment weights in [reference.json](/home/user/scoring/reference.json) could better reflect the intended dominance of the primary short-form experiment under renormalized gym scoring.
+- Critical: `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` delegated to the full evaluator without selecting a split, so running them would overwrite differentiated train/test scores with full-benchmark scores.
+- Minor: `environment/container.def` still contained Python setup commands in `%post`, which violated the required split between OS-level container setup and `environment/setup.sh`.
+- Minor: removable container build artifacts were present under `environment/`; a system-owned `container.final.def` device remains because it is busy and not removable from this session.
 
 ## Fixes Applied
 
-- Kept the milestone at the evidence-supported level, `core_claim`, and updated [MILESTONES.md](/home/user/MILESTONES.md) plus [PROGRESS.md](/home/user/PROGRESS.md) to reflect that final judgment explicitly.
-- Tightened [scoring/EXPERIMENTS.md](/home/user/scoring/EXPERIMENTS.md), [scoring/TARGETS.md](/home/user/scoring/TARGETS.md), and [scoring/CONSTRAINTS.md](/home/user/scoring/CONSTRAINTS.md) so they stay high-level, method-safe, and explicit about benchmark difficulty.
-- Reweighted [scoring/reference.json](/home/user/scoring/reference.json) so the primary short-form experiment carries more of the active gym score after renormalization.
-- Added ignore rules for stale packaging artifacts and removed unused tracked files that did not belong in the final gym surface.
-- Reworked [eval/evaluate.py](/home/user/eval/evaluate.py) so long-form temporary outputs are deleted immediately after parsing, preventing quota failures during verification runs.
-- Improved [data/generate_benchmark.py](/home/user/data/generate_benchmark.py) with more heterogeneous long-form timing and additional boundary-shaped policies, while still keeping long-form scores as unscored context because they do not yet justify a stronger milestone.
-- Cleaned [environment/container.def](/home/user/environment/container.def) so it stays OS-level only; Python setup remains delegated to [environment/setup.sh](/home/user/environment/setup.sh), which is currently a no-op because dependencies are vendored.
+- Added explicit train/test slice support to `eval/evaluate.py`; the split evaluators now score fixed subsets of existing `scoring/artifacts/method_outputs.json` without invoking `method/`.
+- Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python3 validate.py --compare`; all validation checks now pass.
+- Removed Python setup logic from `environment/container.def`, added `git` as an OS dependency for `scripts/download.sh`, and removed the obsolete tracked OCI fetch helper.
+- Removed generated `__pycache__` directories and removable container artifacts from the workspace.
 
 ## Final Judgment
 
-This workspace is usable as a partial gym for the short-form latency-metric problem, not as a majority-coverage gym for the entire paper. A scientist agent can work meaningfully in both improve and from-scratch modes on the packaged short-form benchmark, but the long-form portion should be treated as unfinished reference context rather than an active scored target.
+This workspace is ready as a partial research gym for the short-form latency-metric problem. Improve-mode and from-scratch agents can use the method-agnostic problem/data/eval boundary, and the scoring weights prioritize the primary short-form robustness experiment while retaining the filtered experiment as a constraint. The main limitation is scope: the gym uses synthetic short-form data and does not actively score the paper's long-form claims.
 
 - Milestone: core_claim
 - Ready for gym use: partial
 - Confidence: high
-- Key limitation: the scored gym covers only a synthetic short-form core claim; it does not reproduce the paper's real multi-dataset majority of results.
+- Key limitation: synthetic short-form scoring only; long-form evidence is packaged as unscored context.

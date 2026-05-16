@@ -15,4 +15,6 @@ from eval.evaluate import main
 if __name__ == "__main__":
     if len(sys.argv) == 1:
         sys.argv.append("scoring/scores_test.json")
+    if "--slice" not in sys.argv:
+        sys.argv.extend(["--slice", "test"])
     main()

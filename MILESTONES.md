@@ -45,5 +45,10 @@
 - Re-ran the packaged method and `python3 validate.py --compare` locally; validation passes with `eval/` independent from `method/`.
 - Kept the milestone at `core_claim` because the scored gym still covers the reliable short-form claim only; long-form remains unscored context.
 
+### [2026-05-16 02:05] - core_claim
+- Final verification confirmed the active gym is method-agnostic at the problem/evaluation boundary and that the published Table 3 short-form references are preserved.
+- Fixed train/test scoring wrappers so they score fixed slices from existing method artifacts instead of overwriting hidden scores with the full benchmark.
+- Cleaned removable container build artifacts and kept the milestone at `core_claim`, since the reliable scored coverage remains synthetic short-form only.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.

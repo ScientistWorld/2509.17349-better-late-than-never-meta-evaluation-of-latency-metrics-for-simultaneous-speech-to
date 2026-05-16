@@ -7,13 +7,15 @@ from itertools import combinations
 from typing import Dict
 
 
-def pairwise_accuracy(values: Dict[str, float], reference: Dict[str, float]) -> float:
+def pairwise_accuracy(values: Dict[str, float], reference: Dict[str, float], min_reference_gap_ms: float = 0.0) -> float:
     """Return ranking accuracy for one metric against the reference latency."""
     comparisons = 0
     correct = 0
     for left, right in combinations(sorted(reference), 2):
         delta_ref = reference[left] - reference[right]
         delta_val = values[left] - values[right]
+        if abs(delta_ref) < min_reference_gap_ms:
+            delta_ref = 0.0
         comparisons += 1
         if (delta_ref > 0 and delta_val > 0) or (delta_ref < 0 and delta_val < 0) or (delta_ref == 0 and delta_val == 0):
             correct += 1
