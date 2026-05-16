@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 from itertools import combinations
-from typing import Dict, Iterable, List, Tuple
+from typing import Dict
 
 
 def pairwise_accuracy(values: Dict[str, float], reference: Dict[str, float]) -> float:
@@ -18,6 +18,33 @@ def pairwise_accuracy(values: Dict[str, float], reference: Dict[str, float]) -> 
         if (delta_ref > 0 and delta_val > 0) or (delta_ref < 0 and delta_val < 0) or (delta_ref == 0 and delta_val == 0):
             correct += 1
     return correct / comparisons if comparisons else 0.0
+
+
+def latency_mae(values: Dict[str, float], reference: Dict[str, float]) -> float:
+    """Return mean absolute error against the exact latency reference."""
+    shared = [key for key in sorted(reference) if key in values]
+    if not shared:
+        return 0.0
+    return sum(abs(values[key] - reference[key]) for key in shared) / len(shared)
+
+
+def degenerate_f1(predicted: Dict[str, bool], reference: Dict[str, bool]) -> float:
+    """Return F1 for predicted degenerate-policy labels."""
+    tp = sum(1 for key, value in reference.items() if value and predicted.get(key, False))
+    fp = sum(1 for key, value in reference.items() if not value and predicted.get(key, False))
+    fn = sum(1 for key, value in reference.items() if value and not predicted.get(key, False))
+    precision = tp / (tp + fp) if (tp + fp) else 0.0
+    recall = tp / (tp + fn) if (tp + fn) else 0.0
+    return 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0
+
+
+def normal_retention(predicted_degenerate: Dict[str, bool], reference_degenerate: Dict[str, bool]) -> float:
+    """Return the fraction of normal systems retained after filtering."""
+    normal = [key for key, value in reference_degenerate.items() if not value]
+    if not normal:
+        return 0.0
+    retained = sum(1 for key in normal if not predicted_degenerate.get(key, False))
+    return retained / len(normal)
 
 
 def parse_scores_tsv(path: str) -> Dict[str, float | str]:

@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 from typing import Dict
 
-from .metrics import pairwise_accuracy, parse_scores_tsv
+from .metrics import degenerate_f1, latency_mae, normal_retention, pairwise_accuracy, parse_scores_tsv
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,8 +109,12 @@ def evaluate_shortform(manifest: dict) -> dict:
         system_id: float(info["true_latency_ms"])
         for system_id, info in manifest["systems"].items()
     }
+    expected_degenerate = {
+        system_id: bool(info.get("is_degenerate", False))
+        for system_id, info in manifest["systems"].items()
+    }
     metric_values: Dict[str, Dict[str, float]] = {name: {} for name in ("yaal", "al", "laal", "ap", "dal")}
-    degeneracy: Dict[str, str] = {}
+    predicted_degenerate: Dict[str, bool] = {}
 
     for system_id, info in manifest["systems"].items():
         out_dir = Path(tempfile.mkdtemp(prefix=f"shortform_{system_id}_", dir=ROOT / "tmp"))
@@ -122,7 +126,7 @@ def evaluate_shortform(manifest: dict) -> dict:
                     "omnisteval.cli",
                     "shortform",
                     "--ref_sentences_file",
-                    str(BENCHMARK_DIR / "shortform" / "references.txt"),
+                    str(manifest["references"]),
                     "--hypothesis_file",
                     str(info["path"]),
                     "--bleu_tokenizer",
@@ -138,17 +142,34 @@ def evaluate_shortform(manifest: dict) -> dict:
             shutil.rmtree(out_dir, ignore_errors=True)
         for metric_name in metric_values:
             metric_values[metric_name][system_id] = float(scores[metric_name])
-        degeneracy[system_id] = str(scores["degenerate_policy"])
+        predicted_degenerate[system_id] = scores["degenerate_policy"] == "YES"
 
-    filtered_reference = {k: v for k, v in reference.items() if degeneracy[k] != "YES"}
+    filtered_reference = {k: v for k, v in reference.items() if not predicted_degenerate.get(k, False)}
+    filtered_values = {
+        metric_name: {key: value for key, value in values.items() if key in filtered_reference}
+        for metric_name, values in metric_values.items()
+    }
 
     return {
         "shortform_pairwise_accuracy": {
             "results": {
-                "yaal": {"yaal_accuracy": round(pairwise_accuracy(metric_values["yaal"], reference), 4)},
-                "al": {"al_accuracy": round(pairwise_accuracy(metric_values["al"], reference), 4)},
-                "laal": {"laal_accuracy": round(pairwise_accuracy(metric_values["laal"], reference), 4)},
-                "dal": {"dal_accuracy": round(pairwise_accuracy(metric_values["dal"], reference), 4)},
+                "yaal": {
+                    "yaal_accuracy": round(pairwise_accuracy(metric_values["yaal"], reference), 4),
+                    "latency_mae_ms": round(latency_mae(metric_values["yaal"], reference), 4),
+                    "degenerate_policy_f1": round(degenerate_f1(predicted_degenerate, expected_degenerate), 4),
+                },
+                "al": {
+                    "al_accuracy": round(pairwise_accuracy(metric_values["al"], reference), 4),
+                    "latency_mae_ms": round(latency_mae(metric_values["al"], reference), 4),
+                },
+                "laal": {
+                    "laal_accuracy": round(pairwise_accuracy(metric_values["laal"], reference), 4),
+                    "latency_mae_ms": round(latency_mae(metric_values["laal"], reference), 4),
+                },
+                "dal": {
+                    "dal_accuracy": round(pairwise_accuracy(metric_values["dal"], reference), 4),
+                    "latency_mae_ms": round(latency_mae(metric_values["dal"], reference), 4),
+                },
                 "ap": {"ap_accuracy": round(pairwise_accuracy(metric_values["ap"], reference), 4)}
             }
         },
@@ -156,46 +177,36 @@ def evaluate_shortform(manifest: dict) -> dict:
             "results": {
                 "yaal": {
                     "yaal_accuracy": round(
-                        pairwise_accuracy(
-                            {k: v for k, v in metric_values["yaal"].items() if k in filtered_reference},
-                            filtered_reference,
-                        ),
+                        pairwise_accuracy(filtered_values["yaal"], filtered_reference),
                         4,
-                    )
+                    ),
+                    "filtered_latency_mae_ms": round(latency_mae(filtered_values["yaal"], filtered_reference), 4),
+                    "normal_policy_retention": round(normal_retention(predicted_degenerate, expected_degenerate), 4),
                 },
                 "al": {
                     "al_accuracy": round(
-                        pairwise_accuracy(
-                            {k: v for k, v in metric_values["al"].items() if k in filtered_reference},
-                            filtered_reference,
-                        ),
+                        pairwise_accuracy(filtered_values["al"], filtered_reference),
                         4,
-                    )
+                    ),
+                    "filtered_latency_mae_ms": round(latency_mae(filtered_values["al"], filtered_reference), 4),
                 },
                 "laal": {
                     "laal_accuracy": round(
-                        pairwise_accuracy(
-                            {k: v for k, v in metric_values["laal"].items() if k in filtered_reference},
-                            filtered_reference,
-                        ),
+                        pairwise_accuracy(filtered_values["laal"], filtered_reference),
                         4,
-                    )
+                    ),
+                    "filtered_latency_mae_ms": round(latency_mae(filtered_values["laal"], filtered_reference), 4),
                 },
                 "dal": {
                     "dal_accuracy": round(
-                        pairwise_accuracy(
-                            {k: v for k, v in metric_values["dal"].items() if k in filtered_reference},
-                            filtered_reference,
-                        ),
+                        pairwise_accuracy(filtered_values["dal"], filtered_reference),
                         4,
-                    )
+                    ),
+                    "filtered_latency_mae_ms": round(latency_mae(filtered_values["dal"], filtered_reference), 4),
                 },
                 "ap": {
                     "ap_accuracy": round(
-                        pairwise_accuracy(
-                            {k: v for k, v in metric_values["ap"].items() if k in filtered_reference},
-                            filtered_reference,
-                        ),
+                        pairwise_accuracy(filtered_values["ap"], filtered_reference),
                         4,
                     )
                 }
@@ -221,9 +232,9 @@ def evaluate_longform(manifest: dict) -> dict:
                     "omnisteval.cli",
                     "longform",
                     "--speech_segmentation",
-                    str(BENCHMARK_DIR / "longform" / "segmentation.yaml"),
+                    str(manifest["segmentation"]),
                     "--ref_sentences_file",
-                    str(BENCHMARK_DIR / "longform" / "references.txt"),
+                    str(manifest["references"]),
                     "--hypothesis_file",
                     str(info["path"]),
                     "--hypothesis_format",
@@ -245,10 +256,22 @@ def evaluate_longform(manifest: dict) -> dict:
     return {
         "longform_pairwise_accuracy": {
             "results": {
-                "long_yaal": {"long_yaal_accuracy": round(pairwise_accuracy(metric_values["long_yaal"], reference), 4)},
-                "long_al": {"long_al_accuracy": round(pairwise_accuracy(metric_values["long_al"], reference), 4)},
-                "long_laal": {"long_laal_accuracy": round(pairwise_accuracy(metric_values["long_laal"], reference), 4)},
-                "long_dal": {"long_dal_accuracy": round(pairwise_accuracy(metric_values["long_dal"], reference), 4)},
+                "long_yaal": {
+                    "long_yaal_accuracy": round(pairwise_accuracy(metric_values["long_yaal"], reference), 4),
+                    "long_latency_mae_ms": round(latency_mae(metric_values["long_yaal"], reference), 4),
+                },
+                "long_al": {
+                    "long_al_accuracy": round(pairwise_accuracy(metric_values["long_al"], reference), 4),
+                    "long_latency_mae_ms": round(latency_mae(metric_values["long_al"], reference), 4),
+                },
+                "long_laal": {
+                    "long_laal_accuracy": round(pairwise_accuracy(metric_values["long_laal"], reference), 4),
+                    "long_latency_mae_ms": round(latency_mae(metric_values["long_laal"], reference), 4),
+                },
+                "long_dal": {
+                    "long_dal_accuracy": round(pairwise_accuracy(metric_values["long_dal"], reference), 4),
+                    "long_latency_mae_ms": round(latency_mae(metric_values["long_dal"], reference), 4),
+                },
                 "long_ap": {"long_ap_accuracy": round(pairwise_accuracy(metric_values["long_ap"], reference), 4)}
             }
         }
@@ -272,14 +295,14 @@ def main() -> None:
 
     experiments = {}
     experiments.update(evaluate_shortform(benchmark["shortform"]))
-    longform_context = evaluate_longform(benchmark["longform"])
+    experiments.update(evaluate_longform(benchmark["longform"]))
 
     payload = {"experiments": experiments}
     output_path = Path(args.output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     (ARTIFACTS_DIR / "longform_context.json").write_text(
-        json.dumps({"experiments": longform_context}, indent=2) + "\n",
+        json.dumps({"experiments": {"longform_pairwise_accuracy": experiments["longform_pairwise_accuracy"]}}, indent=2) + "\n",
         encoding="utf-8",
     )
     (ARTIFACTS_DIR / "official_examples.json").write_text(
