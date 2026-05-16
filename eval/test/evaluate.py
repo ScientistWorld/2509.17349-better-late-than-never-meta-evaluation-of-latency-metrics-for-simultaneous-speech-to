@@ -561,7 +561,14 @@ def main() -> None:
         experiments = {}
         experiments.update(evaluate_shortform(short_manifest))
         experiments.update(evaluate_longform(long_manifest))
-        payload = {"experiments": experiments}
+        payload = {
+            "_meta": {
+                "slice": SLICE,
+                "split_role": "held_out_test",
+                "benchmark": "omnisteval_latency",
+            },
+            "experiments": experiments,
+        }
         payload = _align_to_train_methods(payload)
 
     output_path = Path(args.output_path)

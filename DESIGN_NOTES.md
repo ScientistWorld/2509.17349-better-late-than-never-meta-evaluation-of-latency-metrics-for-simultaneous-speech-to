@@ -1,72 +1,34 @@
-# Design Notes — Iteration 6 (designer_stage_2)
+# Design Notes - Designer Pass
 
-## What was reviewed and changed
+## What I Checked
 
-### Critical Gap Fixed: Longform Evaluation Missing from Train/Test Split
+- Read `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. They call the correct split modules and default to `scoring/scores_train.json` and `scoring/scores_test.json`.
+- Read both split evaluators. They use separate train/test sentence pools, seeds, system IDs, latency regimes, and temporary artifact prefixes. There are no imports from `eval/train` into `eval/test` or the reverse.
+- Checked `scoring/reference.json` for paper-agreement metrics. The active metrics measure latency ranking accuracy, latency calibration error, degeneracy detection, and normal-policy retention rather than closeness to published numbers.
+- Checked metric coverage. The evaluators compute the metrics listed for the three scored experiments: short-form all-system ranking, short-form filtered ranking, and long-form ranking.
+- Checked method attachment. The split evaluators invoke the packaged `omnisteval.cli` from `method/OmniSTEval`; deleting the method code would make evaluation fail rather than leave scores unchanged.
 
-**Problem Found:** The original train/test split only evaluated `shortform_pairwise_accuracy` and `shortform_filtered_accuracy` experiments, but `longform_pairwise_accuracy` has 15% weight in `reference.json`. This meant 15% of the overall scoring was untested by the anti-shortcut split.
+## What I Changed
 
-**Fix Applied:**
-- Added `build_longform_benchmark()` and `evaluate_longform()` to both `eval/train/evaluate.py` and `eval/test/evaluate.py`
-- Train longform: 5 systems (`train_lf_quick`, `train_lf_medium`, `train_lf_slow`, `train_lf_spill`, `train_lf_crossburst`), 10 recordings, seed 161803
-- Test longform: 5 systems (`test_lf_quick`, `test_lf_medium`, `test_lf_slow`, `test_lf_spill`, `test_lf_crossburst`), 10 recordings, seed 141421
-- Both include cross-segment spillover policies (`lf_spill`, `lf_crossburst`) to test YAAL's core claim about handling segment boundary cases
+- Added explicit `_meta.slice`, `_meta.split_role`, and `_meta.benchmark` fields to both train and test score payloads. This makes accidental train/test output swaps visible without adding a scored metric or leaking held-out details.
+- Removed the stale generated artifact `scoring/scores.test.json`. The required train/test score files are `scoring/scores_train.json` and `scoring/scores_test.json`, and neither should exist at handoff.
+- Rewrote this handoff file to reflect the current design state and remaining risks.
 
-### All Metrics Now Have Descriptions
+## Anti-Shortcut Assessment
 
-Added `description` field to every metric entry in `reference.json` that was missing one. This ensures future agents understand what each metric measures.
+The split is appropriate for this paper because the scientific object is a latency metric implementation rather than a trained predictor. The visible train slice lets a future agent optimize against synthetic simultaneous-translation traces, while the held-out test slice changes identifiers, wording, seeds, jitter ranges, and exact latency values but preserves the same core regimes. A method that hardcodes visible system IDs, fixture values, or train-specific timing patterns should regress on test.
 
-### Updated Longform Description
+The metrics triangulate the claim from several angles:
 
-Changed `longform_pairwise_accuracy` description from "reference-only context" to indicate it is now covered by the train/test split.
+- Pairwise ranking accuracy checks whether each latency metric orders systems by true delay.
+- Latency MAE penalizes methods that only learn a ranking and ignore calibrated delay magnitude.
+- Degenerate-policy F1 checks the boundary-exploit diagnostic behavior.
+- Normal-policy retention prevents a shortcut that marks too many ordinary systems as degenerate.
+- Long-form metrics cover resegmented multi-segment traces with spillover and cross-boundary burst patterns.
 
-## Design Principles Applied
+## Runtime Concerns for the Runner
 
-### Split Style
-- **Different synthetic data**: Different random seeds, different sentence pools, different jitter ranges
-- Train seed: 314159 (shortform), 161803 (longform)
-- Test seed: 271828 (shortform), 141421 (longform)
-- Both slices have 64 shortform examples and 10 longform recordings
-- System IDs and latency values differ between slices to prevent memorization
-
-### Anti-Shortcut Measures
-1. **Multiple metrics per experiment**: yaal/al/laal/dal/ap accuracy + constraint metrics
-2. **Constraint metrics**: `latency_mae_ms` penalizes ranking-only shortcuts, `degenerate_policy_f1` checks diagnostic capability, `normal_policy_retention` catches overzealous filtering
-3. **Different data distributions**: Slightly different jitter ranges, different source length distributions, different sentence pools
-4. **Longform coverage**: Now tests YAAL's claim about cross-segment spillover handling
-
-### Verified No Issues
-- No leakage between train and test (grep confirms no cross-imports)
-- No hardcoded method names in scripts
-- Scripts reference correct modules (`eval.train.evaluate`, `eval.test.evaluate`)
-- Scripts write to correct output files (`scores_train.json`, `scores_test.json`)
-- No pre-existing score files present
-- Syntax checks pass for both Python and Bash
-
-## Runtime Concerns for Next Iteration
-
-### Potential Performance Note
-The train and test evaluators now run:
-- 6 shortform systems × 64 examples each (via OmniSTEval CLI)
-- 5 longform systems × 10 recordings each (via OmniSTEval CLI)
-
-This is 6 shortform + 5 longform = 11 CLI invocations per slice. The OmniSTEval CLI is lightweight, but total runtime may be ~30-60 seconds per slice depending on hardware.
-
-### Metric Saturation Risk
-The `yaal_accuracy` metric tends toward 1.0 when:
-1. The YAAL implementation is correct
-2. Systems have well-separated latency values
-3. The number of system pairs is small
-
-With 6 shortform systems (15 pairs) and 5 longform systems (10 pairs), the pairwise accuracy is sensitive to individual ranking errors. A method that gets 14/15 correct on shortform scores 0.9333, which is visible. This is healthy for the gym.
-
-### Longform Experiment Weight
-The `longform_pairwise_accuracy` experiment has weight 0.15 (15%). With 5 systems, there are only 10 pairwise comparisons, making it sensitive but potentially noisier than shortform. The weight seems appropriate given this sensitivity.
-
-## Summary
-The train/test split now covers all three experiments with appropriate anti-shortcut measures:
-- `shortform_pairwise_accuracy` (75%): Tests YAAL on boundary-exploiting policies
-- `shortform_filtered_accuracy` (10%): Tests YAAL on non-degenerate systems
-- `longform_pairwise_accuracy` (15%): Tests YAAL on multi-segment recordings with cross-segment spillover
-
-The split uses different synthetic data with different seeds, sentence pools, and jitter parameters to prevent memorization while maintaining calibrated difficulty.
+- The split runs 11 OmniSTEval CLI invocations per slice: 6 short-form systems and 5 long-form systems. This should be lightweight, but the runner should record actual wall time.
+- Pairwise accuracies use 15 short-form system pairs and 10 long-form system pairs. This is enough to expose single-ranking mistakes, but the long-form score is still coarse because each pair changes the metric by 0.1.
+- YAAL may saturate on the current synthetic regimes if the implementation is correct. The MAE and degeneracy/retention constraints are included to keep the score informative when ranking accuracy is near-perfect.
+- The test evaluator optionally aligns result method keys to `scoring/scores_train.json` if that file exists. That is useful for final train/test comparison, but the runner should confirm future methods still produce the expected result keys.

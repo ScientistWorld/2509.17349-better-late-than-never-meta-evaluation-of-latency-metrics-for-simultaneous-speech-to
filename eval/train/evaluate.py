@@ -524,7 +524,14 @@ def main() -> None:
         experiments = {}
         experiments.update(evaluate_shortform(short_manifest))
         experiments.update(evaluate_longform(long_manifest))
-        payload = {"experiments": experiments}
+        payload = {
+            "_meta": {
+                "slice": SLICE,
+                "split_role": "visible_train",
+                "benchmark": "omnisteval_latency",
+            },
+            "experiments": experiments,
+        }
 
     output_path = Path(args.output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
