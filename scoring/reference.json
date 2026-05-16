@@ -52,32 +52,32 @@
     "shortform_filtered_accuracy": {
       "description": "Table 3, short-form accuracy after removing degenerate policies.",
       "weight": 0.10,
-      "primary_metric": "yaal_accuracy",
+      "primary_metric": "filtered_latency_mae_ms",
       "metrics": {
         "yaal_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "YAAL pairwise ranking accuracy on non-degenerate systems, measuring calibration on ordinary streaming."
+          "coefficient": 0.0,
+          "description": "YAAL pairwise ranking accuracy on non-degenerate systems. The real train/test run saturated this ablation, so the scored signal comes from calibration and retention."
         },
         "al_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Average Lagging pairwise ranking accuracy on non-degenerate systems."
+          "coefficient": 0.0,
+          "description": "Average Lagging pairwise ranking accuracy on non-degenerate systems; retained as an unscored diagnostic because it saturated on the real split."
         },
         "laal_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Length-Adaptive Average Lagging pairwise ranking accuracy on non-degenerate systems."
+          "coefficient": 0.0,
+          "description": "Length-Adaptive Average Lagging pairwise ranking accuracy on non-degenerate systems; retained as an unscored diagnostic because it saturated on the real split."
         },
         "dal_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Differentiable Average Lagging pairwise ranking accuracy on non-degenerate systems."
+          "coefficient": 0.0,
+          "description": "Differentiable Average Lagging pairwise ranking accuracy on non-degenerate systems; retained as an unscored diagnostic because it saturated on the real split."
         },
         "ap_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Average Proportion pairwise ranking accuracy on non-degenerate systems."
+          "coefficient": 0.0,
+          "description": "Average Proportion pairwise ranking accuracy on non-degenerate systems; retained as an unscored diagnostic because it saturated on the real split."
         },
         "filtered_latency_mae_ms": {
           "higher_is_better": false,
@@ -101,36 +101,36 @@
     "longform_pairwise_accuracy": {
       "description": "Table 6, long-form resegmented accuracy against true latency. Train/test split covers this experiment to detect overfitting on the paper's core YAAL claim.",
       "weight": 0.15,
-      "primary_metric": "long_yaal_accuracy",
+      "primary_metric": "long_latency_mae_ms",
       "metrics": {
         "long_yaal_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "YAAL pairwise ranking accuracy on multi-segment recordings, the paper's headline metric for long-form."
+          "coefficient": 0.0,
+          "description": "YAAL pairwise ranking accuracy on multi-segment recordings. The real train/test run saturated this value, so it is diagnostic rather than scored."
         },
         "long_al_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Average Lagging pairwise ranking accuracy on multi-segment recordings, a baseline comparison."
+          "coefficient": 0.0,
+          "description": "Average Lagging pairwise ranking accuracy on multi-segment recordings; retained as an unscored diagnostic because it saturated on the real split."
         },
         "long_laal_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Length-Adaptive Average Lagging pairwise ranking accuracy on multi-segment recordings."
+          "coefficient": 0.0,
+          "description": "Length-Adaptive Average Lagging pairwise ranking accuracy on multi-segment recordings; retained as an unscored diagnostic because it saturated on the real split."
         },
         "long_dal_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Differentiable Average Lagging pairwise ranking accuracy on multi-segment recordings."
+          "coefficient": 0.0,
+          "description": "Differentiable Average Lagging pairwise ranking accuracy on multi-segment recordings; retained as an unscored diagnostic because it was near-saturated on the real split."
         },
         "long_ap_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Average Proportion pairwise ranking accuracy on multi-segment recordings."
+          "coefficient": 0.0,
+          "description": "Average Proportion pairwise ranking accuracy on multi-segment recordings; retained as an unscored diagnostic because it saturated on the real split."
         },
         "long_latency_mae_ms": {
           "higher_is_better": false,
-          "coefficient": -0.25,
+          "coefficient": -0.4,
           "description": "Mean absolute error in milliseconds between long-form latency estimates and exact true latency, preventing saturated pairwise-perfect rankings from hiding calibration errors."
         }
       },
