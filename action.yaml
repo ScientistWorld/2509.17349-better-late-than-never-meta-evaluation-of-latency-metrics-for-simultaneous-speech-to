@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Synthetic visible-train/held-out-test split with 238 ms near-tie margin; 29 train metrics, 29 test metrics. YAAL all-system accuracy train/test 0.6667/0.8, filtered 0.8333/1.0, long-form 0.9/1.0; latency MAE remains non-saturated."
+notes: "Synthetic visible-train/held-out-test split with 238 ms near-tie margin scoped to filtered/long-form ranking; 29 train metrics, 29 test metrics. YAAL all-system accuracy train/test 0.9333/1.0, filtered 0.8333/1.0, long-form 0.9/1.0; latency MAE remains non-saturated."

@@ -8,7 +8,7 @@
     "shortform_pairwise_accuracy": {
       "results": {
         "yaal": {
-          "yaal_accuracy": 0.8,
+          "yaal_accuracy": 1.0,
           "latency_mae_ms": 475.0449,
           "degenerate_policy_f1": 1.0
         },

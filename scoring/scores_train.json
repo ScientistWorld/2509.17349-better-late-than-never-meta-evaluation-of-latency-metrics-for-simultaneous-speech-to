@@ -8,24 +8,24 @@
     "shortform_pairwise_accuracy": {
       "results": {
         "yaal": {
-          "yaal_accuracy": 0.6667,
+          "yaal_accuracy": 0.9333,
           "latency_mae_ms": 444.6201,
           "degenerate_policy_f1": 1.0
         },
         "al": {
-          "al_accuracy": 0.4,
+          "al_accuracy": 0.4667,
           "latency_mae_ms": 827.9766
         },
         "laal": {
-          "laal_accuracy": 0.4,
+          "laal_accuracy": 0.4667,
           "latency_mae_ms": 827.9766
         },
         "dal": {
-          "dal_accuracy": 0.3333,
+          "dal_accuracy": 0.4,
           "latency_mae_ms": 1312.3465
         },
         "ap": {
-          "ap_accuracy": 0.3333
+          "ap_accuracy": 0.4
         }
       }
     },

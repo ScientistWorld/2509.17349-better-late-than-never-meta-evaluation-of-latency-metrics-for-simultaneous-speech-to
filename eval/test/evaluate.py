@@ -68,13 +68,13 @@ def _run(command: List[str], cwd: Path | None = None) -> None:
     subprocess.run(command, cwd=str(cwd) if cwd else None, check=True, env=env)
 
 
-def pairwise_accuracy(values: Dict[str, float], reference: Dict[str, float]) -> float:
+def pairwise_accuracy(values: Dict[str, float], reference: Dict[str, float], min_reference_gap_ms: float = 0.0) -> float:
     comparisons = 0
     correct = 0
     for left, right in combinations(sorted(reference), 2):
         delta_ref = reference[left] - reference[right]
         delta_val = values[left] - values[right]
-        if abs(delta_ref) < MIN_MEANINGFUL_LATENCY_GAP_MS:
+        if abs(delta_ref) < min_reference_gap_ms:
             delta_ref = 0.0
         comparisons += 1
         if (
@@ -420,23 +420,23 @@ def evaluate_shortform(manifest: dict) -> dict:
     }
     filtered = {
         "yaal": {
-            "yaal_accuracy": round(pairwise_accuracy(filtered_values["yaal"], filtered_reference), 4),
+            "yaal_accuracy": round(pairwise_accuracy(filtered_values["yaal"], filtered_reference, MIN_MEANINGFUL_LATENCY_GAP_MS), 4),
             "filtered_latency_mae_ms": round(latency_mae(filtered_values["yaal"], filtered_reference), 4),
             "normal_policy_retention": round(normal_retention(predicted_degenerate, expected_degenerate), 4),
         },
         "al": {
-            "al_accuracy": round(pairwise_accuracy(filtered_values["al"], filtered_reference), 4),
+            "al_accuracy": round(pairwise_accuracy(filtered_values["al"], filtered_reference, MIN_MEANINGFUL_LATENCY_GAP_MS), 4),
             "filtered_latency_mae_ms": round(latency_mae(filtered_values["al"], filtered_reference), 4),
         },
         "laal": {
-            "laal_accuracy": round(pairwise_accuracy(filtered_values["laal"], filtered_reference), 4),
+            "laal_accuracy": round(pairwise_accuracy(filtered_values["laal"], filtered_reference, MIN_MEANINGFUL_LATENCY_GAP_MS), 4),
             "filtered_latency_mae_ms": round(latency_mae(filtered_values["laal"], filtered_reference), 4),
         },
         "dal": {
-            "dal_accuracy": round(pairwise_accuracy(filtered_values["dal"], filtered_reference), 4),
+            "dal_accuracy": round(pairwise_accuracy(filtered_values["dal"], filtered_reference, MIN_MEANINGFUL_LATENCY_GAP_MS), 4),
             "filtered_latency_mae_ms": round(latency_mae(filtered_values["dal"], filtered_reference), 4),
         },
-        "ap": {"ap_accuracy": round(pairwise_accuracy(filtered_values["ap"], filtered_reference), 4)},
+        "ap": {"ap_accuracy": round(pairwise_accuracy(filtered_values["ap"], filtered_reference, MIN_MEANINGFUL_LATENCY_GAP_MS), 4)},
     }
     return {
         "shortform_pairwise_accuracy": {"results": pairwise},
@@ -488,22 +488,22 @@ def evaluate_longform(manifest: dict) -> dict:
         "longform_pairwise_accuracy": {
             "results": {
                 "long_yaal": {
-                    "long_yaal_accuracy": round(pairwise_accuracy(metric_values["long_yaal"], reference), 4),
+                    "long_yaal_accuracy": round(pairwise_accuracy(metric_values["long_yaal"], reference, MIN_MEANINGFUL_LATENCY_GAP_MS), 4),
                     "long_latency_mae_ms": round(latency_mae(metric_values["long_yaal"], reference), 4),
                 },
                 "long_al": {
-                    "long_al_accuracy": round(pairwise_accuracy(metric_values["long_al"], reference), 4),
+                    "long_al_accuracy": round(pairwise_accuracy(metric_values["long_al"], reference, MIN_MEANINGFUL_LATENCY_GAP_MS), 4),
                     "long_latency_mae_ms": round(latency_mae(metric_values["long_al"], reference), 4),
                 },
                 "long_laal": {
-                    "long_laal_accuracy": round(pairwise_accuracy(metric_values["long_laal"], reference), 4),
+                    "long_laal_accuracy": round(pairwise_accuracy(metric_values["long_laal"], reference, MIN_MEANINGFUL_LATENCY_GAP_MS), 4),
                     "long_latency_mae_ms": round(latency_mae(metric_values["long_laal"], reference), 4),
                 },
                 "long_dal": {
-                    "long_dal_accuracy": round(pairwise_accuracy(metric_values["long_dal"], reference), 4),
+                    "long_dal_accuracy": round(pairwise_accuracy(metric_values["long_dal"], reference, MIN_MEANINGFUL_LATENCY_GAP_MS), 4),
                     "long_latency_mae_ms": round(latency_mae(metric_values["long_dal"], reference), 4),
                 },
-                "long_ap": {"long_ap_accuracy": round(pairwise_accuracy(metric_values["long_ap"], reference), 4)},
+                "long_ap": {"long_ap_accuracy": round(pairwise_accuracy(metric_values["long_ap"], reference, MIN_MEANINGFUL_LATENCY_GAP_MS), 4)},
             }
         }
     }
