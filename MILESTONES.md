@@ -54,5 +54,10 @@
 - Corrected the held-out test split to use the paper-consistent pairwise scoring convention, resolving validation's scores-versus-paper consistency check.
 - Re-ran `bash scripts/evaluate_train.sh`, `bash scripts/evaluate_test.sh`, and `python3 validate.py --compare`; validation now passes.
 
+### [2026-05-16 02:15] - core_claim
+- Completed final verifier checks for method-agnostic docs, scoring incentives, download portability, train/test artifacts, and method/eval separation.
+- Re-ran `python3 validate.py --compare`; validation passes and the evidence still supports `core_claim`.
+- Left the milestone unchanged because the active scored gym remains the reliable synthetic short-form reproduction only.
+
 ## Stop Justification
 - Completed at milestone `core_claim`.

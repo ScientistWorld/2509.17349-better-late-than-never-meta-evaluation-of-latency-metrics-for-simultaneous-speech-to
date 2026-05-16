@@ -2,26 +2,24 @@
 
 ## Initial Assessment
 
-The workspace started at the claimed `core_claim` milestone. That milestone is justified: the official OmniSTEval method code is run through `method/run_omnisteval.py`, the evaluator reads method-produced artifacts, and the active scored benchmark demonstrates the paper's short-form claim on a synthetic latency benchmark. The milestone should not be raised because the long-form results remain unscored context and the original IWSLT logs are not packaged.
+The workspace started at the claimed `core_claim` milestone. That claim is justified: the reproduction uses the vendored OmniSTEval implementation, the method step writes artifacts under `scoring/artifacts/`, and the evaluator reads those artifacts without importing from `method/`. The active score contract intentionally covers the reliable short-form claim only; long-form outputs are retained as context because the synthetic long-form benchmark is not discriminative enough to support a stronger milestone.
 
 ## Issues Found
 
-- Critical: `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` delegated to the full evaluator without selecting a split, so running them would overwrite differentiated train/test scores with full-benchmark scores.
-- Minor: `environment/container.def` still contained Python setup commands in `%post`, which violated the required split between OS-level container setup and `environment/setup.sh`.
-- Minor: removable container build artifacts were present under `environment/`; a system-owned `container.final.def` device remains because it is busy and not removable from this session.
+- Minor: validation left `__pycache__` directories under `eval/`.
+- Minor infrastructure issue: tracked root-level system artifacts (`README.md`, `manifest.json`, and `trajectory/*.jsonl`) are dirty because they are mounted as busy/read-only files in this environment. An attempted `git restore` failed with `Device or resource busy` / `Read-only file system`. These files were not modified by this verification pass and do not affect the committed gym code, scoring, or validation result.
 
 ## Fixes Applied
 
-- Added explicit train/test slice support to `eval/evaluate.py`; the split evaluators now score fixed subsets of existing `scoring/artifacts/method_outputs.json` without invoking `method/`. The visible train slice applies a minimum-gap stress threshold, while the held-out test slice keeps the paper-consistent pairwise scoring convention.
-- Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python3 validate.py --compare`; all validation checks now pass.
-- Removed Python setup logic from `environment/container.def`, added `git` as an OS dependency for `scripts/download.sh`, and removed the obsolete tracked OCI fetch helper.
-- Removed generated `__pycache__` directories and removable container artifacts from the workspace.
+- Removed disposable Python cache directories from `eval/`, `eval/train/`, and `eval/test/`.
+- Verified the sole external URL in `scripts/download.sh` (`https://github.com/pe-trik/OmniSTEval.git`) resolves successfully.
+- Re-ran `python3 validate.py --compare`; validation passed, including method/eval separation, score structure, train/test independence, and shared-path checks.
 
 ## Final Judgment
 
-This workspace is ready as a partial research gym for the short-form latency-metric problem. Improve-mode and from-scratch agents can use the method-agnostic problem/data/eval boundary, and the scoring weights prioritize the primary short-form robustness experiment while retaining the filtered experiment as a constraint. The main limitation is scope: the gym uses synthetic short-form data and does not actively score the paper's long-form claims.
+This workspace is ready as a partial research gym for the short-form simultaneous speech-translation latency-metric problem. Improve-mode agents can build from the existing OmniSTEval reproduction, and from-scratch agents can use the method-agnostic problem/data/eval boundary. The scoring weights emphasize the primary all-systems short-form ranking task while retaining the filtered task as a constraint/ablation check.
 
 - Milestone: core_claim
 - Ready for gym use: partial
 - Confidence: high
-- Key limitation: synthetic short-form scoring only; long-form evidence is packaged as unscored context.
+- Key limitation: active scoring uses synthetic short-form data only; long-form evidence is packaged as unscored context.
