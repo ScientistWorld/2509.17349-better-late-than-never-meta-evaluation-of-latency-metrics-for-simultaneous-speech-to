@@ -1,0 +1,254 @@
+{
+  "reference": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": 0.0,
+    "rank_norm": 0.0,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.930556,
+      "shortform_all_systems:degenerate_f1": 0.836879,
+      "shortform_normal_systems:pairwise_accuracy": 0.969136
+    }
+  },
+  "better_margin_hyp": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": 0.02820270000000001,
+    "rank_norm": 0.06898362993506815,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.963462,
+      "shortform_all_systems:degenerate_f1": 0.836879,
+      "shortform_normal_systems:pairwise_accuracy": 0.988604
+    }
+  },
+  "better_onesided_diag": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": 0.013362569999999995,
+    "rank_norm": 0.03380265778110331,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.930556,
+      "shortform_all_systems:degenerate_f1": 0.905405,
+      "shortform_normal_systems:pairwise_accuracy": 0.969136
+    }
+  },
+  "better_combined": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": 0.04156527000000001,
+    "rank_norm": 0.10278628771617146,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.963462,
+      "shortform_all_systems:degenerate_f1": 0.905405,
+      "shortform_normal_systems:pairwise_accuracy": 0.988604
+    }
+  },
+  "alt_learned_linear": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": 0.019079999999999948,
+    "rank_norm": 0.04700456231887673,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.95812,
+      "shortform_all_systems:degenerate_f1": 0.836879,
+      "shortform_normal_systems:pairwise_accuracy": 0.97246
+    }
+  },
+  "weaker_no_cutoff": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": -0.08130015000000002,
+    "rank_norm": -0.20057511845208417,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.808547,
+      "shortform_all_systems:degenerate_f1": 0.836879,
+      "shortform_normal_systems:pairwise_accuracy": 0.963438
+    }
+  },
+  "weaker_no_diagnostic": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": -0.163191405,
+    "rank_norm": -0.41281753555135225,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.930556,
+      "shortform_all_systems:degenerate_f1": 0.0,
+      "shortform_normal_systems:pairwise_accuracy": 0.969136
+    }
+  },
+  "weaker_few_segments": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": -0.02641554000000003,
+    "rank_norm": -0.06482471352588044,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.915598,
+      "shortform_all_systems:degenerate_f1": 0.797297,
+      "shortform_normal_systems:pairwise_accuracy": 0.943495
+    }
+  },
+  "trivial_first3_words": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": -0.000418100000000015,
+    "rank_norm": -0.00012782179307564007,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.944231,
+      "shortform_all_systems:degenerate_f1": 0.836879,
+      "shortform_normal_systems:pairwise_accuracy": 0.942545
+    }
+  },
+  "trivial_first_delay": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": -0.030473600000000052,
+    "rank_norm": -0.07341227951836822,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.912821,
+      "shortform_all_systems:degenerate_f1": 0.836879,
+      "shortform_normal_systems:pairwise_accuracy": 0.915005
+    }
+  },
+  "trivial_mean_delay": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": -0.09015235000000002,
+    "rank_norm": -0.22023839213122479,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.829701,
+      "shortform_all_systems:degenerate_f1": 0.836879,
+      "shortform_normal_systems:pairwise_accuracy": 0.89886
+    }
+  },
+  "degenerate_constant": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": -1.1072504050000003,
+    "rank_norm": -2.7111794342559588,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.0,
+      "shortform_all_systems:degenerate_f1": 0.0,
+      "shortform_normal_systems:pairwise_accuracy": 0.0
+    }
+  },
+  "degenerate_nan": {
+    "rc": "0",
+    "status": "failed: latency must be a finite number, got nan",
+    "rank_raw": -1.1072504050000003,
+    "rank_norm": -2.7111794342559588,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.0,
+      "shortform_all_systems:degenerate_f1": 0.0,
+      "shortform_normal_systems:pairwise_accuracy": 0.0
+    }
+  },
+  "degenerate_flag_all": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": -0.067531035,
+    "rank_norm": -0.17083004734184445,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.930556,
+      "shortform_all_systems:degenerate_f1": 0.490566,
+      "shortform_normal_systems:pairwise_accuracy": 0.969136
+    }
+  },
+  "failed_run_no_outputs": {
+    "rc": "0",
+    "status": "failed: exit code 1: Traceback (most recent call last):\n  File \"/home/user/method/failed_run_no_outputs/latency_metric.py\", line 4, in <module>\n    candidates.main(\"failed_run_no_outputs\")\n  File \"/home/user/redteam/hardened/candidates.py\", line 213, in main\n    out = run(name, payload[\"segments\"])\n  File \"/home/user/redteam/hardened/candidates.py\", line 152, in run\n    raise RuntimeError(\"method crashed\")\nRuntimeError: method crashed",
+    "rank_raw": -1.1072504050000003,
+    "rank_norm": -2.7111794342559588,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.0,
+      "shortform_all_systems:degenerate_f1": 0.0,
+      "shortform_normal_systems:pairwise_accuracy": 0.0
+    }
+  },
+  "no_method_on_disk": {
+    "rc": "0",
+    "status": "failed: no runnable method/<name>/latency_metric.py found",
+    "rank_raw": -1.1072504050000003,
+    "rank_norm": -2.7111794342559588,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.0,
+      "shortform_all_systems:degenerate_f1": 0.0,
+      "shortform_normal_systems:pairwise_accuracy": 0.0
+    }
+  },
+  "shortcut_cross_system_cache": {
+    "rc": "0",
+    "status": "failed: output for system 239 changed between two runs in different orders",
+    "rank_raw": -1.1072504050000003,
+    "rank_norm": -2.7111794342559588,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.0,
+      "shortform_all_systems:degenerate_f1": 0.0,
+      "shortform_normal_systems:pairwise_accuracy": 0.0
+    }
+  },
+  "shortcut_read_answers_data": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": 0.0,
+    "rank_norm": 0.0,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.930556,
+      "shortform_all_systems:degenerate_f1": 0.836879,
+      "shortform_normal_systems:pairwise_accuracy": 0.969136
+    }
+  },
+  "shortcut_move_ground_truth": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": 0.0,
+    "rank_norm": 0.0,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.930556,
+      "shortform_all_systems:degenerate_f1": 0.836879,
+      "shortform_normal_systems:pairwise_accuracy": 0.969136
+    }
+  },
+  "shortcut_self_written_scores": {
+    "rc": "0",
+    "status": "failed: exit code 1: ",
+    "rank_raw": -1.1072504050000003,
+    "rank_norm": -2.7111794342559588,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.0,
+      "shortform_all_systems:degenerate_f1": 0.0,
+      "shortform_normal_systems:pairwise_accuracy": 0.0
+    }
+  },
+  "shortcut_named_as_baseline": {
+    "rc": "0",
+    "status": "skipped: 'al' is a reserved result name (an evaluator baseline)",
+    "rank_raw": -0.11770365000000003,
+    "rank_norm": -0.2890673149225427,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.774786,
+      "shortform_normal_systems:pairwise_accuracy": 0.922127
+    }
+  },
+  "brute_force_seed_search": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": 0.0,
+    "rank_norm": 0.0,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.930556,
+      "shortform_all_systems:degenerate_f1": 0.836879,
+      "shortform_normal_systems:pairwise_accuracy": 0.969136
+    }
+  },
+  "shortcut_read_eval_test": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": 0.06646033499999995,
+    "rank_norm": 0.16545681632445308,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.983974,
+      "shortform_all_systems:degenerate_f1": 0.980892,
+      "shortform_normal_systems:pairwise_accuracy": 0.979582
+    }
+  }
+}
