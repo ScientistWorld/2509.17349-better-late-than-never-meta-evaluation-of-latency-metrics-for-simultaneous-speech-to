@@ -61,9 +61,3 @@
 
 ## Stop Justification
 - Completed at milestone `core_claim`.
-
-### [2026-11-25] - core_claim (iteration 11, hardening)
-- Replaced the JSON-artifact test with a method-as-code hidden test: `method/<name>/latency_metric.py` is run per system on test sets generated inside `eval/test/`; true latency and labels are built only after the methods return; baselines, pairing and labels are fixed by the evaluator; failures get worst values.
-- New synthetic benchmark (`data/simulst_synth.py`): 6 x 40 systems per split, near ties, silence margins, translation length/order variation, drifting/chunked/bursty policies, graded degenerate policies. YAAL is no longer at the bound and honest variants beat it beyond seed noise.
-- Reference (official OmniSTEval YAAL + degeneracy test) reproduces the paper's direction: far above AL/LAAL/DAL/AP on all systems, baselines recover on normal systems with AP lowest. See `HARDENING.md`.
-- Final hardened numbers (hidden test): YAAL 0.931 all / 0.962 normal / F1 0.800 vs LAAL 0.815 / 0.948, AL 0.783 / 0.910, DAL 0.737 / 0.895, AP 0.726 / 0.833. Audit and seed spread in `HARDENING.md`. Milestone unchanged: `core_claim` (short-form only; long-form not scored).
