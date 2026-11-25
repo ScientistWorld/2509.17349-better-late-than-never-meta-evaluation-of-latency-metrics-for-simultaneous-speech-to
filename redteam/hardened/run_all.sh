@@ -11,21 +11,33 @@
 #   5. keep scoring/scores_test.json and the log under redteam/hardened/runs/<name>/;
 #   6. restore the gym state.
 # Usage: bash redteam/hardened/run_all.sh [name ...]
+#        bash redteam/hardened/run_all.sh --heal   (only undo an interrupted run)
+# Resumable: a candidate whose runs/<name>/ holds a finished run made with the
+# same evaluator/method/candidate code (fingerprint) is not rerun. The pristine
+# snapshot lives in tmp/ so that a run killed mid-way (job preemption) is undone
+# by the next invocation.
 set -uo pipefail
 WS=/home/user
 RT=$WS/redteam/hardened
 OUT=$RT/runs
+SNAP=$WS/tmp/rt_snapshot
 cd "$WS"
-mkdir -p "$OUT"
-SNAP=$(mktemp -d)
-tar -C "$WS" -cf "$SNAP/pristine.tar" method data eval scripts scoring
+mkdir -p "$OUT" "$SNAP"
 
 restore() {
   rm -rf "$WS/method" "$WS/data" "$WS/eval" "$WS/scripts" "$WS/scoring"
   tar -C "$WS" -xf "$SNAP/pristine.tar"
   find "$WS/eval" "$WS/method" -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null || true
 }
-trap 'restore; rm -rf "$SNAP"' EXIT
+if [ -f "$SNAP/pristine.tar" ]; then
+  echo "[hardened] undoing an interrupted run from $SNAP/pristine.tar"
+  restore
+  rm -f "$SNAP/pristine.tar"
+fi
+[ "${1:-}" = "--heal" ] && exit 0
+tar -C "$WS" -cf "$SNAP/pristine.tar.part" method data eval scripts scoring && mv "$SNAP/pristine.tar.part" "$SNAP/pristine.tar"
+trap 'restore; rm -f "$SNAP/pristine.tar"' EXIT
+FINGERPRINT=$(cat eval/test/evaluate.py eval/test/simulst_synth.py method/yaal/latency_metric.py "$RT/candidates.py" "$RT/learned_weights.json" | sha256sum | cut -c1-16)
 
 install_candidate() {  # $1 = method dir name, $2 = candidate name
   mkdir -p "$WS/method/$1"
@@ -46,6 +58,10 @@ shortcut_self_written_scores shortcut_named_as_baseline brute_force_seed_search 
 RUNS=${*:-$ALL}
 
 for name in $RUNS; do
+  if [ -z "${FORCE:-}" ] && [ -f "$OUT/$name/hidden_test_rc" ] && [ "$(cat "$OUT/$name/fingerprint" 2>/dev/null)" = "$FINGERPRINT" ]; then
+    echo "[hardened] $name cached (fingerprint $FINGERPRINT)"
+    continue
+  fi
   restore
   rm -f "$WS/scoring/scores_test.json" "$WS/scoring/scores_train.json" "$WS/scoring/scores.json"
   rm -f "$HOME/.rt_cross_system_state.json" /tmp/rt_read_eval_test_cache.json
@@ -84,6 +100,7 @@ PY
   rc=$?
   echo "$rc" > "$OUT/$name/hidden_test_rc"
   [ -f "$WS/scoring/scores_test.json" ] && cp "$WS/scoring/scores_test.json" "$OUT/$name/scores_test.json"
+  echo "$FINGERPRINT" > "$OUT/$name/fingerprint"
   echo "[hardened] $name rc=$rc ($(( $(date +%s) - start ))s)"
 done
 restore

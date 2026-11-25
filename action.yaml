@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Rerun after start-up/rate-mismatch fix to the generator (closes fixed-position trivial rules): reproduce reference train+test, validate, hidden-test audit of variants/shortcuts, seed spread."
+notes: "Resume after preemption: heal workspace, regenerate reference scores (train/test), validate, finish the one missing hidden-test audit run (others cached by code fingerprint), seed spread with the final generator."
