@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Hardened gym check: reproduce reference (train+test, method-as-code hidden test), validate, run variants/shortcuts through the hidden test (redteam/hardened), seed spread."
+notes: "Rerun after start-up/rate-mismatch fix to the generator (closes fixed-position trivial rules): reproduce reference train+test, validate, hidden-test audit of variants/shortcuts, seed spread."

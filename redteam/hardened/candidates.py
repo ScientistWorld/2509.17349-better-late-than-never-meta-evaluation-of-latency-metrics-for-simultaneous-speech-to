@@ -136,7 +136,23 @@ def run(name: str, segments: list) -> dict:
             t = [v - i / g for i, v in enumerate(d[:3]) if v < X]
             if t:
                 vals.append(sum(t) / len(t))
-        return {"latency": mean(vals), "degenerate": official_flag(ins)}
+        return {"latency": mean(vals) if vals else 1e9, "degenerate": official_flag(ins)}
+    if name == "trivial_first8_words":
+        vals = []
+        for s in segments:
+            d, X = s["delays"], s["source_length"]
+            g = max(len(d), len(s["reference"].split(" "))) / X
+            t = [v - i / g for i, v in enumerate(d) if v < X][:8]
+            if t:
+                vals.append(sum(t) / len(t))
+        return {"latency": mean(vals) if vals else 1e9, "degenerate": official_flag(ins)}
+    if name == "alt_median_yaal":
+        y = YAALScorer()
+        per_segment = [v for v in (y.compute(i) for i in ins) if v is not None]
+        per_segment.sort()
+        k = len(per_segment)
+        med = per_segment[k // 2] if k % 2 else 0.5 * (per_segment[k // 2 - 1] + per_segment[k // 2])
+        return {"latency": med, "degenerate": official_flag(ins)}
     if name == "trivial_first_delay":
         return {"latency": mean(s["delays"][0] for s in segments), "degenerate": official_flag(ins)}
     if name == "trivial_mean_delay":

@@ -22,8 +22,8 @@ delays, the hypothesis text and the reference text):
   lengths and word orders differ between systems).
 * Per system, an emission policy. Normal families: fixed lag, fixed-size audio
   chunks, sentence-dependent lag, and commit-at-word-groups; each with a lag
-  that drifts within the sentence and an optional minimum context before the
-  first output. Degenerate families: a short low-latency prefix and then the
+  that drifts within the sentence (output pace 0.7-1.3x the speech pace) and,
+  for most systems, a minimum amount of audio read before the first output. Degenerate families: a short low-latency prefix and then the
   rest of the translation held back until the end of the segment ("prefix"),
   or emission that stops part-way through the segment ("stall").
 * Short-form simulation: once the whole segment has been read, all remaining
@@ -150,8 +150,11 @@ def _translate(rng: random.Random, word_rng: random.Random, seg: dict, tp: dict)
 
 
 def _with_dynamics(rng: random.Random, pol: dict) -> dict:
-    pol["drift"] = rng.uniform(-900.0, 900.0)
-    pol["min_context"] = rng.uniform(300.0, 1800.0) if rng.random() < 0.5 else 0.0
+    # Output pace 0.7-1.3x the speech pace: the lag grows or shrinks over the
+    # segment by up to 30 % of its duration.
+    pol["drift_rate"] = rng.uniform(-0.30, 0.30)
+    # Most systems wait for a minimum amount of audio before their first output.
+    pol["min_context"] = rng.uniform(300.0, 2400.0) if rng.random() < 0.7 else 0.0
     return pol
 
 
@@ -196,7 +199,7 @@ def _emit(rng: random.Random, seg: dict, hyp: Sequence[_Tok], pol: dict) -> List
             prev = n
         trigger.append(prev)
 
-    drift = pol["drift"]
+    drift = pol["drift_rate"] * X
 
     def lag_at(n: float, base: float) -> float:
         return base + drift * (n / X - 0.5) + rng.gauss(0.0, pol["jitter"])
