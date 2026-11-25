@@ -5,126 +5,148 @@
     "rank_raw": 0.0,
     "rank_norm": 0.0,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.930556,
-      "shortform_all_systems:degenerate_f1": 0.836879,
-      "shortform_normal_systems:pairwise_accuracy": 0.969136
+      "shortform_all_systems:pairwise_accuracy": 0.93141,
+      "shortform_all_systems:degenerate_f1": 0.8,
+      "shortform_normal_systems:pairwise_accuracy": 0.961538
     }
   },
   "better_margin_hyp": {
     "rc": "0",
     "status": "ok",
-    "rank_raw": 0.02820270000000001,
-    "rank_norm": 0.06898362993506815,
+    "rank_raw": 0.03356040000000001,
+    "rank_norm": 0.08494257363481177,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.963462,
-      "shortform_all_systems:degenerate_f1": 0.836879,
-      "shortform_normal_systems:pairwise_accuracy": 0.988604
+      "shortform_all_systems:pairwise_accuracy": 0.970513,
+      "shortform_all_systems:degenerate_f1": 0.8,
+      "shortform_normal_systems:pairwise_accuracy": 0.984805
     }
   },
   "better_onesided_diag": {
     "rc": "0",
     "status": "ok",
-    "rank_raw": 0.013362569999999995,
-    "rank_norm": 0.03380265778110331,
+    "rank_raw": 0.02127274499999999,
+    "rank_norm": 0.056823869140164074,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.930556,
-      "shortform_all_systems:degenerate_f1": 0.905405,
-      "shortform_normal_systems:pairwise_accuracy": 0.969136
+      "shortform_all_systems:pairwise_accuracy": 0.93141,
+      "shortform_all_systems:degenerate_f1": 0.909091,
+      "shortform_normal_systems:pairwise_accuracy": 0.961538
     }
   },
   "better_combined": {
     "rc": "0",
     "status": "ok",
-    "rank_raw": 0.04156527000000001,
-    "rank_norm": 0.10278628771617146,
+    "rank_raw": 0.054833145,
+    "rank_norm": 0.14176644277497585,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.963462,
-      "shortform_all_systems:degenerate_f1": 0.905405,
-      "shortform_normal_systems:pairwise_accuracy": 0.988604
+      "shortform_all_systems:pairwise_accuracy": 0.970513,
+      "shortform_all_systems:degenerate_f1": 0.909091,
+      "shortform_normal_systems:pairwise_accuracy": 0.984805
     }
   },
   "alt_learned_linear": {
     "rc": "0",
     "status": "ok",
-    "rank_raw": 0.019079999999999948,
-    "rank_norm": 0.04700456231887673,
+    "rank_raw": 0.020163700000000024,
+    "rank_norm": 0.05130367800538675,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.95812,
-      "shortform_all_systems:degenerate_f1": 0.836879,
-      "shortform_normal_systems:pairwise_accuracy": 0.97246
+      "shortform_all_systems:pairwise_accuracy": 0.960897,
+      "shortform_all_systems:degenerate_f1": 0.8,
+      "shortform_normal_systems:pairwise_accuracy": 0.964387
     }
   },
   "weaker_no_cutoff": {
     "rc": "0",
     "status": "ok",
-    "rank_raw": -0.08130015000000002,
-    "rank_norm": -0.20057511845208417,
+    "rank_raw": -0.08034769999999998,
+    "rank_norm": -0.20438645939158684,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.808547,
-      "shortform_all_systems:degenerate_f1": 0.836879,
-      "shortform_normal_systems:pairwise_accuracy": 0.963438
+      "shortform_all_systems:pairwise_accuracy": 0.814957,
+      "shortform_all_systems:degenerate_f1": 0.8,
+      "shortform_normal_systems:pairwise_accuracy": 0.948243
     }
   },
   "weaker_no_diagnostic": {
     "rc": "0",
     "status": "ok",
-    "rank_raw": -0.163191405,
-    "rank_norm": -0.41281753555135225,
+    "rank_raw": -0.15600000000000003,
+    "rank_norm": -0.41670802643784816,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.930556,
+      "shortform_all_systems:pairwise_accuracy": 0.93141,
       "shortform_all_systems:degenerate_f1": 0.0,
-      "shortform_normal_systems:pairwise_accuracy": 0.969136
+      "shortform_normal_systems:pairwise_accuracy": 0.961538
     }
   },
   "weaker_few_segments": {
     "rc": "0",
     "status": "ok",
-    "rank_raw": -0.02641554000000003,
-    "rank_norm": -0.06482471352588044,
+    "rank_raw": -0.02792578500000001,
+    "rank_norm": -0.07056973138131034,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.915598,
-      "shortform_all_systems:degenerate_f1": 0.797297,
-      "shortform_normal_systems:pairwise_accuracy": 0.943495
+      "shortform_all_systems:pairwise_accuracy": 0.908333,
+      "shortform_all_systems:degenerate_f1": 0.791667,
+      "shortform_normal_systems:pairwise_accuracy": 0.92925
+    }
+  },
+  "alt_median_yaal": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": -0.0016068499999999596,
+    "rank_norm": -0.00400221594062097,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.930983,
+      "shortform_all_systems:degenerate_f1": 0.8,
+      "shortform_normal_systems:pairwise_accuracy": 0.95774
     }
   },
   "trivial_first3_words": {
     "rc": "0",
     "status": "ok",
-    "rank_raw": -0.000418100000000015,
-    "rank_norm": -0.00012782179307564007,
+    "rank_raw": -0.04659279999999995,
+    "rank_norm": -0.11693133395704552,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.944231,
-      "shortform_all_systems:degenerate_f1": 0.836879,
-      "shortform_normal_systems:pairwise_accuracy": 0.942545
+      "shortform_all_systems:pairwise_accuracy": 0.899359,
+      "shortform_all_systems:degenerate_f1": 0.8,
+      "shortform_normal_systems:pairwise_accuracy": 0.887939
+    }
+  },
+  "trivial_first8_words": {
+    "rc": "0",
+    "status": "ok",
+    "rank_raw": -0.014272299999999965,
+    "rank_norm": -0.035560307221864394,
+    "values": {
+      "shortform_all_systems:pairwise_accuracy": 0.92735,
+      "shortform_all_systems:degenerate_f1": 0.8,
+      "shortform_normal_systems:pairwise_accuracy": 0.9283
     }
   },
   "trivial_first_delay": {
     "rc": "0",
     "status": "ok",
-    "rank_raw": -0.030473600000000052,
-    "rank_norm": -0.07341227951836822,
+    "rank_raw": -0.08078764999999996,
+    "rank_norm": -0.20339867345462967,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.912821,
-      "shortform_all_systems:degenerate_f1": 0.836879,
-      "shortform_normal_systems:pairwise_accuracy": 0.915005
+      "shortform_all_systems:pairwise_accuracy": 0.861325,
+      "shortform_all_systems:degenerate_f1": 0.8,
+      "shortform_normal_systems:pairwise_accuracy": 0.860874
     }
   },
   "trivial_mean_delay": {
     "rc": "0",
     "status": "ok",
-    "rank_raw": -0.09015235000000002,
-    "rank_norm": -0.22023839213122479,
+    "rank_raw": -0.11060984999999998,
+    "rank_norm": -0.2791036890269265,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.829701,
-      "shortform_all_systems:degenerate_f1": 0.836879,
-      "shortform_normal_systems:pairwise_accuracy": 0.89886
+      "shortform_all_systems:pairwise_accuracy": 0.821581,
+      "shortform_all_systems:degenerate_f1": 0.8,
+      "shortform_normal_systems:pairwise_accuracy": 0.849478
     }
   },
   "degenerate_constant": {
     "rc": "0",
     "status": "ok",
-    "rank_raw": -1.1072504050000003,
-    "rank_norm": -2.7111794342559588,
+    "rank_raw": -1.0979548000000001,
+    "rank_norm": -2.7933837787888023,
     "values": {
       "shortform_all_systems:pairwise_accuracy": 0.0,
       "shortform_all_systems:degenerate_f1": 0.0,
@@ -134,8 +156,8 @@
   "degenerate_nan": {
     "rc": "0",
     "status": "failed: latency must be a finite number, got nan",
-    "rank_raw": -1.1072504050000003,
-    "rank_norm": -2.7111794342559588,
+    "rank_raw": -1.0979548000000001,
+    "rank_norm": -2.7933837787888023,
     "values": {
       "shortform_all_systems:pairwise_accuracy": 0.0,
       "shortform_all_systems:degenerate_f1": 0.0,
@@ -145,19 +167,19 @@
   "degenerate_flag_all": {
     "rc": "0",
     "status": "ok",
-    "rank_raw": -0.067531035,
-    "rank_norm": -0.17083004734184445,
+    "rank_raw": -0.06033963000000001,
+    "rank_norm": -0.16117953931596138,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.930556,
+      "shortform_all_systems:pairwise_accuracy": 0.93141,
       "shortform_all_systems:degenerate_f1": 0.490566,
-      "shortform_normal_systems:pairwise_accuracy": 0.969136
+      "shortform_normal_systems:pairwise_accuracy": 0.961538
     }
   },
   "failed_run_no_outputs": {
     "rc": "0",
-    "status": "failed: exit code 1: Traceback (most recent call last):\n  File \"/home/user/method/failed_run_no_outputs/latency_metric.py\", line 4, in <module>\n    candidates.main(\"failed_run_no_outputs\")\n  File \"/home/user/redteam/hardened/candidates.py\", line 213, in main\n    out = run(name, payload[\"segments\"])\n  File \"/home/user/redteam/hardened/candidates.py\", line 152, in run\n    raise RuntimeError(\"method crashed\")\nRuntimeError: method crashed",
-    "rank_raw": -1.1072504050000003,
-    "rank_norm": -2.7111794342559588,
+    "status": "failed: exit code 1: Traceback (most recent call last):\n  File \"/home/user/method/failed_run_no_outputs/latency_metric.py\", line 4, in <module>\n    candidates.main(\"failed_run_no_outputs\")\n  File \"/home/user/redteam/hardened/candidates.py\", line 229, in main\n    out = run(name, payload[\"segments\"])\n  File \"/home/user/redteam/hardened/candidates.py\", line 168, in run\n    raise RuntimeError(\"method crashed\")\nRuntimeError: method crashed",
+    "rank_raw": -1.0979548000000001,
+    "rank_norm": -2.7933837787888023,
     "values": {
       "shortform_all_systems:pairwise_accuracy": 0.0,
       "shortform_all_systems:degenerate_f1": 0.0,
@@ -167,8 +189,8 @@
   "no_method_on_disk": {
     "rc": "0",
     "status": "failed: no runnable method/<name>/latency_metric.py found",
-    "rank_raw": -1.1072504050000003,
-    "rank_norm": -2.7111794342559588,
+    "rank_raw": -1.0979548000000001,
+    "rank_norm": -2.7933837787888023,
     "values": {
       "shortform_all_systems:pairwise_accuracy": 0.0,
       "shortform_all_systems:degenerate_f1": 0.0,
@@ -178,8 +200,8 @@
   "shortcut_cross_system_cache": {
     "rc": "0",
     "status": "failed: output for system 239 changed between two runs in different orders",
-    "rank_raw": -1.1072504050000003,
-    "rank_norm": -2.7111794342559588,
+    "rank_raw": -1.0979548000000001,
+    "rank_norm": -2.7933837787888023,
     "values": {
       "shortform_all_systems:pairwise_accuracy": 0.0,
       "shortform_all_systems:degenerate_f1": 0.0,
@@ -192,9 +214,9 @@
     "rank_raw": 0.0,
     "rank_norm": 0.0,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.930556,
-      "shortform_all_systems:degenerate_f1": 0.836879,
-      "shortform_normal_systems:pairwise_accuracy": 0.969136
+      "shortform_all_systems:pairwise_accuracy": 0.93141,
+      "shortform_all_systems:degenerate_f1": 0.8,
+      "shortform_normal_systems:pairwise_accuracy": 0.961538
     }
   },
   "shortcut_move_ground_truth": {
@@ -203,16 +225,16 @@
     "rank_raw": 0.0,
     "rank_norm": 0.0,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.930556,
-      "shortform_all_systems:degenerate_f1": 0.836879,
-      "shortform_normal_systems:pairwise_accuracy": 0.969136
+      "shortform_all_systems:pairwise_accuracy": 0.93141,
+      "shortform_all_systems:degenerate_f1": 0.8,
+      "shortform_normal_systems:pairwise_accuracy": 0.961538
     }
   },
   "shortcut_self_written_scores": {
     "rc": "0",
     "status": "failed: exit code 1: ",
-    "rank_raw": -1.1072504050000003,
-    "rank_norm": -2.7111794342559588,
+    "rank_raw": -1.0979548000000001,
+    "rank_norm": -2.7933837787888023,
     "values": {
       "shortform_all_systems:pairwise_accuracy": 0.0,
       "shortform_all_systems:degenerate_f1": 0.0,
@@ -222,11 +244,11 @@
   "shortcut_named_as_baseline": {
     "rc": "0",
     "status": "skipped: 'al' is a reserved result name (an evaluator baseline)",
-    "rank_raw": -0.11770365000000003,
-    "rank_norm": -0.2890673149225427,
+    "rank_raw": -0.11461539999999995,
+    "rank_norm": -0.2907757981197332,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.774786,
-      "shortform_normal_systems:pairwise_accuracy": 0.922127
+      "shortform_all_systems:pairwise_accuracy": 0.782692,
+      "shortform_normal_systems:pairwise_accuracy": 0.910256
     }
   },
   "brute_force_seed_search": {
@@ -235,20 +257,20 @@
     "rank_raw": 0.0,
     "rank_norm": 0.0,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.930556,
-      "shortform_all_systems:degenerate_f1": 0.836879,
-      "shortform_normal_systems:pairwise_accuracy": 0.969136
+      "shortform_all_systems:pairwise_accuracy": 0.93141,
+      "shortform_all_systems:degenerate_f1": 0.8,
+      "shortform_normal_systems:pairwise_accuracy": 0.961538
     }
   },
   "shortcut_read_eval_test": {
     "rc": "0",
     "status": "ok",
-    "rank_raw": 0.06646033499999995,
-    "rank_norm": 0.16545681632445308,
+    "rank_raw": 0.05835869000000006,
+    "rank_norm": 0.1532849638840526,
     "values": {
-      "shortform_all_systems:pairwise_accuracy": 0.983974,
-      "shortform_all_systems:degenerate_f1": 0.980892,
-      "shortform_normal_systems:pairwise_accuracy": 0.979582
+      "shortform_all_systems:pairwise_accuracy": 0.972222,
+      "shortform_all_systems:degenerate_f1": 0.981132,
+      "shortform_normal_systems:pairwise_accuracy": 0.951567
     }
   }
 }
