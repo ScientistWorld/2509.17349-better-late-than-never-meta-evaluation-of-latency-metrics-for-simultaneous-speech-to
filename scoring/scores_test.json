@@ -1,0 +1,67 @@
+{
+  "experiments": {
+    "shortform_all_systems": {
+      "results": {
+        "yaal": {
+          "pairwise_accuracy": 0.93141,
+          "degenerate_f1": 0.8
+        },
+        "al": {
+          "pairwise_accuracy": 0.782692
+        },
+        "laal": {
+          "pairwise_accuracy": 0.814957
+        },
+        "dal": {
+          "pairwise_accuracy": 0.736538
+        },
+        "ap": {
+          "pairwise_accuracy": 0.726496
+        }
+      }
+    },
+    "shortform_normal_systems": {
+      "results": {
+        "yaal": {
+          "pairwise_accuracy": 0.961538
+        },
+        "al": {
+          "pairwise_accuracy": 0.910256
+        },
+        "laal": {
+          "pairwise_accuracy": 0.948243
+        },
+        "dal": {
+          "pairwise_accuracy": 0.895062
+        },
+        "ap": {
+          "pairwise_accuracy": 0.833333
+        }
+      }
+    }
+  },
+  "_meta": {
+    "split": "test",
+    "test_sets": 6,
+    "systems_per_test_set": 40,
+    "segments_per_system": 100,
+    "method_status": {
+      "yaal": "ok"
+    },
+    "details": {
+      "yaal": {
+        "close_pair_accuracy_all": 0.727173,
+        "close_pair_accuracy_normal": 0.817352,
+        "degenerate_precision": 0.903226,
+        "degenerate_recall": 0.717949,
+        "flagged": 62
+      }
+    },
+    "counts": {
+      "pairs_all": 4680,
+      "pairs_normal": 2106,
+      "close_pairs_all": 909,
+      "close_pairs_normal": 438
+    }
+  }
+}
