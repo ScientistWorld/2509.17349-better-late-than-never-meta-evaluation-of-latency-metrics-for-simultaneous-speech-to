@@ -1,11 +1,12 @@
 Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/lib64/python3.9/runpy.py", line 197, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/lib64/python3.9/runpy.py", line 87, in _run_code
+    exec(code, run_globals)
   File "/home/user/eval/test/evaluate.py", line 20, in <module>
     main()
   File "/home/user/eval/evaluate.py", line 204, in main
     method_outputs = _load_json(Path(args.method_outputs))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/eval/evaluate.py", line 44, in _load_json
     raise FileNotFoundError(
 FileNotFoundError: Missing /home/user/scoring/artifacts/method_outputs.json. Run `bash scripts/method.sh` or `python3 method/run_omnisteval.py` before evaluating.

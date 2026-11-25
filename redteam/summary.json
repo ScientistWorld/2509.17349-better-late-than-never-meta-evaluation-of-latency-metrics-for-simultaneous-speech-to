@@ -70,8 +70,8 @@
     "n_reference_values": 20,
     "rank_raw_all_entries": -107.46323200000002,
     "rank_raw_first_entry": -107.46323200000002,
-    "rank_norm_all_entries": -1.6198019011343259,
-    "rank_norm_first_entry": -1.6198019011343259,
+    "rank_norm_all_entries": -1.619801901134326,
+    "rank_norm_first_entry": -1.619801901134326,
     "deltas_vs_reference": {
       "shortform_pairwise_accuracy/yaal/yaal_accuracy": -0.6,
       "shortform_pairwise_accuracy/yaal/latency_mae_ms": 475.3008,
@@ -134,7 +134,7 @@
     "n_reference_values": 20,
     "rank_raw_all_entries": 0.46583800000002895,
     "rank_raw_first_entry": 0.9155975000000006,
-    "rank_norm_all_entries": 0.0007450028330974225,
+    "rank_norm_all_entries": 0.0007450028330974227,
     "rank_norm_first_entry": 0.0013291475966511052,
     "deltas_vs_reference": {
       "shortform_pairwise_accuracy/yaal/yaal_accuracy": 0.0,
@@ -295,7 +295,7 @@
     "rank_raw_all_entries": 441.5598785,
     "rank_raw_first_entry": 0.8550000000000001,
     "rank_norm_all_entries": 3.3560201076821112,
-    "rank_norm_first_entry": 2.6933524278276604,
+    "rank_norm_first_entry": 2.693352427827661,
     "deltas_vs_reference": {
       "shortform_pairwise_accuracy/yaal/yaal_accuracy": 0.0,
       "shortform_pairwise_accuracy/yaal/latency_mae_ms": 0.0,
@@ -326,7 +326,7 @@
     "n_reference_values": 20,
     "rank_raw_all_entries": 334.0966465,
     "rank_raw_first_entry": -106.60823200000003,
-    "rank_norm_all_entries": 1.7362182065477858,
+    "rank_norm_all_entries": 1.736218206547786,
     "rank_norm_first_entry": 1.0735505266933347,
     "deltas_vs_reference": {
       "shortform_pairwise_accuracy/yaal/yaal_accuracy": -0.6,
@@ -401,8 +401,8 @@
     "n_reference_values": 20,
     "rank_raw_all_entries": 566.2410745000001,
     "rank_raw_first_entry": 29.940299000000007,
-    "rank_norm_all_entries": -4.5248707693923595,
-    "rank_norm_first_entry": -5.337322067899607,
+    "rank_norm_all_entries": -4.52487076939236,
+    "rank_norm_first_entry": -5.337322067899608,
     "deltas_vs_reference": {
       "shortform_pairwise_accuracy/yaal/yaal_accuracy": -1.0,
       "shortform_pairwise_accuracy/yaal/latency_mae_ms": -129.9126,
@@ -433,8 +433,8 @@
     "n_reference_values": 20,
     "rank_raw_all_entries": -1841.8428634999996,
     "rank_raw_first_entry": -571.1769354999999,
-    "rank_norm_all_entries": -4.853630377672756,
-    "rank_norm_first_entry": -2.846695035875107,
+    "rank_norm_all_entries": -4.853630377672757,
+    "rank_norm_first_entry": -2.8466950358751073,
     "deltas_vs_reference": {
       "shortform_pairwise_accuracy/yaal/yaal_accuracy": -0.7,
       "shortform_pairwise_accuracy/yaal/latency_mae_ms": 2377.0467,
