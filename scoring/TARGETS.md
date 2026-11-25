@@ -1,37 +1,12 @@
 # Evaluation Targets
 
-The active scored gym contains two experiments. The first is the primary target. The second is intentionally dual-use: it acts as both a constraint target and an ablation target, because it removes the pathological cases that create the main ranking gap. No additional target should be added here unless it also appears in [scores.json](/home/user/scoring/scores.json).
+Every target below is an entry in `scoring/scores_test.json` / `scores_train.json`.
 
-## shortform_pairwise_accuracy
+## shortform_all_systems — primary
 
-Type: Primary
+- `pairwise_accuracy`, higher is better. Reference (YAAL, hidden test): see `scoring/scores_test.json`. Success: above every evaluator baseline (AL, LAAL, DAL, AP) by a wide margin, as in the paper's Table 3 (0.98 vs 0.57-0.73); a better method scores above the reference.
+- `degenerate_f1`, higher is better. Success: the degenerate-policy test finds the held-back-translation systems while leaving normal high-latency systems unflagged.
 
-What it tests: whether the main short-form latency metric preserves the true system ranking when degenerate end-of-segment behavior is present.
+## shortform_normal_systems — constraint
 
-Primary metric: `yaal_accuracy`
-Direction: higher is better
-
-This is the main gym target. It measures whether the primary short-form metric ranks systems in the same order as exact true latency on a benchmark that includes degenerate end-of-segment behavior.
-
-Success criterion: `yaal_accuracy` is higher than `al_accuracy`, `laal_accuracy`, `dal_accuracy`, and `ap_accuracy`.
-
-How to run: `bash scripts/evaluate.sh`
-
-## shortform_filtered_accuracy
-
-Type: Constraint and Ablation
-
-What it tests: whether the ranking advantage from the main experiment is specifically tied to pathological short-form boundary behavior, rather than to a trivial benchmark where every metric behaves the same.
-
-Primary metric: `yaal_accuracy`
-Direction: higher is better
-
-This is a supporting target. It repeats the short-form comparison after removing clearly pathological systems, so the scorer can distinguish robustness to boundary artifacts from behavior on ordinary systems.
-
-Success criterion: `yaal_accuracy`, `al_accuracy`, and `laal_accuracy` are all high, with the primary short-form metric remaining competitive.
-
-Constraint interpretation: older lagging metrics should recover once the pathological systems are removed. A scientist who improves the main target by making the dataset easier, weakening the filter, or changing the system set should not gain an advantage here.
-
-Ablation interpretation: this experiment acts as an ablation of the pathological cases from the main experiment. If the claimed robustness is real, the gap from the primary experiment should shrink sharply after filtering.
-
-How to run: `bash scripts/evaluate.sh`
+- `pairwise_accuracy`, higher is better. Success: at least as high as the reference and as LAAL (the paper finds LAAL tied with YAAL here, AL/DAL slightly lower, AP clearly lower). A method that gains on the all-systems experiment by losing accuracy among normal systems does not satisfy the paper's claim.

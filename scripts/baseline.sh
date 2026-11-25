@@ -1,10 +1,6 @@
 #!/bin/bash
-# Baseline metrics are computed inside the standard evaluation. This script
-# exists so future agents can rerun the same benchmark and inspect baseline
-# accuracies against exact true latency.
-
+# The AL / LAAL / DAL / AP baselines are computed by the evaluators themselves
+# (eval/train, eval/test) and reported next to every method.
 set -euo pipefail
-
 cd /home/user
-
-bash scripts/evaluate.sh
+bash scripts/evaluate_train.sh

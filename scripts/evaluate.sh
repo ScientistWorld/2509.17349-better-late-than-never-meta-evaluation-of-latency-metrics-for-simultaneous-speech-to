@@ -1,9 +1,6 @@
 #!/bin/bash
-# Standard evaluation entrypoint. Scores method-produced artifacts and writes
-# scoring/scores.json. Run scripts/method.sh first to regenerate artifacts.
-
+# Standard development evaluation: same as scripts/evaluate_train.sh, written
+# to scoring/scores.json.
 set -euo pipefail
-
 cd /home/user
-
-python3 -m eval.evaluate scoring/scores.json
+python3 -m eval.train.evaluate scoring/scores.json

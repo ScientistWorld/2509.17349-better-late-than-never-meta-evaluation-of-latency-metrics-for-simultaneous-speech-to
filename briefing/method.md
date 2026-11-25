@@ -1,28 +1,17 @@
-# Method
+# Method (reference: `method/yaal/latency_metric.py`)
 
-The paper contributes three pieces:
+The reference method is the paper's short-form recommendation, computed by the official OmniSTEval code (`omnisteval.scoring.evaluate_instances`, word level, computation-unaware delays).
 
-## YAAL
+## YAAL (Sec. 3.1.1)
 
-YAAL modifies average lagging by changing the cutoff. Instead of including the first token emitted at or after the end of the segment, it only counts tokens emitted strictly before the segment ends. This removes bias from short-form tail words.
+LAAL-style lagging behind an ideal policy that spreads max(|Y|, |Y^R|) words uniformly over the segment, d*_i = (i-1)|X| / max(|Y|, |Y^R|), but with a new cutoff tau_YAAL = max{i : d_i < |X|}: only words emitted strictly before the end of the segment count, so tail words emitted at the segment end are excluded. Segments whose first word is already a tail word are skipped; the system value is the mean over segments.
 
-## Degeneracy Diagnostic
+## Degenerate simultaneous policy test (Sec. 5, Eqs. 10-11)
 
-The paper compares:
+- W_actual: fraction of all words emitted strictly before their segment ends.
+- W_expected: sum_s max(0, |X_s| - YAAL_s) / sum_s |X_s|, the fraction a normal system with this latency would emit simultaneously.
+- Flag the system as degenerate when |W_expected - W_actual| > 20 percentage points.
 
-- the observed fraction of words emitted before the segment ends
-- the expected fraction implied by YAAL
+## Not scored here
 
-If the gap exceeds 20 percentage points, the policy is treated as degenerate.
-
-## SOFTSEGMENTER and LongYAAL
-
-For long-form evaluation, the paper first resegments the continuous hypothesis stream to reference segments using soft word alignment:
-
-- lowercase and tokenize reference and hypothesis
-- align with dynamic programming
-- score word pairs by character-set Jaccard similarity
-- forbid punctuation/non-punctuation matches
-- forbid aligning hypothesis words to future reference segments
-
-LongYAAL then applies YAAL's logic in the long-form setting: it keeps words emitted before the end of the recording, including words that spill past local segment boundaries.
+SoftSegmenter and LongYAAL (long-form, Sec. 3.1.3-3.1.4) are part of OmniSTEval but have no scored experiment in this gym.

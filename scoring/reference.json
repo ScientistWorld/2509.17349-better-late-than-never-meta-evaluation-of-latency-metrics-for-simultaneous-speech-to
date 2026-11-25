@@ -1,102 +1,50 @@
 {
+  "_note": "Paper numbers are Table 3 of arXiv:2509.17349 (167 real IWSLT 22/23 + MuST-C short-form systems, true latency from MFA + awesome-align). This gym scores the same quantity, pairwise ranking accuracy against true latency, on a synthetic benchmark with exact true latency: six hidden test sets of 40 systems each (27 normal, 13 degenerate = the paper's 32% share), 100 segments per system, 4680 within-test-set pairs (2106 between normal systems). The benchmark is harder for YAAL than the paper's data (many near-tie pairs, silence margins, translation length and order variation), so YAAL sits below the paper's 0.98/0.99 here; the direction of every comparison is the paper's. ATD is not implemented in OmniSTEval and is kept under _paper only. In the paper the second block filters systems with the YAAL-based diagnostic; here the evaluator filters with the generator's ground-truth labels so that a method cannot choose which systems it is ranked on.",
   "experiments": {
-    "shortform_pairwise_accuracy": {
-      "description": "Table 3, short-form all-system-pairs accuracy against true latency. We keep the repo-supported metrics only.",
-      "weight": 0.90,
-      "primary_metric": "yaal_accuracy",
+    "shortform_all_systems": {
+      "description": "Table 3, all system pairs: pairwise accuracy of the latency metric against true latency when degenerate simultaneous policies are present, plus F1 of the degenerate-policy test (Sec. 5, Eqs. 10-11) against the policies' ground-truth labels.",
+      "weight": 0.65,
+      "primary_metric": "pairwise_accuracy",
       "metrics": {
-        "yaal_accuracy": {
+        "pairwise_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Headline metric: YAAL pairwise ranking accuracy on all systems, detecting boundary-exploiting policies."
+          "description": "Fraction of within-test-set system pairs whose order by the method's latency matches their order by true latency (ties count as wrong). Benefit metric: robustness to the short-form tail-word bias."
         },
-        "al_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Average Lagging pairwise ranking accuracy, a baseline comparison."
-        },
-        "laal_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Length-Adaptive Average Lagging pairwise ranking accuracy, a baseline comparison."
-        },
-        "dal_accuracy": {
+        "degenerate_f1": {
           "higher_is_better": true,
           "coefficient": 0.3,
-          "description": "Differentiable Average Lagging pairwise ranking accuracy, a baseline comparison."
-        },
-        "ap_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Average Proportion pairwise ranking accuracy, a baseline comparison."
-        },
-        "latency_mae_ms": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Mean absolute error in milliseconds between raw latency estimates and exact true latency, which discourages ranking-only shortcuts."
-        },
-        "degenerate_policy_f1": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "F1 for detecting boundary-exploiting simultaneous policies, preserving the paper's diagnostic constraint."
+          "description": "F1 of the method's per-system degenerate-policy flag against ground truth. Its precision is the constraint that ordinary (high-latency) systems are not flagged."
         }
       },
       "results": {
-        "yaal": {"type": "proposed", "yaal_accuracy": 0.98},
-        "al": {"type": "baseline", "al_accuracy": 0.64},
-        "laal": {"type": "baseline", "laal_accuracy": 0.67},
-        "dal": {"type": "baseline", "dal_accuracy": 0.57},
-        "ap": {"type": "baseline", "ap_accuracy": 0.73}
-      }
+        "yaal": {"type": "proposed", "pairwise_accuracy": 0.98},
+        "al": {"type": "baseline", "pairwise_accuracy": 0.64},
+        "laal": {"type": "baseline", "pairwise_accuracy": 0.67},
+        "dal": {"type": "baseline", "pairwise_accuracy": 0.57},
+        "ap": {"type": "baseline", "pairwise_accuracy": 0.73}
+      },
+      "_paper": {"atd_pairwise_accuracy": 0.54, "n_pairs": 4900}
     },
-    "shortform_filtered_accuracy": {
-      "description": "Table 3, short-form accuracy after removing degenerate policies.",
-      "weight": 0.10,
-      "primary_metric": "yaal_accuracy",
+    "shortform_normal_systems": {
+      "description": "Table 3, w/o degenerate simultaneous policy: pairwise accuracy among normal systems only. Constraint: robustness to degenerate policies must not cost accuracy on ordinary systems, where the older metrics recover.",
+      "weight": 0.35,
+      "primary_metric": "pairwise_accuracy",
       "metrics": {
-        "yaal_accuracy": {
+        "pairwise_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "YAAL pairwise ranking accuracy on non-degenerate systems, using the split's minimum meaningful latency gap to avoid near-tie saturation."
-        },
-        "al_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Average Lagging pairwise ranking accuracy on non-degenerate systems."
-        },
-        "laal_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Length-Adaptive Average Lagging pairwise ranking accuracy on non-degenerate systems."
-        },
-        "dal_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Differentiable Average Lagging pairwise ranking accuracy on non-degenerate systems."
-        },
-        "ap_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Average Proportion pairwise ranking accuracy on non-degenerate systems."
-        },
-        "filtered_latency_mae_ms": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean absolute latency error after removing diagnosed degenerate systems, checking calibration on ordinary streaming policies."
-        },
-        "normal_policy_retention": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Fraction of known normal systems retained by the degeneracy filter, catching overzealous filtering that makes the ablation easier."
+          "coefficient": 1.0,
+          "description": "Fraction of within-test-set pairs of normal (non-degenerate, ground-truth label) systems ordered as by true latency."
         }
       },
       "results": {
-        "yaal": {"type": "proposed", "yaal_accuracy": 0.99},
-        "al": {"type": "baseline", "al_accuracy": 0.96},
-        "laal": {"type": "baseline", "laal_accuracy": 0.99},
-        "dal": {"type": "baseline", "dal_accuracy": 0.97},
-        "ap": {"type": "baseline", "ap_accuracy": 0.88}
-      }
+        "yaal": {"type": "proposed", "pairwise_accuracy": 0.99},
+        "al": {"type": "baseline", "pairwise_accuracy": 0.96},
+        "laal": {"type": "baseline", "pairwise_accuracy": 0.99},
+        "dal": {"type": "baseline", "pairwise_accuracy": 0.97},
+        "ap": {"type": "baseline", "pairwise_accuracy": 0.88}
+      },
+      "_paper": {"atd_pairwise_accuracy": 0.93, "n_pairs": 2259}
     }
   }
 }

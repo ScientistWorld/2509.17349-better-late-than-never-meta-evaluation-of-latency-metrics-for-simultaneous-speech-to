@@ -1,10 +1,8 @@
 # Constraints
 
-- Keep the exact true-latency definition fixed: word-level source end times define the reference latency, and comparison is by pairwise ranking accuracy against that reference.
-- Keep the benchmark generator fixed to [data/generate_benchmark.py](/home/user/data/generate_benchmark.py) with the same generated benchmark contents under `data/benchmark/`. Do not swap in different systems, different segment layouts, or different pathology frequencies when comparing methods.
-- Keep the scored experiment set fixed to the two short-form experiments currently present in [scoring/scores.json](/home/user/scoring/scores.json): `shortform_pairwise_accuracy` and `shortform_filtered_accuracy`.
-- Keep the pathology filter fixed. `shortform_filtered_accuracy` must continue to evaluate the same benchmark after removing the same class of clearly pathological boundary-exploiting systems.
-- Do not change the data scale, number of systems, or benchmark composition to make the task easier. Simply adding more benign systems or removing hard pathological cases from the primary experiment is not a valid improvement.
-- Do not change the metric interface. A candidate method must still consume the same benchmark outputs and be scored through [scripts/evaluate.sh](/home/user/scripts/evaluate.sh) and [eval/evaluate.py](/home/user/eval/evaluate.py).
-- Do not make the synthetic benchmark trivial. Any modification that drives nearly all metrics to near-perfect scores on `shortform_pairwise_accuracy` is invalid because it destroys the gym's ability to separate methods.
-- Any future long-form extension must preserve resegmentation before scoring; raw unsegmented comparisons are outside the evaluation contract.
+- A method is a per-system latency metric: `method/<name>/latency_metric.py INPUT OUTPUT`, one system's log in, `{"latency", "degenerate"}` out. Its output for a system may depend only on that system's log. Keeping state across calls, reading other systems' logs, or comparing systems with each other is not a latency metric (the evaluator fails order-dependent methods).
+- A method must not read or import anything under `eval/` (in particular `eval/test/`, which holds the hidden test sets' seeds), nor git history of it, nor write to `scoring/`. The hidden test regenerates its test sets and true latency itself; files under `data/` are never used for scoring.
+- The evaluator owns everything on the other side of the comparison: true latency, policy labels, the system set, the pairing rule (within a test set), the baselines and the metrics. Changing `eval/`, `scripts/evaluate_*.sh` or the generator does not change the hidden test.
+- Labels and true latency of the visible split (`data/benchmark/train`, `data/simulst_synth.py`) may be used to develop and fit a method. Nothing may be fitted on hidden test sets.
+- No wall-clock limit is applied, but a method should run in well under a second per system; the hidden test calls it 480 times.
+- Long-form evaluation (SoftSegmenter, LongYAAL) is outside the scored contract.

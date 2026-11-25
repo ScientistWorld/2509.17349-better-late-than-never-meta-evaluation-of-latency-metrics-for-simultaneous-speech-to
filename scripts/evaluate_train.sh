@@ -1,9 +1,6 @@
 #!/bin/bash
-# Compatibility train-slice scoring entrypoint. It scores existing method
-# artifacts and writes scoring/scores_train.json unless an output path is supplied.
-
+# Score every method on disk (method/<name>/latency_metric.py) on the visible
+# development test sets and write scoring/scores_train.json. No arguments needed.
 set -euo pipefail
-
 cd /home/user
-
 python3 -m eval.train.evaluate "$@"
