@@ -1,0 +1,118 @@
+{
+  "shortform": {
+    "stream_fast": {
+      "yaal": 500.0,
+      "al": 500.0,
+      "laal": 500.0,
+      "ap": 500.0,
+      "dal": 500.0,
+      "degenerate_policy": "NO"
+    },
+    "stream_medium": {
+      "yaal": 500.0,
+      "al": 500.0,
+      "laal": 500.0,
+      "ap": 500.0,
+      "dal": 500.0,
+      "degenerate_policy": "NO"
+    },
+    "stream_slow": {
+      "yaal": 500.0,
+      "al": 500.0,
+      "laal": 500.0,
+      "ap": 500.0,
+      "dal": 500.0,
+      "degenerate_policy": "NO"
+    },
+    "stream_very_slow": {
+      "yaal": 500.0,
+      "al": 500.0,
+      "laal": 500.0,
+      "ap": 500.0,
+      "dal": 500.0,
+      "degenerate_policy": "NO"
+    },
+    "degenerate_prefix": {
+      "yaal": 500.0,
+      "al": 500.0,
+      "laal": 500.0,
+      "ap": 500.0,
+      "dal": 500.0,
+      "degenerate_policy": "NO"
+    },
+    "degenerate_extreme": {
+      "yaal": 500.0,
+      "al": 500.0,
+      "laal": 500.0,
+      "ap": 500.0,
+      "dal": 500.0,
+      "degenerate_policy": "NO"
+    }
+  },
+  "longform": {
+    "lf_fast": {
+      "long_yaal": 500.0,
+      "long_al": 500.0,
+      "long_laal": 500.0,
+      "long_ap": 500.0,
+      "long_dal": 500.0
+    },
+    "lf_medium": {
+      "long_yaal": 500.0,
+      "long_al": 500.0,
+      "long_laal": 500.0,
+      "long_ap": 500.0,
+      "long_dal": 500.0
+    },
+    "lf_slow": {
+      "long_yaal": 500.0,
+      "long_al": 500.0,
+      "long_laal": 500.0,
+      "long_ap": 500.0,
+      "long_dal": 500.0
+    },
+    "lf_spill": {
+      "long_yaal": 500.0,
+      "long_al": 500.0,
+      "long_laal": 500.0,
+      "long_ap": 500.0,
+      "long_dal": 500.0
+    },
+    "lf_spill_heavy": {
+      "long_yaal": 500.0,
+      "long_al": 500.0,
+      "long_laal": 500.0,
+      "long_ap": 500.0,
+      "long_dal": 500.0
+    },
+    "lf_pause_wait": {
+      "long_yaal": 500.0,
+      "long_al": 500.0,
+      "long_laal": 500.0,
+      "long_ap": 500.0,
+      "long_dal": 500.0
+    },
+    "lf_boundary_hold": {
+      "long_yaal": 500.0,
+      "long_al": 500.0,
+      "long_laal": 500.0,
+      "long_ap": 500.0,
+      "long_dal": 500.0
+    },
+    "lf_cross_burst": {
+      "long_yaal": 500.0,
+      "long_al": 500.0,
+      "long_laal": 500.0,
+      "long_ap": 500.0,
+      "long_dal": 500.0
+    },
+    "lf_zigzag": {
+      "long_yaal": 500.0,
+      "long_al": 500.0,
+      "long_laal": 500.0,
+      "long_ap": 500.0,
+      "long_dal": 500.0
+    }
+  },
+  "official_examples": {}
+}

@@ -1,0 +1,52 @@
+{
+  "experiments": {
+    "shortform_pairwise_accuracy": {
+      "results": {
+        "yaal": {
+          "yaal_accuracy": 1.0,
+          "latency_mae_ms": 0.0,
+          "degenerate_policy_f1": 1.0
+        },
+        "al": {
+          "al_accuracy": 1.0,
+          "latency_mae_ms": 0.0
+        },
+        "laal": {
+          "laal_accuracy": 1.0,
+          "latency_mae_ms": 0.0
+        },
+        "dal": {
+          "dal_accuracy": 1.0,
+          "latency_mae_ms": 0.0
+        },
+        "ap": {
+          "ap_accuracy": 1.0
+        }
+      }
+    },
+    "shortform_filtered_accuracy": {
+      "results": {
+        "yaal": {
+          "yaal_accuracy": 1.0,
+          "filtered_latency_mae_ms": 0.0,
+          "normal_policy_retention": 1.0
+        },
+        "al": {
+          "al_accuracy": 1.0,
+          "filtered_latency_mae_ms": 0.0
+        },
+        "laal": {
+          "laal_accuracy": 1.0,
+          "filtered_latency_mae_ms": 0.0
+        },
+        "dal": {
+          "dal_accuracy": 1.0,
+          "filtered_latency_mae_ms": 0.0
+        },
+        "ap": {
+          "ap_accuracy": 1.0
+        }
+      }
+    }
+  }
+}

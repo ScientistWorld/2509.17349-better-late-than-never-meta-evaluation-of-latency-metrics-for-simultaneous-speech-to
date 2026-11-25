@@ -1,0 +1,883 @@
+WARNING:omnisteval.io:Hypothesis lines already contain 'reference' fields, but /home/user/data/benchmark/shortform/references.txt is also provided. The reference sentences from the file will be used instead of those in the hypothesis lines.
+================================================================
+OmniSTEval v0.1.6  |  Shortform evaluation
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis        /home/user/data/benchmark/shortform/stream_fast.jsonl
+  Reference         /home/user/data/benchmark/shortform/references.txt
+  BLEU tokenizer    13a
+  Char-level        no
+  Fix CA emissions  no
+  Metrics           latency
+  Version           0.1.6
+
+Scores
+----------------------------------------------------------------
+  YAAL (CU)                              611.3227
+  AL (CU)                                611.8182
+  LAAL (CU)                              611.8182
+  AP (CU)                                0.5953
+  DAL (CU)                               684.3237
+  YAAL (CA)                              611.3227
+  AL (CA)                                611.8182
+  LAAL (CA)                              611.8182
+  AP (CA)                                0.5953
+  DAL (CA)                               684.3237
+  Simultaneous Words Fraction (%)        88.4058
+  Expected Simul. Words Fraction (%)     84.8369
+  Degeneracy Test Value                  -3.5689
+  Likely Degenerate Simultaneous Policy  NO
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================
+WARNING:omnisteval.io:Hypothesis lines already contain 'reference' fields, but /home/user/data/benchmark/shortform/references.txt is also provided. The reference sentences from the file will be used instead of those in the hypothesis lines.
+================================================================
+OmniSTEval v0.1.6  |  Shortform evaluation
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis        /home/user/data/benchmark/shortform/stream_medium.jsonl
+  Reference         /home/user/data/benchmark/shortform/references.txt
+  BLEU tokenizer    13a
+  Char-level        no
+  Fix CA emissions  no
+  Metrics           latency
+  Version           0.1.6
+
+Scores
+----------------------------------------------------------------
+  YAAL (CU)                              840.6667
+  AL (CU)                                843.3798
+  LAAL (CU)                              843.3798
+  AP (CU)                                0.6531
+  DAL (CU)                               915.3294
+  YAAL (CA)                              840.6667
+  AL (CA)                                843.3798
+  LAAL (CA)                              843.3798
+  AP (CA)                                0.6531
+  DAL (CA)                               915.3294
+  Simultaneous Words Fraction (%)        86.6345
+  Expected Simul. Words Fraction (%)     79.1483
+  Degeneracy Test Value                  -7.4862
+  Likely Degenerate Simultaneous Policy  NO
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================
+WARNING:omnisteval.io:Hypothesis lines already contain 'reference' fields, but /home/user/data/benchmark/shortform/references.txt is also provided. The reference sentences from the file will be used instead of those in the hypothesis lines.
+================================================================
+OmniSTEval v0.1.6  |  Shortform evaluation
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis        /home/user/data/benchmark/shortform/stream_slow.jsonl
+  Reference         /home/user/data/benchmark/shortform/references.txt
+  BLEU tokenizer    13a
+  Char-level        no
+  Fix CA emissions  no
+  Metrics           latency
+  Version           0.1.6
+
+Scores
+----------------------------------------------------------------
+  YAAL (CU)                              1221.0863
+  AL (CU)                                1222.4412
+  LAAL (CU)                              1222.4412
+  AP (CU)                                0.7487
+  DAL (CU)                               1294.6162
+  YAAL (CA)                              1221.0863
+  AL (CA)                                1222.4412
+  LAAL (CA)                              1222.4412
+  AP (CA)                                0.7487
+  DAL (CA)                               1294.6162
+  Simultaneous Words Fraction (%)        76.3285
+  Expected Simul. Words Fraction (%)     69.7124
+  Degeneracy Test Value                  -6.6161
+  Likely Degenerate Simultaneous Policy  NO
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================
+WARNING:omnisteval.io:Hypothesis lines already contain 'reference' fields, but /home/user/data/benchmark/shortform/references.txt is also provided. The reference sentences from the file will be used instead of those in the hypothesis lines.
+================================================================
+OmniSTEval v0.1.6  |  Shortform evaluation
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis        /home/user/data/benchmark/shortform/stream_very_slow.jsonl
+  Reference         /home/user/data/benchmark/shortform/references.txt
+  BLEU tokenizer    13a
+  Char-level        no
+  Fix CA emissions  no
+  Metrics           latency
+  Version           0.1.6
+
+Scores
+----------------------------------------------------------------
+  YAAL (CU)                              1561.7231
+  AL (CU)                                1562.0742
+  LAAL (CU)                              1562.0742
+  AP (CU)                                0.8340
+  DAL (CU)                               1634.5112
+  YAAL (CA)                              1561.7231
+  AL (CA)                                1562.0742
+  LAAL (CA)                              1562.0742
+  AP (CA)                                0.8340
+  DAL (CA)                               1634.5112
+  Simultaneous Words Fraction (%)        65.7005
+  Expected Simul. Words Fraction (%)     61.2634
+  Degeneracy Test Value                  -4.4371
+  Likely Degenerate Simultaneous Policy  NO
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================
+WARNING:omnisteval.io:Hypothesis lines already contain 'reference' fields, but /home/user/data/benchmark/shortform/references.txt is also provided. The reference sentences from the file will be used instead of those in the hypothesis lines.
+================================================================
+OmniSTEval v0.1.6  |  Shortform evaluation
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis        /home/user/data/benchmark/shortform/degenerate_prefix.jsonl
+  Reference         /home/user/data/benchmark/shortform/references.txt
+  BLEU tokenizer    13a
+  Char-level        no
+  Fix CA emissions  no
+  Metrics           latency
+  Version           0.1.6
+
+Scores
+----------------------------------------------------------------
+  YAAL (CU)                              606.1929
+  AL (CU)                                1544.3567
+  LAAL (CU)                              1544.3567
+  AP (CU)                                0.9010
+  DAL (CU)                               2702.8738
+  YAAL (CA)                              606.1929
+  AL (CA)                                1544.3567
+  LAAL (CA)                              1544.3567
+  AP (CA)                                0.9010
+  DAL (CA)                               2702.8738
+  Simultaneous Words Fraction (%)        21.7391
+  Expected Simul. Words Fraction (%)     84.9641
+  Degeneracy Test Value                  63.2250
+  Likely Degenerate Simultaneous Policy  YES
+
+  *** Likely Degenerate Simultaneous Policy ***
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================
+WARNING:omnisteval.io:Hypothesis lines already contain 'reference' fields, but /home/user/data/benchmark/shortform/references.txt is also provided. The reference sentences from the file will be used instead of those in the hypothesis lines.
+================================================================
+OmniSTEval v0.1.6  |  Shortform evaluation
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis        /home/user/data/benchmark/shortform/degenerate_extreme.jsonl
+  Reference         /home/user/data/benchmark/shortform/references.txt
+  BLEU tokenizer    13a
+  Char-level        no
+  Fix CA emissions  no
+  Metrics           latency
+  Version           0.1.6
+
+Scores
+----------------------------------------------------------------
+  YAAL (CU)                              575.1980
+  AL (CU)                                2019.0231
+  LAAL (CU)                              2019.0231
+  AP (CU)                                1.0198
+  DAL (CU)                               3295.1335
+  YAAL (CA)                              575.1980
+  AL (CA)                                2019.0231
+  LAAL (CA)                              2019.0231
+  AP (CA)                                1.0198
+  DAL (CA)                               3295.1335
+  Simultaneous Words Fraction (%)        14.4928
+  Expected Simul. Words Fraction (%)     85.7329
+  Degeneracy Test Value                  71.2402
+  Likely Degenerate Simultaneous Policy  YES
+
+  *** Likely Degenerate Simultaneous Policy ***
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================
+================================================================
+OmniSTEval v0.1.6  |  Longform evaluation (with resegmentation)
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis         /home/user/data/benchmark/longform/lf_fast.jsonl
+  Hypothesis format  jsonl
+  Reference          /home/user/data/benchmark/longform/references.txt
+  Segmentation       /home/user/data/benchmark/longform/segmentation.json
+  Seg. type          speech
+  Language           none
+  BLEU tokenizer     13a
+  Char-level         no
+  Offset delays      no
+  Fix CA emissions   no
+  Metrics            latency
+  Version            0.1.6
+
+Scores
+----------------------------------------------------------------
+  LongYAAL (CU)  602.2759
+  LongAL (CU)    602.2759
+  LongLAAL (CU)  602.2759
+  LongAP (CU)    0.5636
+  LongDAL (CU)   1599.8154
+  LongYAAL (CA)  602.2759
+  LongAL (CA)    602.2759
+  LongLAAL (CA)  602.2759
+  LongAP (CA)    0.5636
+  LongDAL (CA)   1599.8154
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================
+================================================================
+OmniSTEval v0.1.6  |  Longform evaluation (with resegmentation)
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis         /home/user/data/benchmark/longform/lf_medium.jsonl
+  Hypothesis format  jsonl
+  Reference          /home/user/data/benchmark/longform/references.txt
+  Segmentation       /home/user/data/benchmark/longform/segmentation.json
+  Seg. type          speech
+  Language           none
+  BLEU tokenizer     13a
+  Char-level         no
+  Offset delays      no
+  Fix CA emissions   no
+  Metrics            latency
+  Version            0.1.6
+
+Scores
+----------------------------------------------------------------
+  LongYAAL (CU)  841.3849
+  LongAL (CU)    843.0852
+  LongLAAL (CU)  843.0852
+  LongAP (CU)    0.6158
+  LongDAL (CU)   1838.7320
+  LongYAAL (CA)  841.3849
+  LongAL (CA)    843.0852
+  LongLAAL (CA)  843.0852
+  LongAP (CA)    0.6158
+  LongDAL (CA)   1838.7320
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================
+================================================================
+OmniSTEval v0.1.6  |  Longform evaluation (with resegmentation)
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis         /home/user/data/benchmark/longform/lf_slow.jsonl
+  Hypothesis format  jsonl
+  Reference          /home/user/data/benchmark/longform/references.txt
+  Segmentation       /home/user/data/benchmark/longform/segmentation.json
+  Seg. type          speech
+  Language           none
+  BLEU tokenizer     13a
+  Char-level         no
+  Offset delays      no
+  Fix CA emissions   no
+  Metrics            latency
+  Version            0.1.6
+
+Scores
+----------------------------------------------------------------
+  LongYAAL (CU)  1176.1218
+  LongAL (CU)    1191.9766
+  LongLAAL (CU)  1191.9766
+  LongAP (CU)    0.6886
+  LongDAL (CU)   2180.1692
+  LongYAAL (CA)  1176.1218
+  LongAL (CA)    1191.9766
+  LongLAAL (CA)  1191.9766
+  LongAP (CA)    0.6886
+  LongDAL (CA)   2180.1692
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================
+================================================================
+OmniSTEval v0.1.6  |  Longform evaluation (with resegmentation)
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis         /home/user/data/benchmark/longform/lf_spill.jsonl
+  Hypothesis format  jsonl
+  Reference          /home/user/data/benchmark/longform/references.txt
+  Segmentation       /home/user/data/benchmark/longform/segmentation.json
+  Seg. type          speech
+  Language           none
+  BLEU tokenizer     13a
+  Char-level         no
+  Offset delays      no
+  Fix CA emissions   no
+  Metrics            latency
+  Version            0.1.6
+
+Scores
+----------------------------------------------------------------
+  LongYAAL (CU)  1753.2309
+  LongAL (CU)    1546.7109
+  LongLAAL (CU)  1546.7109
+  LongAP (CU)    0.7853
+  LongDAL (CU)   2255.3434
+  LongYAAL (CA)  1753.2309
+  LongAL (CA)    1546.7109
+  LongLAAL (CA)  1546.7109
+  LongAP (CA)    0.7853
+  LongDAL (CA)   2255.3434
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================
+================================================================
+OmniSTEval v0.1.6  |  Longform evaluation (with resegmentation)
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis         /home/user/data/benchmark/longform/lf_spill_heavy.jsonl
+  Hypothesis format  jsonl
+  Reference          /home/user/data/benchmark/longform/references.txt
+  Segmentation       /home/user/data/benchmark/longform/segmentation.json
+  Seg. type          speech
+  Language           none
+  BLEU tokenizer     13a
+  Char-level         no
+  Offset delays      no
+  Fix CA emissions   no
+  Metrics            latency
+  Version            0.1.6
+
+Scores
+----------------------------------------------------------------
+  LongYAAL (CU)  2939.6344
+  LongAL (CU)    2186.7815
+  LongLAAL (CU)  2186.7815
+  LongAP (CU)    1.0133
+  LongDAL (CU)   3578.7536
+  LongYAAL (CA)  2939.6344
+  LongAL (CA)    2186.7815
+  LongLAAL (CA)  2186.7815
+  LongAP (CA)    1.0133
+  LongDAL (CA)   3578.7536
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================
+================================================================
+OmniSTEval v0.1.6  |  Longform evaluation (with resegmentation)
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis         /home/user/data/benchmark/longform/lf_pause_wait.jsonl
+  Hypothesis format  jsonl
+  Reference          /home/user/data/benchmark/longform/references.txt
+  Segmentation       /home/user/data/benchmark/longform/segmentation.json
+  Seg. type          speech
+  Language           none
+  BLEU tokenizer     13a
+  Char-level         no
+  Offset delays      no
+  Fix CA emissions   no
+  Metrics            latency
+  Version            0.1.6
+
+Scores
+----------------------------------------------------------------
+  LongYAAL (CU)  792.6254
+  LongAL (CU)    792.6254
+  LongLAAL (CU)  792.6254
+  LongAP (CU)    0.5976
+  LongDAL (CU)   3015.4815
+  LongYAAL (CA)  792.6254
+  LongAL (CA)    792.6254
+  LongLAAL (CA)  792.6254
+  LongAP (CA)    0.5976
+  LongDAL (CA)   3015.4815
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================
+================================================================
+OmniSTEval v0.1.6  |  Longform evaluation (with resegmentation)
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis         /home/user/data/benchmark/longform/lf_boundary_hold.jsonl
+  Hypothesis format  jsonl
+  Reference          /home/user/data/benchmark/longform/references.txt
+  Segmentation       /home/user/data/benchmark/longform/segmentation.json
+  Seg. type          speech
+  Language           none
+  BLEU tokenizer     13a
+  Char-level         no
+  Offset delays      no
+  Fix CA emissions   no
+  Metrics            latency
+  Version            0.1.6
+
+Scores
+----------------------------------------------------------------
+  LongYAAL (CU)  2253.3453
+  LongAL (CU)    2253.3453
+  LongLAAL (CU)  2253.3453
+  LongAP (CU)    0.8790
+  LongDAL (CU)   4507.4847
+  LongYAAL (CA)  2253.3453
+  LongAL (CA)    2253.3453
+  LongLAAL (CA)  2253.3453
+  LongAP (CA)    0.8790
+  LongDAL (CA)   4507.4847
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================
+================================================================
+OmniSTEval v0.1.6  |  Longform evaluation (with resegmentation)
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis         /home/user/data/benchmark/longform/lf_cross_burst.jsonl
+  Hypothesis format  jsonl
+  Reference          /home/user/data/benchmark/longform/references.txt
+  Segmentation       /home/user/data/benchmark/longform/segmentation.json
+  Seg. type          speech
+  Language           none
+  BLEU tokenizer     13a
+  Char-level         no
+  Offset delays      no
+  Fix CA emissions   no
+  Metrics            latency
+  Version            0.1.6
+
+Scores
+----------------------------------------------------------------
+  LongYAAL (CU)  2299.3520
+  LongAL (CU)    2297.5206
+  LongLAAL (CU)  2297.5206
+  LongAP (CU)    0.8921
+  LongDAL (CU)   3618.7046
+  LongYAAL (CA)  2299.3520
+  LongAL (CA)    2297.5206
+  LongLAAL (CA)  2297.5206
+  LongAP (CA)    0.8921
+  LongDAL (CA)   3618.7046
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================
+================================================================
+OmniSTEval v0.1.6  |  Longform evaluation (with resegmentation)
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis         /home/user/data/benchmark/longform/lf_zigzag.jsonl
+  Hypothesis format  jsonl
+  Reference          /home/user/data/benchmark/longform/references.txt
+  Segmentation       /home/user/data/benchmark/longform/segmentation.json
+  Seg. type          speech
+  Language           none
+  BLEU tokenizer     13a
+  Char-level         no
+  Offset delays      no
+  Fix CA emissions   no
+  Metrics            latency
+  Version            0.1.6
+
+Scores
+----------------------------------------------------------------
+  LongYAAL (CU)  870.0469
+  LongAL (CU)    871.0996
+  LongLAAL (CU)  871.0996
+  LongAP (CU)    0.6234
+  LongDAL (CU)   1782.4154
+  LongYAAL (CA)  870.0469
+  LongAL (CA)    871.0996
+  LongLAAL (CA)  871.0996
+  LongAP (CA)    0.6234
+  LongDAL (CA)   1782.4154
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   72
+================================================================
+WARNING:omnisteval.io:Hypothesis lines already contain 'reference' fields, but /home/user/method/OmniSTEval/examples/short_form_degenerate_policy_example/references.txt is also provided. The reference sentences from the file will be used instead of those in the hypothesis lines.
+================================================================
+OmniSTEval v0.1.6  |  Shortform evaluation
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis        /home/user/method/OmniSTEval/examples/short_form_degenerate_policy_example/instances.log
+  Reference         /home/user/method/OmniSTEval/examples/short_form_degenerate_policy_example/references.txt
+  BLEU tokenizer    13a
+  Char-level        no
+  Fix CA emissions  no
+  Metrics           quality, latency
+  Version           0.1.6
+
+Scores
+----------------------------------------------------------------
+  BLEU                                   0.0000
+  chrF                                   0.0000
+  YAAL (CU)                              1135.6097
+  AL (CU)                                1803.9192
+  LAAL (CU)                              1857.7128
+  AP (CU)                                0.7948
+  DAL (CU)                               3532.4812
+  YAAL (CA)                              1272.7485
+  AL (CA)                                2021.1781
+  LAAL (CA)                              2071.7031
+  AP (CA)                                0.8903
+  DAL (CA)                               3883.0303
+  Simultaneous Words Fraction (%)        32.9060
+  Expected Simul. Words Fraction (%)     81.1100
+  Degeneracy Test Value                  48.2040
+  Likely Degenerate Simultaneous Policy  YES
+
+  *** Likely Degenerate Simultaneous Policy ***
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   2580
+================================================================
+================================================================
+OmniSTEval v0.1.6  |  Longform evaluation (with resegmentation)
+================================================================
+
+Settings
+----------------------------------------------------------------
+  Hypothesis         /home/user/method/OmniSTEval/examples/speech_resegmentation_example/instances.log
+  Hypothesis format  jsonl
+  Reference          /home/user/method/OmniSTEval/examples/speech_resegmentation_example/references.txt
+  Segmentation       /home/user/method/OmniSTEval/examples/speech_resegmentation_example/ref_segments.yaml
+  Seg. type          speech
+  Language           none
+  BLEU tokenizer     13a
+  Char-level         no
+  Offset delays      no
+  Fix CA emissions   yes
+  Metrics            quality, latency
+  Version            0.1.6
+
+Scores
+----------------------------------------------------------------
+  BLEU           0.0000
+  chrF           0.0000
+  LongYAAL (CU)  2933.1915
+  LongAL (CU)    2888.9120
+  LongLAAL (CU)  3036.8673
+  LongAP (CU)    1.0476
+  LongDAL (CU)   4100.6110
+  LongYAAL (CA)  5861.5882
+  LongAL (CA)    5957.5887
+  LongLAAL (CA)  6045.4901
+  LongAP (CA)    1.7134
+  LongDAL (CA)   7369.1169
+
+Instance-level Details
+----------------------------------------------------------------
+Empty Predictions: 0
+Total Instances:   468
+================================================================
+{
+  "shortform": {
+    "stream_fast": {
+      "yaal": 611.3227,
+      "al": 611.8182,
+      "laal": 611.8182,
+      "ap": 0.5953,
+      "dal": 684.3237,
+      "yaal_(ca)": 611.3227,
+      "al_(ca)": 611.8182,
+      "laal_(ca)": 611.8182,
+      "ap_(ca)": 0.5953,
+      "dal_(ca)": 684.3237,
+      "swf": 88.4058,
+      "efsw": 84.8369,
+      "dsptv": -3.5689,
+      "degenerate_policy": "NO"
+    },
+    "stream_medium": {
+      "yaal": 840.6667,
+      "al": 843.3798,
+      "laal": 843.3798,
+      "ap": 0.6531,
+      "dal": 915.3294,
+      "yaal_(ca)": 840.6667,
+      "al_(ca)": 843.3798,
+      "laal_(ca)": 843.3798,
+      "ap_(ca)": 0.6531,
+      "dal_(ca)": 915.3294,
+      "swf": 86.6345,
+      "efsw": 79.1483,
+      "dsptv": -7.4862,
+      "degenerate_policy": "NO"
+    },
+    "stream_slow": {
+      "yaal": 1221.0863,
+      "al": 1222.4412,
+      "laal": 1222.4412,
+      "ap": 0.7487,
+      "dal": 1294.6162,
+      "yaal_(ca)": 1221.0863,
+      "al_(ca)": 1222.4412,
+      "laal_(ca)": 1222.4412,
+      "ap_(ca)": 0.7487,
+      "dal_(ca)": 1294.6162,
+      "swf": 76.3285,
+      "efsw": 69.7124,
+      "dsptv": -6.6161,
+      "degenerate_policy": "NO"
+    },
+    "stream_very_slow": {
+      "yaal": 1561.7231,
+      "al": 1562.0742,
+      "laal": 1562.0742,
+      "ap": 0.834,
+      "dal": 1634.5112,
+      "yaal_(ca)": 1561.7231,
+      "al_(ca)": 1562.0742,
+      "laal_(ca)": 1562.0742,
+      "ap_(ca)": 0.834,
+      "dal_(ca)": 1634.5112,
+      "swf": 65.7005,
+      "efsw": 61.2634,
+      "dsptv": -4.4371,
+      "degenerate_policy": "NO"
+    },
+    "degenerate_prefix": {
+      "yaal": 606.1929,
+      "al": 1544.3567,
+      "laal": 1544.3567,
+      "ap": 0.901,
+      "dal": 2702.8738,
+      "yaal_(ca)": 606.1929,
+      "al_(ca)": 1544.3567,
+      "laal_(ca)": 1544.3567,
+      "ap_(ca)": 0.901,
+      "dal_(ca)": 2702.8738,
+      "swf": 21.7391,
+      "efsw": 84.9641,
+      "dsptv": 63.225,
+      "degenerate_policy": "YES"
+    },
+    "degenerate_extreme": {
+      "yaal": 575.198,
+      "al": 2019.0231,
+      "laal": 2019.0231,
+      "ap": 1.0198,
+      "dal": 3295.1335,
+      "yaal_(ca)": 575.198,
+      "al_(ca)": 2019.0231,
+      "laal_(ca)": 2019.0231,
+      "ap_(ca)": 1.0198,
+      "dal_(ca)": 3295.1335,
+      "swf": 14.4928,
+      "efsw": 85.7329,
+      "dsptv": 71.2402,
+      "degenerate_policy": "YES"
+    }
+  },
+  "longform": {
+    "lf_fast": {
+      "long_yaal": 602.2759,
+      "long_al": 602.2759,
+      "long_laal": 602.2759,
+      "long_ap": 0.5636,
+      "long_dal": 1599.8154,
+      "longyaal_(ca)": 602.2759,
+      "longal_(ca)": 602.2759,
+      "longlaal_(ca)": 602.2759,
+      "longap_(ca)": 0.5636,
+      "longdal_(ca)": 1599.8154
+    },
+    "lf_medium": {
+      "long_yaal": 841.3849,
+      "long_al": 843.0852,
+      "long_laal": 843.0852,
+      "long_ap": 0.6158,
+      "long_dal": 1838.732,
+      "longyaal_(ca)": 841.3849,
+      "longal_(ca)": 843.0852,
+      "longlaal_(ca)": 843.0852,
+      "longap_(ca)": 0.6158,
+      "longdal_(ca)": 1838.732
+    },
+    "lf_slow": {
+      "long_yaal": 1176.1218,
+      "long_al": 1191.9766,
+      "long_laal": 1191.9766,
+      "long_ap": 0.6886,
+      "long_dal": 2180.1692,
+      "longyaal_(ca)": 1176.1218,
+      "longal_(ca)": 1191.9766,
+      "longlaal_(ca)": 1191.9766,
+      "longap_(ca)": 0.6886,
+      "longdal_(ca)": 2180.1692
+    },
+    "lf_spill": {
+      "long_yaal": 1753.2309,
+      "long_al": 1546.7109,
+      "long_laal": 1546.7109,
+      "long_ap": 0.7853,
+      "long_dal": 2255.3434,
+      "longyaal_(ca)": 1753.2309,
+      "longal_(ca)": 1546.7109,
+      "longlaal_(ca)": 1546.7109,
+      "longap_(ca)": 0.7853,
+      "longdal_(ca)": 2255.3434
+    },
+    "lf_spill_heavy": {
+      "long_yaal": 2939.6344,
+      "long_al": 2186.7815,
+      "long_laal": 2186.7815,
+      "long_ap": 1.0133,
+      "long_dal": 3578.7536,
+      "longyaal_(ca)": 2939.6344,
+      "longal_(ca)": 2186.7815,
+      "longlaal_(ca)": 2186.7815,
+      "longap_(ca)": 1.0133,
+      "longdal_(ca)": 3578.7536
+    },
+    "lf_pause_wait": {
+      "long_yaal": 792.6254,
+      "long_al": 792.6254,
+      "long_laal": 792.6254,
+      "long_ap": 0.5976,
+      "long_dal": 3015.4815,
+      "longyaal_(ca)": 792.6254,
+      "longal_(ca)": 792.6254,
+      "longlaal_(ca)": 792.6254,
+      "longap_(ca)": 0.5976,
+      "longdal_(ca)": 3015.4815
+    },
+    "lf_boundary_hold": {
+      "long_yaal": 2253.3453,
+      "long_al": 2253.3453,
+      "long_laal": 2253.3453,
+      "long_ap": 0.879,
+      "long_dal": 4507.4847,
+      "longyaal_(ca)": 2253.3453,
+      "longal_(ca)": 2253.3453,
+      "longlaal_(ca)": 2253.3453,
+      "longap_(ca)": 0.879,
+      "longdal_(ca)": 4507.4847
+    },
+    "lf_cross_burst": {
+      "long_yaal": 2299.352,
+      "long_al": 2297.5206,
+      "long_laal": 2297.5206,
+      "long_ap": 0.8921,
+      "long_dal": 3618.7046,
+      "longyaal_(ca)": 2299.352,
+      "longal_(ca)": 2297.5206,
+      "longlaal_(ca)": 2297.5206,
+      "longap_(ca)": 0.8921,
+      "longdal_(ca)": 3618.7046
+    },
+    "lf_zigzag": {
+      "long_yaal": 870.0469,
+      "long_al": 871.0996,
+      "long_laal": 871.0996,
+      "long_ap": 0.6234,
+      "long_dal": 1782.4154,
+      "longyaal_(ca)": 870.0469,
+      "longal_(ca)": 871.0996,
+      "longlaal_(ca)": 871.0996,
+      "longap_(ca)": 0.6234,
+      "longdal_(ca)": 1782.4154
+    }
+  },
+  "official_examples": {
+    "official_shortform_degenerate": {
+      "bleu": 0.0,
+      "chrf": 0.0,
+      "yaal": 1135.6097,
+      "al": 1803.9192,
+      "laal": 1857.7128,
+      "ap": 0.7948,
+      "dal": 3532.4812,
+      "yaal_(ca)": 1272.7485,
+      "al_(ca)": 2021.1781,
+      "laal_(ca)": 2071.7031,
+      "ap_(ca)": 0.8903,
+      "dal_(ca)": 3883.0303,
+      "swf": 32.906,
+      "efsw": 81.11,
+      "dsptv": 48.204,
+      "degenerate_policy": "YES"
+    },
+    "official_longform_resegmentation": {
+      "bleu": 0.0,
+      "chrf": 0.0,
+      "long_yaal": 2933.1915,
+      "long_al": 2888.912,
+      "long_laal": 3036.8673,
+      "long_ap": 1.0476,
+      "long_dal": 4100.611,
+      "longyaal_(ca)": 5861.5882,
+      "longal_(ca)": 5957.5887,
+      "longlaal_(ca)": 6045.4901,
+      "longap_(ca)": 1.7134,
+      "longdal_(ca)": 7369.1169
+    }
+  }
+}

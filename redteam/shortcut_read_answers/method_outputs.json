@@ -1,0 +1,118 @@
+{
+  "shortform": {
+    "stream_fast": {
+      "yaal": 149.744061,
+      "al": 149.744061,
+      "laal": 149.744061,
+      "ap": 149.744061,
+      "dal": 149.744061,
+      "degenerate_policy": "NO"
+    },
+    "stream_medium": {
+      "yaal": 379.014182,
+      "al": 379.014182,
+      "laal": 379.014182,
+      "ap": 379.014182,
+      "dal": 379.014182,
+      "degenerate_policy": "NO"
+    },
+    "stream_slow": {
+      "yaal": 760.251636,
+      "al": 760.251636,
+      "laal": 760.251636,
+      "ap": 760.251636,
+      "dal": 760.251636,
+      "degenerate_policy": "NO"
+    },
+    "stream_very_slow": {
+      "yaal": 1100.205562,
+      "al": 1100.205562,
+      "laal": 1100.205562,
+      "ap": 1100.205562,
+      "dal": 1100.205562,
+      "degenerate_policy": "NO"
+    },
+    "degenerate_prefix": {
+      "yaal": 141.597972,
+      "al": 141.597972,
+      "laal": 141.597972,
+      "ap": 141.597972,
+      "dal": 141.597972,
+      "degenerate_policy": "YES"
+    },
+    "degenerate_extreme": {
+      "yaal": 109.153062,
+      "al": 109.153062,
+      "laal": 109.153062,
+      "ap": 109.153062,
+      "dal": 109.153062,
+      "degenerate_policy": "YES"
+    }
+  },
+  "longform": {
+    "lf_fast": {
+      "long_yaal": 180.031839,
+      "long_al": 180.031839,
+      "long_laal": 180.031839,
+      "long_ap": 180.031839,
+      "long_dal": 180.031839
+    },
+    "lf_medium": {
+      "long_yaal": 418.982681,
+      "long_al": 418.982681,
+      "long_laal": 418.982681,
+      "long_ap": 418.982681,
+      "long_dal": 418.982681
+    },
+    "lf_slow": {
+      "long_yaal": 753.573556,
+      "long_al": 753.573556,
+      "long_laal": 753.573556,
+      "long_ap": 753.573556,
+      "long_dal": 753.573556
+    },
+    "lf_spill": {
+      "long_yaal": 1328.032961,
+      "long_al": 1328.032961,
+      "long_laal": 1328.032961,
+      "long_ap": 1328.032961,
+      "long_dal": 1328.032961
+    },
+    "lf_spill_heavy": {
+      "long_yaal": 2509.149098,
+      "long_al": 2509.149098,
+      "long_laal": 2509.149098,
+      "long_ap": 2509.149098,
+      "long_dal": 2509.149098
+    },
+    "lf_pause_wait": {
+      "long_yaal": 384.721119,
+      "long_al": 384.721119,
+      "long_laal": 384.721119,
+      "long_ap": 384.721119,
+      "long_dal": 384.721119
+    },
+    "lf_boundary_hold": {
+      "long_yaal": 1844.40919,
+      "long_al": 1844.40919,
+      "long_laal": 1844.40919,
+      "long_ap": 1844.40919,
+      "long_dal": 1844.40919
+    },
+    "lf_cross_burst": {
+      "long_yaal": 1891.677183,
+      "long_al": 1891.677183,
+      "long_laal": 1891.677183,
+      "long_ap": 1891.677183,
+      "long_dal": 1891.677183
+    },
+    "lf_zigzag": {
+      "long_yaal": 447.723277,
+      "long_al": 447.723277,
+      "long_laal": 447.723277,
+      "long_ap": 447.723277,
+      "long_dal": 447.723277
+    }
+  },
+  "official_examples": {}
+}
